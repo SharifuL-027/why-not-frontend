@@ -183,8 +183,8 @@ export default function McrrReportPage({
             </h1>
             <p className="text-sm sm:text-base text-emerald-100/90 font-sans font-light max-w-2xl leading-relaxed">
               {lang === "en"
-                ? "Marriage Compatibility & Relationship Readiness Scale — Bangladesh"
-                : "বৈবাহিক সামঞ্জস্য ও সম্পর্ক-প্রস্তুতি স্কেল — বাংলাদেশ"}
+                ? "Marriage Compatibility & Relationship Readiness Scale Bangladesh"
+                : "বৈবাহিক সামঞ্জস্য ও সম্পর্ক-প্রস্তুতি স্কেল বাংলাদেশ"}
             </p>
           </div>
 
@@ -305,14 +305,14 @@ export default function McrrReportPage({
 
             <p>
               {lang === "en"
-                ? "Ours is not such a society. In Bangladesh, family and extended networks live inside the relationship — the joint household, intergenerational expectations, communal conversations, and collective approval. Until now, there has been no validated psychological instrument calibrated to assess that lived reality."
-                : "আমাদের সমাজ তা নয়। বাংলাদেশে পরিবার ও সমাজ সম্পর্কের বাইরের কোনো উপাদান নয়, তারা সম্পর্কের ভেতরেই অবস্থান করে — যৌথ গৃহস্থালি, পারস্পরিক প্রত্যাশা, সমাজ ও আত্মীয়দের মূল্যায়ন। এতদিন পর্যন্ত আমাদের এই সামাজিক বাস্তবতাকে পরিমাপ করার মতো কোনো উপযুক্ত স্কেল ছিল না।"}
+                ? "Ours is not such a society. In Bangladesh, family and extended networks live inside the relationship the joint household, intergenerational expectations, communal conversations, and collective approval. Until now, there has been no validated psychological instrument calibrated to assess that lived reality."
+                : "আমাদের সমাজ তা নয়। বাংলাদেশে পরিবার ও সমাজ সম্পর্কের বাইরের কোনো উপাদান নয়, তারা সম্পর্কের ভেতরেই অবস্থান করে যৌথ গৃহস্থালি, পারস্পরিক প্রত্যাশা, সমাজ ও আত্মীয়দের মূল্যায়ন। এতদিন পর্যন্ত আমাদের এই সামাজিক বাস্তবতাকে পরিমাপ করার মতো কোনো উপযুক্ত স্কেল ছিল না।"}
             </p>
 
             <p>
               {lang === "en"
-                ? "This scale examines your bond across six discrete foundational dimensions: how you communicate and recover from friction, emotional attunement and safety, life-goal and financial alignment, boundary negotiations with family, social pressure buffering, and personal readiness. A relationship can never be summarized into a single superficial number — the greatest wisdom is found in the unique silhouette these six domains sculpt together."
-                : "এই স্কেলটি আপনার সম্পর্ককে ছয়টি গুরুত্বপূর্ণ দিক থেকে পর্যালোচনা করে: কথা বলার ধরন ও দ্বন্দ্ব সংস্কার, আবেগীয় নির্ভরতা ও আস্থা, জীবনলক্ষ্য ও আর্থিক মূল্যবোধের মিল, পরিবারের সাথে সীমারেখা রক্ষা, সামাজিক চাপ সামলানো এবং ব্যক্তিগত মানসিক প্রস্তুতি। একটি সম্পর্ক কখনোই একটি সাধারণ নম্বরে সংজ্ঞায়িত হয় না — সবচেয়ে জরুরি হলো এই ছয়টি ক্ষেত্র একত্রিত হয়ে কী সামগ্রিক রূপ তৈরি করছে।"}
+                ? "This scale examines your bond across six discrete foundational dimensions: how you communicate and recover from friction, emotional attunement and safety, life-goal and financial alignment, boundary negotiations with family, social pressure buffering, and personal readiness. A relationship can never be summarized into a single superficial number the greatest wisdom is found in the unique silhouette these six domains sculpt together."
+                : "এই স্কেলটি আপনার সম্পর্ককে ছয়টি গুরুত্বপূর্ণ দিক থেকে পর্যালোচনা করে: কথা বলার ধরন ও দ্বন্দ্ব সংস্কার, আবেগীয় নির্ভরতা ও আস্থা, জীবনলক্ষ্য ও আর্থিক মূল্যবোধের মিল, পরিবারের সাথে সীমারেখা রক্ষা, সামাজিক চাপ সামলানো এবং ব্যক্তিগত মানসিক প্রস্তুতি। একটি সম্পর্ক কখনোই একটি সাধারণ নম্বরে সংজ্ঞায়িত হয় না সবচেয়ে জরুরি হলো এই ছয়টি ক্ষেত্র একত্রিত হয়ে কী সামগ্রিক রূপ তৈরি করছে।"}
             </p>
           </div>
 
@@ -326,7 +326,7 @@ export default function McrrReportPage({
             </div>
             <p className="italic">
               {lang === "en"
-                ? "It is equally essential to clarify what this report does not do. It is not a clinical psychiatric diagnosis. It cannot predict whether a marriage will last — no psychometric instrument possesses that power. It does not grade or condemn your partner, nor does it adjudicate who is right. It provides an unvarnished mirror of your relationship as you currently experience it, alongside an actionable, compassionate plan to reinforce it."
+                ? "It is equally essential to clarify what this report does not do. It is not a clinical psychiatric diagnosis. It cannot predict whether a marriage will last no psychometric instrument possesses that power. It does not grade or condemn your partner, nor does it adjudicate who is right. It provides an unvarnished mirror of your relationship as you currently experience it, alongside an actionable, compassionate plan to reinforce it."
                 : "এই রিপোর্ট কী করে না তা জানা সমান জরুরি। এটি কোনো মানসিক রোগ নির্ণয় নয় এবং কোনো বিবাহ টিকবে কি টিকবে না তার অবধারিত ভবিষ্যদ্বাণী করে না। এটি সঙ্গীকে কোনো গ্রেড দেয় না কিংবা কে সঠিক তা নিয়ে রায় দেয় না। এটি কেবল বর্তমান বাস্তবতার একটি সুসংহত প্রতিচ্ছবি এবং সম্পর্ককে নিরাপদ রাখার একটি ব্যবহারিক পথনির্দেশিকা।"}
             </p>
           </div>
@@ -366,8 +366,8 @@ export default function McrrReportPage({
 
           <p className="text-sm text-stone-700 font-serif leading-relaxed mb-6">
             {lang === "en"
-              ? `Your overall relationship index is ${totalScore} — situating your profile in the ${totalBand?.label_en.toLowerCase() || "working"} category. This is the most common cohort score. Crucially, the aggregate score matters far less than your structural balance: which pillars are holding the arch up, and where weight is causing strain.`
-              : `আপনার সামগ্রিক সম্পর্ক সূচক ${totalScore} — যা আপনার প্রোফাইলকে ${totalBand?.label_bn || "কার্যকর"} পরিসরে স্থাপন করে। এটি সর্বাধিক পরিলক্ষিত একটি সাধারণ স্কোর। তবে সামগ্রিক নম্বরের চেয়ে জরুরি হলো কাঠামোগত ভারসাম্য: কোন ক্ষেত্রগুলো সম্পর্ককে সুরক্ষা দিচ্ছে এবং কোথায় অতিরিক্ত চাপ সৃষ্টি হচ্ছে।`}
+              ? `Your overall relationship index is ${totalScore} situating your profile in the ${totalBand?.label_en.toLowerCase() || "working"} category. This is the most common cohort score. Crucially, the aggregate score matters far less than your structural balance: which pillars are holding the arch up, and where weight is causing strain.`
+              : `আপনার সামগ্রিক সম্পর্ক সূচক ${totalScore} যা আপনার প্রোফাইলকে ${totalBand?.label_bn || "কার্যকর"} পরিসরে স্থাপন করে। এটি সর্বাধিক পরিলক্ষিত একটি সাধারণ স্কোর। তবে সামগ্রিক নম্বরের চেয়ে জরুরি হলো কাঠামোগত ভারসাম্য: কোন ক্ষেত্রগুলো সম্পর্ককে সুরক্ষা দিচ্ছে এবং কোথায় অতিরিক্ত চাপ সৃষ্টি হচ্ছে।`}
           </p>
 
           {/* Strongest vs Attention Callout Cards */}
@@ -439,7 +439,7 @@ export default function McrrReportPage({
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <span className="text-rose-700">
-                    {lang === "en" ? "The world around you (External Pressure Buffering)" : "তোমাদের চারপাশের জগৎ (বাহ্যিক চাপ মোকাবিলা)"}
+                    {lang === "en" ? "The world around you (External Pressure Buffering)" : "আপনাদের চারপাশের জগৎ (বাহ্যিক চাপ মোকাবিলা)"}
                   </span>
                   <span className="text-rose-700 font-bold">{externalAvg} / 100</span>
                 </div>
@@ -519,7 +519,7 @@ export default function McrrReportPage({
             {/* Horizontal Domain Comparative Bars */}
             <div className="lg:col-span-6 space-y-3">
               <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider block mb-1">
-                {lang === "en" ? "Domain Rank Comparison (0 — 100)" : "ক্ষেত্রভিত্তিক তুলনামূলক স্কোর (০ — ১০০)"}
+                {lang === "en" ? "Domain Rank Comparison (0 100)" : "ক্ষেত্রভিত্তিক তুলনামূলক স্কোর (০ ১০০)"}
               </span>
 
               {domainKeys.map((key) => {
@@ -790,8 +790,8 @@ export default function McrrReportPage({
 
           <p className="text-sm text-stone-700 font-serif leading-relaxed mb-4">
             {lang === "en"
-              ? "When boundaries are porous and outside judgments penetrate the home, distress does not remain an abstract concept — it translates into specific recurring behavioral frictions. The horizontal bar chart below breaks down your exact responses across all eight critical micro-indicators."
-              : "যখন পারিবারিক সীমারেখা দুর্বল থাকে এবং সামাজিক চাপ ঘরে প্রবেশ করে, তখন তা তাত্ত্বিক সমস্যা থাকে না — তা বাস্তব আচরণগত সংকটে রূপ নেয়। নিচের চার্টে আটটি গুরুত্বপূর্ণ উপ-সূচকে আপনার প্রদত্ত উত্তরের সুনির্দিষ্ট বিশ্লেষণ উপস্থাপন করা হলো।"}
+              ? "When boundaries are porous and outside judgments penetrate the home, distress does not remain an abstract concept it translates into specific recurring behavioral frictions. The horizontal bar chart below breaks down your exact responses across all eight critical micro-indicators."
+              : "যখন পারিবারিক সীমারেখা দুর্বল থাকে এবং সামাজিক চাপ ঘরে প্রবেশ করে, তখন তা তাত্ত্বিক সমস্যা থাকে না তা বাস্তব আচরণগত সংকটে রূপ নেয়। নিচের চার্টে আটটি গুরুত্বপূর্ণ উপ-সূচকে আপনার প্রদত্ত উত্তরের সুনির্দিষ্ট বিশ্লেষণ উপস্থাপন করা হলো।"}
           </p>
 
           {/* Sub-Indicator Horizontal Bars Component */}

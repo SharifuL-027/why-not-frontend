@@ -80,7 +80,7 @@ export default function InstrumentDetailsPage() {
       <div 
         className="absolute inset-0 z-0 opacity-40"
         style={{
-          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/q_auto,f_auto/v1790230666/Gemini_Generated_Image_hu4k2phu4k2phu4k_pbadd2.jpg')",
+          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752895/fsdgsgdfg_dwppim.jpg')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed',

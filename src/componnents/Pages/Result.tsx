@@ -5,20 +5,9 @@ import McrrsReportComponent from "./McrrsReport";
 import RrsReportPage from "../RrsReport/RrsReportPage";
 import { SAMPLE_RRS_DATA } from "../RrsReport/sampleData";
 import MhsReportPage from "../MhsReport/MhsReportPage";
+import CfiBdStandalone from "../CfiBdReport/CfiBdStandalone";
 import { sampleMhsReportData } from "../MhsReport/sampleData";
 import { MhsReportData } from "../MhsReport/types";
-
-const bandColor: Record<string, string> = {
-  strong: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  good: "bg-blue-50 text-blue-800 border-blue-200",
-  explore: "bg-gray-50 text-gray-700 border-gray-200",
-};
-
-function cfiBandClass(label_en: string) {
-  if (label_en === "Strong fit") return bandColor.strong;
-  if (label_en === "Good fit") return bandColor.good;
-  return bandColor.explore;
-}
 
 const rankColor: Record<number, string> = {
   0: "bg-emerald-50 text-emerald-800 border-emerald-300",
@@ -27,6 +16,50 @@ const rankColor: Record<number, string> = {
   3: "bg-orange-50 text-orange-800 border-orange-300",
   4: "bg-rose-50 text-rose-800 border-rose-300",
 };
+
+function pcsBandMeta(score: number | null) {
+  if (score === null || !Number.isFinite(score)) {
+    return {
+      label_en: "Not available",
+      label_bn: "স্কোর পাওয়া যায়নি",
+      color: "bg-slate-500",
+    };
+  }
+
+  if (score < 40) {
+    return {
+      label_en: "Needs Urgent Attention",
+      label_bn: "জরুরি মনোযোগ প্রয়োজন",
+      color: "bg-rose-500",
+    };
+  }
+  if (score < 55) {
+    return {
+      label_en: "Needs Attention",
+      label_bn: "মনোযোগ প্রয়োজন",
+      color: "bg-orange-500",
+    };
+  }
+  if (score < 70) {
+    return {
+      label_en: "Developing",
+      label_bn: "বিকাশমান",
+      color: "bg-amber-500",
+    };
+  }
+  if (score < 85) {
+    return {
+      label_en: "Effective",
+      label_bn: "কার্যকর",
+      color: "bg-emerald-500",
+    };
+  }
+  return {
+    label_en: "Highly Effective",
+    label_bn: "অত্যন্ত কার্যকর",
+    color: "bg-green-600",
+  };
+}
 
 // Section Container Component
 function Section({ title, icon, children }: { title: string; icon?: React.ReactNode; children: React.ReactNode }) {
@@ -188,6 +221,10 @@ export default function Result() {
     );
   }
 
+  if (result.scoringType === "vector_matching") {
+    return <CfiBdStandalone />;
+  }
+
   return (
     <div className="relative min-h-screen bg-[#FAF7F2] lg:pl-[50px] pt-24 pb-20 px-4 sm:px-6">
       {/* Top Action Header (Hidden on print) */}
@@ -264,7 +301,6 @@ export default function Result() {
 
         {/* Dynamic Test Specific Results */}
         {result.scoringType === "sum_and_band" && <FadssReport r={result} />}
-        {result.scoringType === "vector_matching" && <CfiReport r={result} />}
         {result.scoringType === "domain_pomp_composite" && <PcsReport r={result} />}
         {result.scoringType === "domain_mean_average" && <RrsReport r={result} />}
         {result.scoringType === "mcrrs_triage" && (
@@ -291,6 +327,95 @@ export default function Result() {
 /* =========================================================================
    1. FADSS DETAILED REPORT (Frustration, Anxiety, Depression, Stress Scale)
    ========================================================================= */
+function PcsProfileChart({
+  domainKeys,
+  domainResults,
+  lang,
+}: {
+  domainKeys: string[];
+  domainResults: Record<string, any>;
+  lang: "en" | "bn";
+}) {
+  const size = 300;
+  const center = size / 2;
+  const radius = 92;
+  const angleFor = (index: number) => -Math.PI / 2 + (index * Math.PI * 2) / domainKeys.length;
+  const pointFor = (value: number, index: number) => {
+    const angle = angleFor(index);
+    const distance = radius * Math.max(0, Math.min(100, value)) / 100;
+    return {
+      x: center + Math.cos(angle) * distance,
+      y: center + Math.sin(angle) * distance,
+    };
+  };
+  const polygonPoints = (level: number) =>
+    domainKeys.map((_, index) => {
+      const point = pointFor(level, index);
+      return `${point.x},${point.y}`;
+    }).join(" ");
+  const scorePoints = domainKeys.map((key, index) => {
+    const point = pointFor(domainResults[key]?.index ?? 0, index);
+    return `${point.x},${point.y}`;
+  }).join(" ");
+
+  return (
+    <div className="bg-white border border-[#EAEFF0] rounded-sm p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#EAEFF0] pb-3 mb-4">
+        <div>
+          <h3 className="text-xs font-bold text-[#2C3338] uppercase tracking-wider">
+            {lang === "en" ? "Parenting Capability Profile Chart" : "অভিভাবকত্ব সক্ষমতার প্রোফাইল চার্ট"}
+          </h3>
+          <p className="text-[11px] text-[#7A8691] mt-1">
+            {lang === "en"
+              ? "A wider shape means stronger current capability in that domain."
+              : "চার্টের যে দিকটি যত বাইরে বিস্তৃত, সেই ডোমেইনে বর্তমান সক্ষমতা তত বেশি।"}
+          </p>
+        </div>
+        <span className="text-[10px] font-mono text-[#A38771]">0–100</span>
+      </div>
+      <div className="flex flex-col lg:flex-row items-center gap-5">
+        <svg viewBox={`0 0 ${size} ${size}`} className="w-full max-w-[320px] h-auto" role="img" aria-label={lang === "en" ? "Seven domain parenting profile radar chart" : "সাতটি ডোমেইনের অভিভাবকত্ব রাডার চার্ট"}>
+          {[20, 40, 60, 80, 100].map((level) => (
+            <polygon key={level} points={polygonPoints(level)} fill="none" stroke="#EAEFF0" strokeWidth="1" />
+          ))}
+          {domainKeys.map((key, index) => {
+            const edge = pointFor(100, index);
+            return <line key={key} x1={center} y1={center} x2={edge.x} y2={edge.y} stroke="#EAEFF0" strokeWidth="1" />;
+          })}
+          <polygon points={scorePoints} fill="#2C3338" fillOpacity="0.16" stroke="#2C3338" strokeWidth="2" />
+          {domainKeys.map((key, index) => {
+            const point = pointFor(domainResults[key]?.index ?? 0, index);
+            const labelPoint = pointFor(118, index);
+            return (
+              <g key={key}>
+                <circle cx={point.x} cy={point.y} r="3.5" fill="#A38771" stroke="white" strokeWidth="1.5" />
+                <text x={labelPoint.x} y={labelPoint.y} textAnchor="middle" dominantBaseline="middle" fontSize="10" fontWeight="700" fill="#596573">{key}</text>
+              </g>
+            );
+          })}
+        </svg>
+        <div className="w-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">
+          {domainKeys.map((key, index) => {
+            const score = domainResults[key]?.index;
+            const name = lang === "en" ? domainResults[key]?.name_en : domainResults[key]?.name_bn;
+            const color = DOMAIN_COLORS[index % DOMAIN_COLORS.length];
+            return (
+              <div key={key} className="flex items-center justify-between gap-2 p-2 bg-[#FAF7F2] border border-[#EAEFF0] rounded-sm">
+                <span className="min-w-0">
+                  <span className={`inline-block w-2 h-2 rounded-full ${color.bar} mr-1.5`} />
+                  <span className="text-[10px] font-bold text-[#2C3338]">{key}</span>
+                  <span className="block text-[10px] text-[#7A8691] truncate">{name}</span>
+                </span>
+                <strong className="font-mono text-xs text-[#A38771]">{score ?? "—"}</strong>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function FadssReport({ r }: { r: Record<string, any> }) {
   const constructKeys = Object.keys(r.constructResults);
   const overallRank = r.overallState?.rank ?? 0;
@@ -447,695 +572,18 @@ function FadssReport({ r }: { r: Record<string, any> }) {
 /* =========================================================================
    2. CFI-BD DETAILED REPORT (Career Fit Inventory - Bangladesh)
    ========================================================================= */
-function CfiReport({ r }: { r: Record<string, any> }) {
-  const [lang, setLang] = React.useState<"en" | "bn">("en");
-  const isBn = lang === "bn";
-  const tx = (en: any, bn: any) => (isBn ? bn : en) ?? en ?? bn;
-
-  // Derived helpers
-  const codeLabels = r.hollandCode
-    ?.map((code: string) => tx(r.typeLabels_en?.[code], r.typeLabels_bn?.[code]) || code)
-    .join(" · ");
-
-  const bandStyle = (label_en: string) => {
-    if (label_en?.toLowerCase().includes("strong")) return "text-emerald-700 font-bold";
-    if (label_en?.toLowerCase().includes("good")) return "text-sky-700 font-bold";
-    return "text-gray-600";
-  };
-
-  const typeLabel = (code: string) => tx(r.typeLabels_en?.[code], r.typeLabels_bn?.[code]) || code;
-
-  // Cluster summaries built from matches
-  const clusterMap: Record<string, { count: number; whyEn: string; whyBn: string }> = {};
-  (r.matches || []).forEach((m: any) => {
-    if (!clusterMap[m.cluster]) {
-      clusterMap[m.cluster] = { count: 0, whyEn: m.cluster_why_en || "", whyBn: m.cluster_why_bn || "" };
-    }
-    clusterMap[m.cluster].count++;
-  });
-  const topClusters = Object.entries(clusterMap).slice(0, 5);
-
-  const maxMatch = Math.max(...(r.matches || []).map((m: any) => m.match || 0), 1);
-
-  const kindColor: Record<string, string> = {
-    free: "text-green-700 bg-green-50 border-green-200",
-    short: "text-blue-700 bg-blue-50 border-blue-200",
-    diploma: "text-violet-700 bg-violet-50 border-violet-200",
-    degree: "text-amber-700 bg-amber-50 border-amber-200",
-    certificate: "text-orange-700 bg-orange-50 border-orange-200",
-  };
-  const kindLabel: Record<string, { en: string; bn: string }> = {
-    free: { en: "Free", bn: "বিনামূল্যে" },
-    short: { en: "Short course", bn: "স্বল্পমেয়াদী" },
-    diploma: { en: "Diploma", bn: "ডিপ্লোমা" },
-    degree: { en: "Degree", bn: "ডিগ্রি" },
-    certificate: { en: "Certificate", bn: "সার্টিফিকেট" },
-  };
-
-  // Coherence note text
-  const code0 = r.hollandCode?.[0];
-  const code1 = r.hollandCode?.[1];
-  const coherenceNote = r.coherence >= 2
-    ? tx(
-        `Your top two interests — ${typeLabel(code0)} and ${typeLabel(code1)} — sit next to each other on the hexagon. That means they are not in competition. Occupations that use both at once are not rare, so you will not have to give up one for the other.\n\nThis is your largest single advantage. Many people have top two interests that sit opposite each other, which forces them to satisfy one at work and the other outside it. You do not face that.`,
-        `আপনার শীর্ষ দুটি আগ্রহ — ${typeLabel(code0)} এবং ${typeLabel(code1)} — ষড়ভুজে পাশাপাশি বসে। এর মানে তারা প্রতিযোগিতায় নেই। উভয়কে একসাথে ব্যবহার করে এমন পেশা বিরল নয়, তাই একটির জন্য অন্যটি ছেড়ে দিতে হবে না।\n\nএটি আপনার সবচেয়ে বড় একক সুবিধা।`
-      )
-    : null;
-
-  return (
-    <div className="space-y-10">
-
-      {/* ── Language Toggle ── */}
-      <div className="flex justify-end print:hidden">
-        <div className="inline-flex border border-[#EAEFF0] rounded-sm overflow-hidden text-xs font-bold">
-          <button onClick={() => setLang("en")} className={`px-4 py-2 transition-colors ${lang === "en" ? "bg-[#2C3338] text-white" : "bg-white text-[#596573] hover:bg-[#FAF7F2]"}`}>English</button>
-          <button onClick={() => setLang("bn")} className={`px-4 py-2 transition-colors ${lang === "bn" ? "bg-[#2C3338] text-white" : "bg-white text-[#596573] hover:bg-[#FAF7F2]"}`}>বাংলা</button>
-        </div>
-      </div>
-
-      {/* ── Cover Card ── */}
-      <div className="border border-[#C8A96E] rounded-sm p-8 sm:p-12 text-center bg-white">
-        <p className="text-sm italic text-[#7A8691] mb-3 font-serif">{tx("Your type", "আপনার ধরন")}</p>
-        <h2 className="text-3xl sm:text-5xl font-serif font-bold text-[#1A2332] mb-4 leading-tight">{codeLabels}</h2>
-        <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#7A8691]">
-          {tx("Code:", "কোড:")} <strong className="text-[#2C3338] tracking-widest">{r.hollandCode?.join("")}</strong>
-        </p>
-      </div>
-
-      {/* ── Intro paragraphs ── */}
-      <div className="text-[#2C3338] leading-[1.9] text-sm space-y-4 text-justify font-serif">
-        <p>
-          {tx(
-            "The questionnaire you completed is built on the most widely used and most heavily researched framework in career psychology — the theory of vocational personality developed by Dr John Holland, an American psychologist. Universities, large employers and government career services have used this method to help people choose work for seventy years. O*NET, the occupational database of the United States Department of Labor, is built on it.",
-            "আপনি যে প্রশ্নমালাটি পূরণ করেছেন তা ক্যারিয়ার মনোবিজ্ঞানে সবচেয়ে বেশি ব্যবহৃত এবং সবচেয়ে বেশি গবেষণা-পরীক্ষিত কাঠামোর উপর ভিত্তি করে তৈরি — আমেরিকান মনোবিজ্ঞানী ড. জন হল্যান্ড প্রণীত বৃত্তিমূলক ব্যক্তিত্বের তত্ত্ব। বিশ্ববিদ্যালয়, বড় নিয়োগকর্তা এবং সরকারি ক্যারিয়ার সেবাগুলো সত্তর বছর ধরে এই পদ্ধতি ব্যবহার করে আসছে।"
-          )}
-        </p>
-        <p>
-          {tx(
-            "The Career Fit Inventory – Bangladesh applies that international method to Bangladeshi conditions. Not a list of foreign occupations — 85 Bangladeshi ones, with their real entry routes, the institutions you would apply to, and the authority that regulates each. The answer you receive is about the labour market you actually live in.",
-            "ক্যারিয়ার ফিট ইনভেন্টরি – বাংলাদেশ সেই আন্তর্জাতিক পদ্ধতিটি বাংলাদেশের পরিপ্রেক্ষিতে প্রয়োগ করে। বিদেশি পেশার তালিকা নয় — ৮৫টি বাংলাদেশি পেশা, তাদের বাস্তব প্রবেশ পথ, যে প্রতিষ্ঠানে আবেদন করতে হবে, এবং যে কর্তৃপক্ষ সেগুলো নিয়ন্ত্রণ করে।"
-          )}
-        </p>
-      </div>
-
-      {/* ── What you will find box ── */}
-      <div className="border border-[#C8A96E] bg-[#FDF8F0] rounded-sm p-5 sm:p-7">
-        <h3 className="font-bold text-[#2C3338] text-sm mb-4">{tx("What you will find in this report", "এই রিপোর্টে যা পাবেন")}</h3>
-        <ol className="space-y-2 text-sm text-[#2C3338] list-decimal list-inside">
-          {[
-            tx("The work fields and occupations that suit you best", "আপনার সবচেয়ে উপযুক্ত কর্মক্ষেত্র ও পেশা"),
-            tx("The exact route into each — which institution, which examination", "প্রতিটিতে প্রবেশের সঠিক পথ — কোন প্রতিষ্ঠান, কোন পরীক্ষা"),
-            tx("What to study, from your HSC group to your degree", "কী পড়বেন — এইচএসসি গ্রুপ থেকে ডিগ্রি পর্যন্ত"),
-            tx("Which training and skills will make you competent", "কোন প্রশিক্ষণ ও দক্ষতা আপনাকে দক্ষ করবে"),
-            tx("Which online courses and YouTube channels will help you", "কোন অনলাইন কোর্স ও ইউটিউব চ্যানেল আপনাকে সাহায্য করবে"),
-            tx("Which extracurricular activities suit your type", "কোন সহশিক্ষা কার্যক্রম আপনার ধরনের সাথে মানানসই"),
-            tx("Study and work opportunities abroad, and how to verify them", "বিদেশে পড়াশোনা ও কাজের সুযোগ এবং সেগুলো যাচাই করার পদ্ধতি"),
-            tx("What to do in the next 30 days", "আগামী ৩০ দিনে কী করবেন"),
-          ].map((item, i) => <li key={i}>{item}</li>)}
-        </ol>
-        <p className="mt-5 text-xs text-[#596573] italic leading-relaxed font-serif">
-          {tx(
-            "This is not a report to read once and put away. Keep it, show it to your family, discuss it with a counsellor, and take it to people who already do this work. A young person who actually follows the steps in a report like this is usually two to three years ahead of their peers — because their decisions rest on information rather than guesswork.",
-            "এই রিপোর্ট একবার পড়ে রেখে দেওয়ার জন্য নয়। এটি রাখুন, পরিবারকে দেখান, কাউন্সেলরের সাথে আলোচনা করুন। এ ধরনের রিপোর্টের পদক্ষেপগুলো সত্যিই অনুসরণকারী একজন তরুণ সাধারণত তার সমবয়সীদের চেয়ে দুই-তিন বছর এগিয়ে থাকেন।"
-          )}
-        </p>
-      </div>
-
-      {/* ══════════════════════════════════════════════
-          SECTION 1 — The work fields that suit you
-          ══════════════════════════════════════════════ */}
-      <div>
-        <div className="flex items-baseline gap-3 border-b border-[#C8A96E] pb-2 mb-4">
-          <span className="text-2xl font-serif font-bold text-[#A38771]">1</span>
-          <h3 className="text-xl font-serif font-bold text-[#1A2332]">{tx("The work fields that suit you", "আপনার উপযুক্ত কর্মক্ষেত্র")}</h3>
-        </div>
-
-        {r.clarityVerdict === "FLAT" ? (
-          <p className="text-sm text-[#596573] italic font-serif leading-relaxed">
-            {tx(
-              "Your interest profile is evenly spread — scores are similar across all work types. This makes it harder to identify a dominant field. The occupations below are still useful for exploration.",
-              "আপনার আগ্রহ প্রোফাইল সমানভাবে বিস্তৃত — সব ধরনের কাজে স্কোর প্রায় কাছাকাছি। এতে প্রধান ক্ষেত্র চিহ্নিত করা কঠিন। নিচের পেশাগুলো অনুসন্ধানের জন্য উপযোগী।"
-            )}
-          </p>
-        ) : (
-          <>
-            <p className="text-sm text-[#2C3338] font-serif leading-relaxed mb-5">
-              {tx(
-                `Your answers place you most strongly in ${topClusters.length > 1 ? "three" : "one"} field${topClusters.length > 1 ? "s" : ""}. ${topClusters.length > 1 ? "All " + topClusters.length + " are work with people — teaching, caring, and helping someone move forward through creative means." : ""}`,
-                `আপনার উত্তরগুলো আপনাকে সবচেয়ে শক্তিশালীভাবে ${topClusters.length > 1 ? "তিনটি" : "একটি"} ক্ষেত্রে স্থান দেয়।`
-              )}
-            </p>
-
-            {/* Cluster summary table */}
-            <div className="overflow-x-auto rounded-sm border border-[#EAEFF0] mb-6">
-              <table className="w-full text-sm text-left">
-                <thead>
-                  <tr className="bg-[#2C3338] text-white text-xs uppercase tracking-wider">
-                    <th className="px-4 py-3 font-bold">{tx("Work field", "কর্মক্ষেত্র")}</th>
-                    <th className="px-4 py-3 font-bold">{tx("Why it matches you", "কেন আপনার সাথে মেলে")}</th>
-                    <th className="px-4 py-3 font-bold whitespace-nowrap">{tx("Occupations here", "এখানে পেশা")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {topClusters.map(([cluster, info], i) => (
-                    <tr key={cluster} className={`border-b border-[#EAEFF0] ${i % 2 === 0 ? "bg-white" : "bg-[#FAFAFA]"}`}>
-                      <td className="px-4 py-3 font-semibold text-[#2C3338] text-sm align-top">{cluster}</td>
-                      <td className="px-4 py-3 text-[#4A4A4A] text-sm align-top leading-relaxed">
-                        {tx(info.whyEn, info.whyBn) || tx("Matches your interest and confidence profile", "আপনার আগ্রহ ও আত্মবিশ্বাসের সাথে মেলে")}
-                      </td>
-                      <td className="px-4 py-3 text-[#596573] text-sm align-top whitespace-nowrap">
-                        {info.count} {tx("occupations", "টি পেশা")}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Coherence note */}
-            {coherenceNote && (
-              <div className="border border-[#C8A96E] bg-[#FDF8F0] rounded-sm p-5">
-                <p className="font-bold text-sm text-[#2C3338] mb-3">{tx("One thing worth noticing", "একটি লক্ষণীয় বিষয়")}</p>
-                {coherenceNote.split("\n\n").map((para, i) => (
-                  <p key={i} className="text-sm text-[#4A4A4A] leading-relaxed font-serif mb-2 last:mb-0">{para}</p>
-                ))}
-              </div>
-            )}
-          </>
-        )}
-      </div>
-
-      {/* ══════════════════════════════════════════════
-          SECTION 2 — Occupations matched to you
-          ══════════════════════════════════════════════ */}
-      <div>
-        <div className="flex items-baseline gap-3 border-b border-[#C8A96E] pb-2 mb-4">
-          <span className="text-2xl font-serif font-bold text-[#A38771]">2</span>
-          <h3 className="text-xl font-serif font-bold text-[#1A2332]">{tx("Occupations matched to you", "আপনার সাথে মিলে যাওয়া পেশাসমূহ")}</h3>
-        </div>
-
-        <p className="text-sm text-[#2C3338] font-serif leading-relaxed mb-5">
-          {tx(
-            "Your profile was compared against all 85 Bangladeshi occupations in the database. None was excluded in advance and none was chosen by hand. Each was tested on three separate things — what you enjoy (45%), what you believe you can learn (30%), and what you want from work (25%).",
-            "আপনার প্রোফাইল ডেটাবেজের ৮৫টি বাংলাদেশি পেশার সাথে তুলনা করা হয়েছে। কোনোটিই আগে থেকে বাদ দেওয়া হয়নি। প্রতিটি তিনটি বিষয়ে পরীক্ষা করা হয়েছে — আপনি কী উপভোগ করেন (৪৫%), আপনি কী শিখতে পারবেন মনে করেন (৩০%), এবং কাজ থেকে কী চান (২৫%)।"
-          )}
-        </p>
-
-        {/* Bar chart — top 6 matches */}
-        <div className="mb-5">
-          <p className="text-xs font-bold text-[#596573] uppercase tracking-wider mb-3">{tx("Your strongest matches", "আপনার সবচেয়ে শক্তিশালী মিল")}</p>
-          <div className="relative">
-            {/* Score markers */}
-            <div className="flex text-[10px] text-[#7A8691] mb-1 ml-[180px] sm:ml-[220px] gap-0">
-              {[55, 75].map(v => (
-                <span key={v} style={{ left: `${((v - 50) / 50) * 100}%` }} className="absolute text-[10px] text-[#7A8691]">
-                  {v}
-                </span>
-              ))}
-            </div>
-            <div className="space-y-2">
-              {r.matches?.slice(0, 6).map((m: any, i: number) => {
-                const pct = Math.min(100, Math.max(0, ((m.match - 50) / 50) * 100));
-                const isStrong = m.match >= 75;
-                return (
-                  <div key={i} className="flex items-center gap-2">
-                    <span className="text-xs text-[#4A4A4A] text-right shrink-0 w-[160px] sm:w-[200px] truncate font-serif">{tx(m.name_en, m.name_bn)}</span>
-                    <div className="flex-1 bg-[#E8F0E8] rounded-sm h-5 relative overflow-hidden">
-                      <div
-                        className={`h-full rounded-sm transition-all ${isStrong ? "bg-[#3A7A3A]" : "bg-[#6BAD6B]"}`}
-                        style={{ width: `${Math.max(10, pct)}%` }}
-                      />
-                    </div>
-                    <span className="text-xs font-bold text-[#2C3338] w-8 text-right font-mono">{Math.round(m.match)}</span>
-                  </div>
-                );
-              })}
-            </div>
-            <p className="text-[10px] text-[#7A8691] mt-2 italic font-serif">
-              {tx("Figure 1 · Your six strongest matches. Green = strong match (75+)", "চিত্র ১ · আপনার ছয়টি শক্তিশালী মিল। সবুজ = শক্তিশালী মিল (৭৫+)")}
-            </p>
-          </div>
-        </div>
-
-        {/* Full occupation table */}
-        <div className="overflow-x-auto rounded-sm border border-[#EAEFF0]">
-          <table className="w-full text-sm text-left">
-            <thead>
-              <tr className="bg-[#2C3338] text-white text-xs uppercase tracking-wider">
-                <th className="px-4 py-3 font-bold w-8">#</th>
-                <th className="px-4 py-3 font-bold">{tx("Occupation", "পেশা")}</th>
-                <th className="px-4 py-3 font-bold text-right">{tx("Match", "মিল")}</th>
-                <th className="px-4 py-3 font-bold">{tx("Band", "স্তর")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {r.matches?.map((m: any, i: number) => (
-                <tr key={i} className={`border-b border-[#EAEFF0] ${i % 2 === 0 ? "bg-white" : "bg-[#FAFAFA]"}`}>
-                  <td className="px-4 py-2.5 text-[#A38771] font-mono text-xs">{i + 1}</td>
-                  <td className="px-4 py-2.5 font-semibold text-[#2C3338]">{tx(m.name_en, m.name_bn)}</td>
-                  <td className="px-4 py-2.5 text-right font-mono font-bold text-[#2C3338]">{Math.round(m.match)}</td>
-                  <td className={`px-4 py-2.5 text-sm ${bandStyle(m.band?.label_en)}`}>{tx(m.band?.label_en, m.band?.label_bn)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Treat as equal note */}
-        <p className="text-xs text-[#596573] italic mt-3 font-serif leading-relaxed">
-          {tx(
-            "Treat any two occupations within three points of each other as equal. Your first three carry the same score — all three suit you equally well, and the choice between them will rest on what kind of setting you want to work in, not on the number.",
-            "যেকোনো দুটো পেশা যদি তিন পয়েন্টের মধ্যে থাকে সেগুলো সমান মনে করুন। আপনার প্রথম তিনটি একই স্কোর বহন করে — তিনটিই সমানভাবে আপনার উপযুক্ত।"
-          )}
-        </p>
-
-        {/* What happens box */}
-        <div className="mt-4 border border-[#C8A96E] bg-[#FDF8F0] rounded-sm p-5">
-          <p className="font-bold text-sm text-[#2C3338] mb-2">{tx("What happens for almost everyone", "প্রায় সবার ক্ষেত্রেই যা ঘটে")}</p>
-          <p className="text-sm text-[#4A4A4A] leading-relaxed font-serif">
-            {tx(
-              "At least one occupation near the top of the list is one the respondent has never considered — usually because nobody they know does that work. In your case it may be Art Therapist or Special Education Teacher. Those are the most valuable part of the list. Look at them before you look at the occupations you had already thought of.",
-              "তালিকার শীর্ষের কাছাকাছি অন্তত একটি পেশা এমন যেটি উত্তরদাতা আগে কখনো বিবেচনা করেননি। এগুলোই তালিকার সবচেয়ে মূল্যবান অংশ। আপনি যে পেশাগুলো আগেই ভেবেছিলেন তা দেখার আগে এগুলো দেখুন।"
-            )}
-          </p>
-        </div>
-      </div>
-
-      {/* ══════════════════════════════════════════════
-          SECTION 3 — How to get there
-          ══════════════════════════════════════════════ */}
-      {r.pathways?.length > 0 && (
-        <div>
-          <div className="flex items-baseline gap-3 border-b border-[#C8A96E] pb-2 mb-4">
-            <span className="text-2xl font-serif font-bold text-[#A38771]">3</span>
-            <h3 className="text-xl font-serif font-bold text-[#1A2332]">{tx("How to get there", "সেখানে কীভাবে যাবেন")}</h3>
-          </div>
-          <p className="text-sm text-[#2C3338] font-serif leading-relaxed mb-5">
-            {r.track === "A"
-              ? tx("You have just finished HSC, so the routes below are written from that point. Beside each is the institution where you can verify the information yourself.",
-                  "আপনি সবে এইচএসসি শেষ করেছেন, তাই নিচের পথগুলো সেই বিন্দু থেকে লেখা হয়েছে। প্রতিটির পাশে সেই প্রতিষ্ঠান আছে যেখানে আপনি নিজে তথ্যটি যাচাই করতে পারবেন।")
-              : tx("You are at university or have graduated. The routes below show what comes next from your current stage.",
-                  "আপনি বিশ্ববিদ্যালয়ে আছেন বা স্নাতক সম্পন্ন করেছেন। নিচের পথগুলো আপনার বর্তমান অবস্থান থেকে পরবর্তী পদক্ষেপ দেখাচ্ছে।")}
-          </p>
-
-          {r.pathways.map((sec: any, si: number) => (
-            <div key={si} className="mb-6">
-              <p className="text-xs font-bold text-[#A38771] uppercase tracking-wider mb-2">{tx(`For ${sec.cluster}`, `${sec.cluster}-এর জন্য`)}</p>
-              <div className="overflow-x-auto rounded-sm border border-[#EAEFF0]">
-                <table className="w-full text-sm text-left">
-                  <thead>
-                    <tr className="bg-[#2C3338] text-white text-xs uppercase tracking-wider">
-                      <th className="px-3 py-2.5 font-bold">{tx("Occupation", "পেশা")}</th>
-                      <th className="px-3 py-2.5 font-bold">{tx("Your next step", "আপনার পরবর্তী পদক্ষেপ")}</th>
-                      <th className="px-3 py-2.5 font-bold">{tx("Where to verify", "যেখানে যাচাই করবেন")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sec.entries.map((e: any, ei: number) => (
-                      <tr key={ei} className={`border-b border-[#EAEFF0] last:border-b-0 ${ei % 2 === 0 ? "bg-white" : "bg-[#FAFAFA]"}`}>
-                        <td className="px-3 py-2.5 font-semibold text-[#2C3338] align-top">{tx(e.occ_en, e.occ_bn)}</td>
-                        <td className="px-3 py-2.5 text-[#4A4A4A] align-top">{tx(e.next_en, e.next_bn)}</td>
-                        <td className="px-3 py-2.5 align-top">
-                          <div className="font-semibold text-[#2C3338] text-xs">{tx(e.institution_en, e.institution_bn)}</div>
-                          <a href={`https://${e.verify_en}`} target="_blank" rel="noopener noreferrer" className="text-[#A38771] hover:underline text-[10px]">{e.verify_en}</a>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ))}
-
-          <div className="border border-[#C3E8C3] bg-[#F0FAF0] rounded-sm p-5">
-            <p className="font-bold text-sm text-[#2C5F2E] mb-2">{tx("An important observation", "একটি গুরুত্বপূর্ণ পর্যবেক্ষণ")}</p>
-            <p className="text-sm text-[#2C5F2E] leading-relaxed font-serif">
-              {tx(
-                "Notice that four of your top five occupations share the same first step: a degree in Psychology or Education. This means you do not have to choose between five paths right now. One decision keeps four doors open at once. At eighteen that is the intelligent move — choose the subject that keeps the largest number of options alive.",
-                "লক্ষ্য করুন যে আপনার শীর্ষ পাঁচটি পেশার মধ্যে চারটির প্রথম পদক্ষেপ একই: মনোবিজ্ঞান বা শিক্ষায় ডিগ্রি। একটি সিদ্ধান্ত একসাথে চারটি দরজা খোলা রাখে।"
-              )}
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* ══════════════════════════════════════════════
-          SECTION 4 — What to study
-          ══════════════════════════════════════════════ */}
-      {r.hscGroup && r.hscGroup.sections?.length > 0 && r.track === "A" && (
-        <div>
-          <div className="flex items-baseline gap-3 border-b border-[#C8A96E] pb-2 mb-4">
-            <span className="text-2xl font-serif font-bold text-[#A38771]">4</span>
-            <h3 className="text-xl font-serif font-bold text-[#1A2332]">{tx("What to study", "কী পড়বেন")}</h3>
-          </div>
-          <p className="text-sm text-[#2C3338] font-serif leading-relaxed mb-5">
-            {tx("To reach the occupations on your list, these are the group and the subjects that will take you there.", "আপনার তালিকার পেশায় পৌঁছাতে, এই গ্রুপ ও বিষয়গুলো আপনাকে সেখানে নিয়ে যাবে।")}
-          </p>
-
-          {/* HSC group box */}
-          <div className="mb-5">
-            <p className="text-xs font-bold text-[#A38771] uppercase tracking-wider mb-2">{tx("Your HSC group", "আপনার এইচএসসি গ্রুপ")}</p>
-            <p className="text-sm text-[#4A4A4A] font-serif leading-relaxed">{tx(r.hscGroup.note_en, r.hscGroup.note_bn)}</p>
-          </div>
-
-          {r.hscGroup.sections.map((sec: any, si: number) => (
-            <div key={si} className="mb-6">
-              <p className="text-xs font-bold text-[#A38771] uppercase tracking-wider mb-2">
-                {tx("Degree subjects that match your list", "আপনার তালিকার সাথে মিলে যাওয়া ডিগ্রি বিষয়")}
-                {r.hscGroup.sections.length > 1 && ` — ${sec.cluster}`}
-              </p>
-              <div className="overflow-x-auto rounded-sm border border-[#EAEFF0]">
-                <table className="w-full text-sm text-left">
-                  <thead>
-                    <tr className="bg-[#2C3338] text-white text-xs uppercase tracking-wider">
-                      <th className="px-3 py-2.5 font-bold">{tx("Subject", "বিষয়")}</th>
-                      <th className="px-3 py-2.5 font-bold">{tx("How you enter", "কীভাবে ভর্তি হবেন")}</th>
-                      <th className="px-3 py-2.5 font-bold">{tx("Where it leads", "কোথায় নিয়ে যাবে")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sec.subjects.map((s: any, i: number) => (
-                      <tr key={i} className={`border-b border-[#EAEFF0] last:border-b-0 ${i % 2 === 0 ? "bg-white" : "bg-[#FAFAFA]"}`}>
-                        <td className="px-3 py-2.5 font-semibold text-[#2C3338]">{tx(s.subject_en, s.subject_bn)}</td>
-                        <td className="px-3 py-2.5 text-[#4A4A4A]">{tx(s.entry_en, s.entry_bn)}</td>
-                        <td className="px-3 py-2.5 text-[#596573]">{tx(s.leads_en, s.leads_bn)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ))}
-
-          <div className="mt-2">
-            <p className="text-xs font-bold text-[#A38771] uppercase tracking-wider mb-2">{tx("Subjects to strengthen from now", "এখন থেকে যে বিষয়গুলো শক্তিশালী করবেন")}</p>
-            <p className="text-sm text-[#4A4A4A] font-serif leading-relaxed">{tx(r.hscGroup.strengthenNow_en, r.hscGroup.strengthenNow_bn)}</p>
-          </div>
-        </div>
-      )}
-
-      {/* ══════════════════════════════════════════════
-          SECTION 5 — Training and skills
-          ══════════════════════════════════════════════ */}
-      {r.training?.length > 0 && (
-        <div>
-          <div className="flex items-baseline gap-3 border-b border-[#C8A96E] pb-2 mb-4">
-            <span className="text-2xl font-serif font-bold text-[#A38771]">5</span>
-            <h3 className="text-xl font-serif font-bold text-[#1A2332]">{tx("Training and skills", "প্রশিক্ষণ ও দক্ষতা")}</h3>
-          </div>
-          <p className="text-sm text-[#2C3338] font-serif leading-relaxed mb-5">
-            {tx(
-              "A degree opens a door; training is what makes you competent to walk through it. The courses below relate directly to your strongest fields. You do not need all of them — choose the one that matches the path you intend to test first.",
-              "একটি ডিগ্রি দরজা খুলে দেয়; প্রশিক্ষণ আপনাকে সেই দরজা দিয়ে হাঁটার যোগ্যতা দেয়।"
-            )}
-          </p>
-
-          {r.training.map((sec: any, si: number) => (
-            <div key={si} className="mb-6">
-              <p className="text-xs font-bold text-[#A38771] uppercase tracking-wider mb-2">
-                {tx(`For ${sec.cluster}`, `${sec.cluster}-এর জন্য`)}
-              </p>
-              <div className="overflow-x-auto rounded-sm border border-[#EAEFF0]">
-                <table className="w-full text-sm text-left">
-                  <thead>
-                    <tr className="bg-[#2C3338] text-white text-xs uppercase tracking-wider">
-                      <th className="px-3 py-2.5 font-bold">{tx("Course", "কোর্স")}</th>
-                      <th className="px-3 py-2.5 font-bold">{tx("Institution", "প্রতিষ্ঠান")}</th>
-                      <th className="px-3 py-2.5 font-bold">{tx("Type", "ধরন")}</th>
-                      <th className="px-3 py-2.5 font-bold">{tx("Length", "মেয়াদ")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sec.entries.map((e: any, i: number) => (
-                      <tr key={i} className={`border-b border-[#EAEFF0] last:border-b-0 ${i % 2 === 0 ? "bg-white" : "bg-[#FAFAFA]"}`}>
-                        <td className="px-3 py-2.5 font-semibold text-[#2C3338]">{tx(e.en, e.bn) || e.bn}</td>
-                        <td className="px-3 py-2.5 text-[#596573]">{e.provider}</td>
-                        <td className="px-3 py-2.5">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-sm border ${kindColor[e.kind] || "text-gray-600 bg-gray-50 border-gray-200"}`}>
-                            {tx(kindLabel[e.kind]?.en, kindLabel[e.kind]?.bn) || e.kind}
-                          </span>
-                        </td>
-                        <td className="px-3 py-2.5 text-[#596573] text-xs">{e.dur}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ))}
-
-          {/* Cross-cutting skills table */}
-          {r.crossCuttingSkills?.length > 0 && (
-            <div className="mt-4">
-              <p className="text-xs font-bold text-[#A38771] uppercase tracking-wider mb-2">{tx("Skills you will need whichever way you go", "যে পথেই যান এই দক্ষতাগুলো লাগবে")}</p>
-              <div className="overflow-x-auto rounded-sm border border-[#EAEFF0]">
-                <table className="w-full text-sm text-left">
-                  <thead>
-                    <tr className="bg-[#2C3338] text-white text-xs uppercase tracking-wider">
-                      <th className="px-3 py-2.5 font-bold">{tx("Skill", "দক্ষতা")}</th>
-                      <th className="px-3 py-2.5 font-bold">{tx("Where to learn it", "কোথায় শিখবেন")}</th>
-                      <th className="px-3 py-2.5 font-bold">{tx("Why it matters to you", "আপনার জন্য কেন গুরুত্বপূর্ণ")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {r.crossCuttingSkills.map((s: any, i: number) => (
-                      <tr key={i} className={`border-b border-[#EAEFF0] last:border-b-0 ${i % 2 === 0 ? "bg-white" : "bg-[#FAFAFA]"}`}>
-                        <td className="px-3 py-2.5 font-semibold text-[#2C3338]">{tx(s.name_en, s.name_bn)}</td>
-                        <td className="px-3 py-2.5 text-[#596573]">{s.provider}</td>
-                        <td className="px-3 py-2.5 text-[#4A4A4A] font-serif text-xs leading-relaxed">{tx(s.why_en, s.why_bn) || tx("Directly relevant to your strongest occupations", "আপনার শক্তিশালী পেশাগুলোর জন্য সরাসরি প্রাসঙ্গিক")}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-[10px] text-[#7A8691] mt-2 italic font-serif">
-                {tx("Course names, lengths and fees change. Verify current details with the institution before committing money or time.", "কোর্সের নাম, মেয়াদ ও ফি পরিবর্তিত হতে পারে। অর্থ বা সময় ব্যয়ের আগে প্রতিষ্ঠানের সাথে বর্তমান তথ্য যাচাই করুন।")}
-              </p>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ══════════════════════════════════════════════
-          SECTION 6 — Online courses and YouTube
-          ══════════════════════════════════════════════ */}
-      {r.online && (
-        <div>
-          <div className="flex items-baseline gap-3 border-b border-[#C8A96E] pb-2 mb-4">
-            <span className="text-2xl font-serif font-bold text-[#A38771]">6</span>
-            <h3 className="text-xl font-serif font-bold text-[#1A2332]">{tx("Online courses and YouTube channels", "অনলাইন কোর্স ও ইউটিউব চ্যানেল")}</h3>
-          </div>
-          <p className="text-sm text-[#2C3338] font-serif leading-relaxed mb-5">
-            {tx("Almost everything below is free, and you can begin today from home. None of it requires waiting for university admission.", "নিচের প্রায় সবকিছুই বিনামূল্যে, এবং আপনি আজ থেকেই বাড়িতে বসে শুরু করতে পারবেন।")}
-          </p>
-
-          {/* Online courses */}
-          <p className="text-xs font-bold text-[#A38771] uppercase tracking-wider mb-2">{tx("Online courses", "অনলাইন কোর্স")}</p>
-          <div className="overflow-x-auto rounded-sm border border-[#EAEFF0] mb-6">
-            <table className="w-full text-sm text-left">
-              <thead>
-                <tr className="bg-[#2C3338] text-white text-xs uppercase tracking-wider">
-                  <th className="px-3 py-2.5 font-bold">{tx("Course", "কোর্স")}</th>
-                  <th className="px-3 py-2.5 font-bold">{tx("Platform", "প্ল্যাটফর্ম")}</th>
-                  <th className="px-3 py-2.5 font-bold">{tx("Cost", "খরচ")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {r.online.courses.map((c: any, i: number) => (
-                  <tr key={i} className={`border-b border-[#EAEFF0] last:border-b-0 ${i % 2 === 0 ? "bg-white" : "bg-[#FAFAFA]"}`}>
-                    <td className="px-3 py-2.5 font-semibold text-[#2C3338]">{tx(c.name_en, c.name_bn)}</td>
-                    <td className="px-3 py-2.5 text-[#596573]">{c.platform}</td>
-                    <td className="px-3 py-2.5 font-bold text-green-700 text-xs">{tx(c.cost_en, c.cost_bn)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* YouTube channels */}
-          <p className="text-xs font-bold text-[#A38771] uppercase tracking-wider mb-1">{tx("YouTube channels", "ইউটিউব চ্যানেল")}</p>
-          <p className="text-[11px] text-[#7A8691] italic mb-2 font-serif">{tx("Search by name — links change, names do not.", "নাম দিয়ে সার্চ করুন — লিঙ্ক বদলায়, নাম বদলায় না।")}</p>
-          <div className="overflow-x-auto rounded-sm border border-[#EAEFF0]">
-            <table className="w-full text-sm text-left">
-              <thead>
-                <tr className="bg-[#2C3338] text-white text-xs uppercase tracking-wider">
-                  <th className="px-3 py-2.5 font-bold">{tx("Channel", "চ্যানেল")}</th>
-                  <th className="px-3 py-2.5 font-bold">{tx("Why it helps you", "কেন আপনার কাজে আসবে")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {r.online.youtube.map((y: any, i: number) => (
-                  <tr key={i} className={`border-b border-[#EAEFF0] last:border-b-0 ${i % 2 === 0 ? "bg-white" : "bg-[#FAFAFA]"}`}>
-                    <td className="px-3 py-2.5 font-semibold text-[#2C3338] whitespace-nowrap">{tx(y.channel_en, y.channel_bn)}</td>
-                    <td className="px-3 py-2.5 text-[#4A4A4A] font-serif text-xs leading-relaxed">{tx(y.why_en, y.why_bn)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* ══════════════════════════════════════════════
-          SECTION 7 — Extracurricular activities
-          ══════════════════════════════════════════════ */}
-      {r.extracurricular?.length > 0 && (
-        <div>
-          <div className="flex items-baseline gap-3 border-b border-[#C8A96E] pb-2 mb-4">
-            <span className="text-2xl font-serif font-bold text-[#A38771]">7</span>
-            <h3 className="text-xl font-serif font-bold text-[#1A2332]">{tx("Extracurricular activities", "সহশিক্ষা কার্যক্রম")}</h3>
-          </div>
-          <p className="text-sm text-[#2C3338] font-serif leading-relaxed mb-5">
-            {tx(
-              "These carry no marks in an admission test. But in a job interview, in a scholarship application, and in becoming sure of yourself, they are what make the difference. The activities below are matched to your own three types.",
-              "এগুলো ভর্তি পরীক্ষায় কোনো নম্বর বহন করে না। কিন্তু চাকরির সাক্ষাৎকারে, বৃত্তির আবেদনে এগুলোই পার্থক্য তৈরি করে।"
-            )}
-          </p>
-          {r.extracurricular.map((sec: any, si: number) => (
-            <div key={si} className="mb-5">
-              <p className="text-sm font-bold text-[#2C3338] mb-2">
-                {tx(`For ${sec.label_en} — your ${si === 0 ? "highest" : si === 1 ? "second" : "third"}, at ${sec.score}`,
-                    `${sec.label_bn}-এর জন্য — আপনার ${si === 0 ? "সর্বোচ্চ" : si === 1 ? "দ্বিতীয়" : "তৃতীয়"}, স্কোর ${sec.score}`)}
-              </p>
-              <ol className="space-y-2">
-                {sec.activities.map((act: any, ai: number) => (
-                  <li key={ai} className="flex items-start gap-3 text-sm text-[#4A4A4A] font-serif leading-relaxed">
-                    <span className="text-[#A38771] font-bold shrink-0 w-5">{ai + 1}.</span>
-                    <span>{tx(act.en, act.bn)}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* ══════════════════════════════════════════════
-          SECTION 8 — Overseas
-          ══════════════════════════════════════════════ */}
-      {r.overseas && (
-        <div>
-          <div className="flex items-baseline gap-3 border-b border-[#C8A96E] pb-2 mb-4">
-            <span className="text-2xl font-serif font-bold text-[#A38771]">8</span>
-            <h3 className="text-xl font-serif font-bold text-[#1A2332]">{tx("Study and work opportunities abroad", "বিদেশে পড়াশোনা ও কাজের সুযোগ")}</h3>
-          </div>
-          <div className="border border-amber-300 bg-amber-50 rounded-sm p-4 text-sm text-amber-900 leading-relaxed mb-5 font-serif">
-            ⚠️ {tx(r.overseas.fraudWarning_en, r.overseas.fraudWarning_bn)}
-          </div>
-          {r.overseas.sections?.map((sec: any, i: number) => (
-            <div key={i} className="mb-4 p-4 bg-[#FAF7F2] border border-[#EAEFF0] rounded-sm">
-              <p className="font-bold text-xs text-[#A38771] uppercase tracking-wider mb-2">{sec.cluster}</p>
-              <div className="space-y-2">
-                {sec.routes?.map((rt: any, j: number) => (
-                  <div key={j} className="text-sm text-[#2C3338] font-serif">
-                    <strong>{rt.t}</strong> <span className="text-[#7A8691]">({rt.auth})</span> — <span className="text-[#596573]">{rt.scope}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-          {r.overseas.showScholarships && r.overseas.scholarships?.length > 0 && (
-            <div className="mt-4">
-              <p className="text-xs font-bold text-[#A38771] uppercase tracking-wider mb-2">{tx("Scholarships", "বৃত্তি")}</p>
-              <div className="space-y-2">
-                {r.overseas.scholarships.map((s: any, i: number) => (
-                  <div key={i} className="p-3 bg-[#FAF7F2] border border-[#EAEFF0] rounded-sm text-sm font-serif">
-                    <span className="font-semibold text-[#2C3338]">{s.name}</span> — <span className="text-[#596573]">{s.where}</span>
-                    {s.note && <p className="text-[#7A8691] text-xs mt-1">{s.note}</p>}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ══════════════════════════════════════════════
-          SECTION 9 — What to do in the next 30 days
-          ══════════════════════════════════════════════ */}
-      {(r.nextSteps?.en?.length > 0 || r.nextSteps?.bn?.length > 0) && (
-        <div>
-          <div className="flex items-baseline gap-3 border-b border-[#C8A96E] pb-2 mb-4">
-            <span className="text-2xl font-serif font-bold text-[#A38771]">9</span>
-            <h3 className="text-xl font-serif font-bold text-[#1A2332]">{tx("What to do in the next 30 days", "আগামী ৩০ দিনে কী করবেন")}</h3>
-          </div>
-          <ol className="space-y-4">
-            {(isBn ? r.nextSteps.bn : r.nextSteps.en).map((step: string, i: number) => (
-              <li key={i} className="flex items-start gap-4">
-                <span className="w-7 h-7 rounded-full bg-[#2C3338] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 font-mono">{i + 1}</span>
-                <span className="text-sm text-[#2C3338] leading-relaxed font-serif">{step}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
-
-      {/* ══════════════════════════════════════════════
-          RIASEC Technical Profile (collapsible)
-          ══════════════════════════════════════════════ */}
-      <details className="group border border-[#EAEFF0] rounded-sm overflow-hidden">
-        <summary className="bg-[#FAF7F2] px-5 py-3 cursor-pointer text-xs font-bold text-[#596573] uppercase tracking-wider select-none list-none flex justify-between items-center">
-          {tx("Your RIASEC profile — Interest vs. Confidence", "আপনার RIASEC প্রোফাইল — আগ্রহ বনাম আত্মবিশ্বাস")}
-          <span className="text-[#A38771] group-open:rotate-180 transition-transform">▾</span>
-        </summary>
-        <div className="p-5">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left">
-              <thead>
-                <tr className="border-b border-[#EAEFF0] text-[#7A8691] uppercase tracking-wider text-[11px]">
-                  <th className="py-2.5 font-bold">{tx("Holland Type", "হল্যান্ড ধরন")}</th>
-                  <th className="py-2.5 text-right font-bold">{tx("Interest", "আগ্রহ")}</th>
-                  <th className="py-2.5 text-right font-bold">{tx("Confidence", "আত্মবিশ্বাস")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {Object.keys(r.typeLabels_en || {}).map((code) => (
-                  <tr key={code} className="border-b border-[#EAEFF0]">
-                    <td className="py-2.5 font-semibold text-[#2C3338]">{tx(r.typeLabels_en?.[code], r.typeLabels_bn?.[code])} ({code})</td>
-                    <td className="py-2.5 text-right font-mono font-bold text-[#A38771]">{r.interest?.[code]?.toFixed(1)}</td>
-                    <td className="py-2.5 text-right font-mono text-[#2C3338]">{r.confidence?.[code]?.toFixed(1)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-5 text-xs text-[#7A8691]">
-            <span>{tx("Clarity", "স্বচ্ছতা")}: <strong className="text-[#2C3338]">{r.clarity?.toFixed(1)}</strong></span>
-            <span>{tx("Coherence", "সংগতি")}: <strong className="text-[#2C3338]">{r.coherence}/3</strong></span>
-            <span>{tx("Track", "ট্র্যাক")}: <strong className="text-[#2C3338]">{r.track}</strong></span>
-          </div>
-        </div>
-      </details>
-
-    </div>
-  );
-}
-
-/* =========================================================================
-   3. PCS-BD DETAILED REPORT (Parenting Capability Scale - Bangladesh)
-   ========================================================================= */
-
-// Domain colour palette (index → tailwind classes)
-const DOMAIN_COLORS: Record<number, { bg: string; border: string; text: string; bar: string }> = {
-  0: { bg: "bg-orange-50",  border: "border-orange-200", text: "text-orange-800", bar: "bg-orange-400" },
-  1: { bg: "bg-blue-50",    border: "border-blue-200",   text: "text-blue-800",   bar: "bg-blue-400"   },
-  2: { bg: "bg-teal-50",    border: "border-teal-200",   text: "text-teal-800",   bar: "bg-teal-500"   },
-  3: { bg: "bg-violet-50",  border: "border-violet-200", text: "text-violet-800", bar: "bg-violet-400" },
-  4: { bg: "bg-amber-50",   border: "border-amber-200",  text: "text-amber-800",  bar: "bg-amber-400"  },
-  5: { bg: "bg-rose-50",    border: "border-rose-200",   text: "text-rose-700",   bar: "bg-rose-400"   },
-  6: { bg: "bg-cyan-50",    border: "border-cyan-200",   text: "text-cyan-800",   bar: "bg-cyan-500"   },
-};
-
-function pcsBandMeta(score: number | null) {
-  if (score === null) return { color: "bg-gray-400", label_en: "N/A", label_bn: "N/A" };
-  if (score < 40)  return { color: "bg-rose-500",   label_en: "Needs Urgent Attention", label_bn: "জরুরি মনোযোগ প্রয়োজন" };
-  if (score < 55)  return { color: "bg-orange-400", label_en: "Needs Attention",        label_bn: "মনোযোগ প্রয়োজন" };
-  if (score < 70)  return { color: "bg-amber-400",  label_en: "Developing",             label_bn: "বিকাশমান" };
-  if (score < 85)  return { color: "bg-emerald-500",label_en: "Effective",              label_bn: "কার্যকর" };
-  return               { color: "bg-green-600",    label_en: "Highly Effective",       label_bn: "অত্যন্ত কার্যকর" };
-}
 
 // Static bilingual content (narratives, action plan, referrals)
+const DOMAIN_COLORS = [
+  { bar: "bg-sky-500", bg: "bg-sky-50", border: "border-sky-200", text: "text-sky-800" },
+  { bar: "bg-violet-500", bg: "bg-violet-50", border: "border-violet-200", text: "text-violet-800" },
+  { bar: "bg-amber-500", bg: "bg-amber-50", border: "border-amber-200", text: "text-amber-800" },
+  { bar: "bg-rose-500", bg: "bg-rose-50", border: "border-rose-200", text: "text-rose-800" },
+  { bar: "bg-teal-500", bg: "bg-teal-50", border: "border-teal-200", text: "text-teal-800" },
+  { bar: "bg-orange-500", bg: "bg-orange-50", border: "border-orange-200", text: "text-orange-800" },
+  { bar: "bg-indigo-500", bg: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-800" },
+] as const;
+
 const PCS_DOMAIN_NARRATIVES: Record<string, { icon: string; title_en: string; title_bn: string; high_en: string; high_bn: string; low_en: string; low_bn: string; tips_en: string[]; tips_bn: string[] }> = {
   TP: {
     icon: "⏰",
@@ -1372,6 +820,8 @@ function PcsReport({ r }: { r: Record<string, any> }) {
         )}
       </div>
 
+      <PcsProfileChart domainKeys={domainKeys} domainResults={r.domainResults || {}} lang={lang} />
+
       {/* ── Safeguarding Flags ── */}
       {r.flagsFired?.length > 0 && (
         <div className="bg-rose-50 border border-rose-300 text-rose-900 p-4 rounded-sm text-xs leading-relaxed">
@@ -1391,11 +841,13 @@ function PcsReport({ r }: { r: Record<string, any> }) {
         </div>
         <div className="flex flex-col sm:flex-row items-center gap-6">
           <div className="w-full sm:w-48 shrink-0">
-            <img
-              src="/pcs-domain-wheel.jpg"
-              alt={tx("Parenting domain wheel", "অভিভাবকত্ব ডোমেইন চাকা")}
-              className="w-full rounded-sm border border-[#EAEFF0]"
-            />
+            <div
+              role="img"
+              aria-label={tx("Parenting domain wheel", "অভিভাবকত্ব ডোমেইন চাকা")}
+              className="w-full aspect-square rounded-sm border border-[#EAEFF0] bg-gradient-to-br from-sky-100 via-violet-100 to-amber-100 flex items-center justify-center p-5 text-center text-xs font-bold text-[#596573]"
+            >
+              {tx("Seven parenting domains", "অভিভাবকত্বের সাতটি ডোমেইন")}
+            </div>
           </div>
           {/* Domain Bars */}
           <div className="flex-1 w-full space-y-2.5">
@@ -1503,6 +955,11 @@ function PcsReport({ r }: { r: Record<string, any> }) {
                 <p className="text-xs text-[#4A4A4A] leading-relaxed mb-3">
                   {t ? (isHigh ? nar.high_en : nar.low_en) : (isHigh ? nar.high_bn : nar.low_bn)}
                 </p>
+                <div className="mb-3 p-3 border-l-2 border-[#A38771] bg-[#FAF7F2] text-[11px] text-[#596573] leading-relaxed">
+                  {t
+                    ? `Your current score is ${dr.index ?? "not available"} out of 100. This is a snapshot of present behaviour, not a permanent label. A strong score usually reflects repeated everyday habits, while a lower score points to a practical area where small, consistent changes can improve the child's experience. For example, a parent who is busy with work can begin with one uninterrupted 20-minute conversation, and a parent working on safety can create a simple shared rule about screens, privacy and asking for help.`
+                    : `আপনার বর্তমান স্কোর ${dr.index ?? "পাওয়া যায়নি"} / ১০০। এটি আপনার স্থায়ী পরিচয় বা ভালো মন্দের চূড়ান্ত রায় নয়; বর্তমানে কী ধরনের অভ্যাস বেশি দেখা যাচ্ছে তার একটি চিত্র। বেশি স্কোর সাধারণত নিয়মিত ইতিবাচক আচরণের প্রতিফলন, আর কম স্কোর এমন একটি ব্যবহারিক ক্ষেত্রের ইঙ্গিত দেয় যেখানে ছোট কিন্তু ধারাবাহিক পরিবর্তন সন্তানের অভিজ্ঞতা উন্নত করতে পারে। উদাহরণ হিসেবে, কাজের ব্যস্ততা থাকলে প্রতিদিন ২০ মিনিট নিরবচ্ছিন্ন কথোপকথন দিয়ে শুরু করা যায়। নিরাপত্তার ক্ষেত্রে স্ক্রিন, ব্যক্তিগত গোপনীয়তা এবং বিপদে কাকে জানাতে হবে সে বিষয়ে সন্তানের সঙ্গে একটি সহজ পারিবারিক নিয়ম তৈরি করা যায়।`}
+                </div>
                 <div className="bg-[#FAF7F2] border border-[#EAEFF0] rounded-sm p-3">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#2C3338] block mb-1.5">
                     {tx("Practical steps", "ব্যবহারিক পদক্ষেপ")}
@@ -1531,11 +988,13 @@ function PcsReport({ r }: { r: Record<string, any> }) {
         </div>
         {/* Journey Visual */}
         <div className="px-5 pt-5">
-          <img
-            src="/pcs-growth-journey.jpg"
-            alt={tx("Parenting growth journey", "অভিভাবকত্বের বিকাশ যাত্রা")}
-            className="w-full rounded-sm border border-[#EAEFF0] mb-5"
-          />
+          <div
+            role="img"
+            aria-label={tx("Parenting growth journey", "অভিভাবকত্বের বিকাশ যাত্রা")}
+            className="w-full rounded-sm border border-[#EAEFF0] mb-5 px-5 py-8 bg-gradient-to-r from-sky-50 via-emerald-50 to-amber-50 text-center text-xs font-bold text-[#596573]"
+          >
+            {tx("Observe → Practise → Strengthen → Review", "পর্যবেক্ষণ → অনুশীলন → উন্নতি → পর্যালোচনা")}
+          </div>
         </div>
         <div className="px-5 pb-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {PCS_THIRTY_DAY_PLAN.map((week, i) => (

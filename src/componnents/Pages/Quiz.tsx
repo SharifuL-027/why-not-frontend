@@ -281,9 +281,15 @@ export default function Quiz() {
       } else {
         navigate(`/tests/${slug}/result/${result.responseId}`);
       }
-    } catch (err) {
+    } catch (err: any) {
       setSubmitting(false);
-      alert(lang === "en" ? "Submission error. Please ensure all answers are completed." : "সাবমিট করতে সমস্যা হয়েছে। সব প্রশ্নের উত্তর দিয়ে আবার চেষ্টা করুন।");
+      const serverMessage = err?.response?.data?.message;
+      alert(
+        serverMessage ||
+          (lang === "en"
+            ? "Submission error. Please ensure all answers are completed."
+            : "সাবমিট করতে সমস্যা হয়েছে। সব প্রশ্নের উত্তর দিয়ে আবার চেষ্টা করুন।")
+      );
     }
   };
 
@@ -295,6 +301,21 @@ export default function Quiz() {
     if (isMcrrs && !careDone) {
       setCareDone(true);
       return;
+    }
+    if (slug === "cfi-bd") {
+      const missingIndex = questions.findIndex((question) => {
+        const answer = answers[question.id];
+        return answer === undefined || answer === null || answer === "";
+      });
+      if (missingIndex !== -1) {
+        setCursor(missingIndex);
+        alert(
+          lang === "en"
+            ? `Please answer question ${missingIndex + 1} before submitting.`
+            : `সাবমিট করার আগে ${missingIndex + 1} নম্বর প্রশ্নের উত্তর দিন।`
+        );
+        return;
+      }
     }
     await submitFinal();
   };

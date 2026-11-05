@@ -1,0 +1,92 @@
+import type { CfiBdReportData } from "./types";
+
+export const sampleCfiBdReportData: CfiBdReportData = {
+  instrumentSlug: "cfi-bd",
+  reportNumber: "CFI-BD-PREVIEW",
+  participantName: "Nusrat Jahan",
+  date: "November 4, 2026",
+  hollandCode: ["S", "A", "I"],
+  typeLabels: {
+    R: { en: "Realistic", bn: "বাস্তবধর্মী" },
+    I: { en: "Investigative", bn: "অনুসন্ধানী" },
+    A: { en: "Artistic", bn: "শিল্পমনস্ক" },
+    S: { en: "Social", bn: "সামাজিক" },
+    E: { en: "Enterprising", bn: "উদ্যোগী" },
+    C: { en: "Conventional", bn: "সুশৃঙ্খল" },
+  },
+  interest: { R: 28, I: 69, A: 88, S: 94, E: 38, C: 34 },
+  confidence: { R: 42, I: 63, A: 74, S: 90, E: 45, C: 58 },
+  values: { SEC: 62, INC: 50, PRS: 50, SRV: 100, AUT: 88, BAL: 88 },
+  occupations: [
+    { name: "Special Education Teacher", score: 94, band: "Strong fit", cluster: "Education & Training" },
+    { name: "Counselling Psychologist", score: 94, band: "Strong fit", cluster: "Human Services & Development" },
+    { name: "Art Therapist", score: 94, band: "Strong fit", cluster: "Human Services & Development" },
+    { name: "Clinical Psychologist", score: 90, band: "Strong fit", cluster: "Health Science" },
+    { name: "Early Childhood Educator", score: 87, band: "Strong fit", cluster: "Education & Training" },
+    { name: "Secondary School Teacher", score: 83, band: "Strong fit", cluster: "Education & Training" },
+  ],
+  training: [
+    { title: "B.Ed / M.Ed", provider: "National University · BOU", duration: "1–2 years" },
+    { title: "NTRCA registration preparation", provider: "NTRCA", duration: "3–6 months" },
+    { title: "Inclusive and special education", provider: "NAEM · BRAC IED", duration: "3–6 months" },
+  ],
+  crossCuttingSkills: [
+    { key: "research", en: "Statistics and research methods", bn: "পরিসংখ্যান ও গবেষণা পদ্ধতি" },
+    { key: "communication", en: "Communication and presenting", bn: "যোগাযোগ ও উপস্থাপনা" },
+  ],
+  pathways: [
+    { step: "Choose a target field", route: "Review your top occupations and speak with a practitioner.", institution: "DSHE · dshe.gov.bd" },
+    { step: "Select an academic route", route: "Apply through the relevant university or professional admission process.", institution: "DU · du.ac.bd" },
+    { step: "Build supervised experience", route: "Complete placement, practicum or inclusive education training.", institution: "BRAC IED · bracied.bracu.ac.bd" },
+    { step: "Meet professional requirements", route: "Check registration, recruitment and regulatory requirements.", institution: "BPA · bpa-bd.org" },
+  ],
+  subjects: [
+    { subject: "Psychology", entry: "University unit admission test", leads: "Counselling and clinical psychology" },
+    { subject: "Education / Child Development", entry: "University admission process", leads: "Special education and school teaching" },
+    { subject: "Social Work", entry: "University admission process", leads: "Counselling and human services" },
+    { subject: "Fine Arts", entry: "Charukala admission test plus portfolio", leads: "Art therapy and creative education" },
+    { subject: "English / Bangla", entry: "University unit admission test", leads: "Secondary teaching and communication" },
+  ],
+  resources: {
+    courses: [
+      { name: "Muktapaath", access: "Free", use: "Bangla skills and employability" },
+      { name: "Coursera", access: "Free / paid", use: "Psychology and research foundations" },
+    ],
+    youtube: [
+      { name: "CrashCourse Psychology", access: "YouTube", use: "Concept refreshers" },
+      { name: "10 Minute School", access: "YouTube", use: "Study and communication" },
+      { name: "Psych2Go", access: "YouTube", use: "Accessible psychology explanations" },
+    ],
+  },
+  activities: [
+    { type: "Social", recommendation: "Volunteer with children or join peer-support activities." },
+    { type: "Artistic", recommendation: "Build an art, writing or expressive-arts portfolio." },
+    { type: "Investigative", recommendation: "Join a research, debate or data-literacy club." },
+  ],
+  preferences: [
+    { trait: "Organisation and punctuality", tendency: "Moderate", tendencyBn: "মাঝারি" },
+    { trait: "Comfort working in a team", tendency: "High", tendencyBn: "উচ্চ" },
+    { trait: "Handling pressure", tendency: "Moderate", tendencyBn: "মাঝারি" },
+    { trait: "Openness to new things", tendency: "High", tendencyBn: "উচ্চ" },
+    { trait: "Patience with repetitive work", tendency: "Moderate", tendencyBn: "মাঝারি" },
+  ],
+  international: [
+    { title: "International schools in the Gulf", authority: "DSHE", scope: "B.Ed and 2–3 years of experience are common requirements." },
+    { title: "International NGOs and development organisations", authority: "NGO Affairs Bureau", scope: "Build local experience before applying for regional roles." },
+  ],
+  scholarships: [
+    { name: "Erasmus Mundus Joint Masters", where: "European Union", note: "Fully funded two-year postgraduate study." },
+    { name: "Chevening", where: "United Kingdom", note: "One-year postgraduate study; work experience is normally expected." },
+    { name: "DAAD", where: "Germany", note: "Strong options in development and applied research." },
+    { name: "Australia Awards", where: "Australia", note: "Development-focused awards with a return commitment." },
+  ],
+  gaps: [{ type: "C", gap: 24 }],
+  clarity: 66,
+  consistency: 3,
+  clarityVerdict: "ADEQUATE",
+  strengthenNow: { en: ["English", "Writing in Bangla", "Basic statistics / SPSS"], bn: ["ইংরেজি", "বাংলায় লেখা", "মৌলিক পরিসংখ্যান / SPSS"] },
+  occupationCount: 85,
+  partAConfigured: 35,
+  partATotal: 48,
+  matchWeights: { interest: 45, confidence: 30, values: 25 },
+};

@@ -37,6 +37,7 @@ import ScrollToTop from "../componnents/ScrollToTop";
 import StandaloneMcrrReport from "../componnents/Pages/StandaloneMcrrReport";
 import StandaloneRrsReport from "../componnents/Pages/StandaloneRrsReport";
 import StandaloneMhsReport from "../componnents/Pages/StandaloneMhsReport";
+import CfiBdStandalone from "../componnents/CfiBdReport/CfiBdStandalone";
 
 const MainLayout = () => {
   return (
@@ -130,6 +131,10 @@ const AllRoutes = () => {
       {/* Completely Isolated Fullscreen MHS-BD Report Routes */}
       <Route path="/report/mhs-bd" element={<StandaloneMhsReport />} />
       <Route path="/report/mhs-bd/:responseId" element={<StandaloneMhsReport />} />
+
+      {/* Completely Isolated Fullscreen CFI-BD Report Routes */}
+      <Route path="/report/cfi-bd" element={<CfiBdStandalone />} />
+      <Route path="/report/cfi-bd/:responseId" element={<CfiBdStandalone />} />
 
       {/* Admin Routes */}
       <Route path="dashboard/admin/why-not-you" element={<AdminHome />}>

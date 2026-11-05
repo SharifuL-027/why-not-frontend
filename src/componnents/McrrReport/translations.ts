@@ -37,12 +37,12 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       "However, high competence in internal repair can subtly remain dormant when the primary friction originates from outside interference. Be intentional about applying your shared repair skills directly toward handling outside intrusions together.",
     ],
     detail_bn: [
-      "তোমাদের মধ্যে মতভেদ বা উত্তেজনা তৈরি হলে আবার স্বাভাবিক ও নিরাপদ অবস্থায় ফিরে আসার নির্ভরযোগ্য পথ রয়েছে। কঠিন বিষয়গুলো চেপে না রেখে তোমরা তা তুলে ধরো এবং রাগের উত্তাপ কমে গেলে গঠনমূলক আলোচনায় ফিরে এসো।",
-      "এটি দাম্পত্যের একটি প্রধান চালিকাশক্তি। দ্বন্দ্বর পর মেরামতের সক্ষমতাই দম্পতিদের নিয়ন্ত্রণের বাইরের বাহ্যিক ঝড় সামলানোর ঢাল হিসেবে কাজ করে।",
-      "তবে এই দক্ষতা যখন কেবল নিজেদের মধ্যকার বিষয়ে সীমাবদ্ধ থাকে এবং বাইরের পারিবারিক বা সামাজিক চাপের সময় প্রয়োগ হয় না, তখন চাপ বাড়ে। নিজেদের এই ঐক্যকে বাইরের জটিলতা সামলানোর ক্ষেত্রেও সক্রিয় করো।",
+      "আপনাদের মধ্যে মতভেদ বা উত্তেজনা তৈরি হলেও আবার স্বাভাবিক ও নিরাপদ অবস্থায় ফিরে আসার একটি নির্ভরযোগ্য পথ রয়েছে। কঠিন বিষয় চেপে না রেখে আপনারা তা তুলে ধরতে পারেন এবং রাগের উত্তাপ কমে গেলে গঠনমূলক আলোচনায় ফিরে আসেন। এটি বোঝায় যে মতভেদ আপনাদের সম্পর্কের শেষ কথা নয়; বরং আলাপের মাধ্যমে সমাধানে পৌঁছানোর সক্ষমতা আপনাদের মধ্যে আছে।",
+      "এটি দাম্পত্যের একটি প্রধান চালিকাশক্তি। দ্বন্দ্বের পর মেরামতের সক্ষমতা দম্পতিকে নিয়ন্ত্রণের বাইরের বাহ্যিক ঝড় সামলানোর মানসিক ঢাল দেয়। যেমন, কোনো পারিবারিক মন্তব্যে মন খারাপ হলেও আপনারা যদি পরে শান্তভাবে বলেন, ‘কথাটা আমাদের দুজনকেই কষ্ট দিয়েছে, আমরা একসাথে কীভাবে সামলাব’, তাহলে বাইরের চাপ আপনাদের মধ্যে স্থায়ী দূরত্ব তৈরি করতে পারে না।",
+      "তবে এই দক্ষতা যদি কেবল নিজেদের মধ্যকার বিষয়েই সীমাবদ্ধ থাকে এবং বাইরের পারিবারিক বা সামাজিক চাপের সময় প্রয়োগ না হয়, তাহলে চাপ বাড়তে পারে। বাইরের কোনো ঘটনার পর একে অপরকে দোষ না দিয়ে আগে নিজেদের অবস্থান পরিষ্কার করুন, তারপর কীভাবে একসাথে প্রতিক্রিয়া জানাবেন তা ঠিক করুন।",
     ],
-    modality_en: "Gottman-style conflict repair & attunement training — targeted and structured.",
-    modality_bn: "গটম্যান-ধাঁচের দ্বন্দ্ব-সংস্কার ও যোগাযোগ প্রশিক্ষণ — সুনির্দিষ্ট এবং কাঠামোগত।",
+    modality_en: "Gottman-style conflict repair & attunement training  targeted and structured.",
+    modality_bn: "গটম্যান-ধাঁচের দ্বন্দ্ব-সংস্কার ও যোগাযোগ প্রশিক্ষণ  সুনির্দিষ্ট এবং কাঠামোগত।",
     psych_en: "John Gottman's decades of longitudinal relationship research demonstrate that the single strongest differentiator between couples who thrive and those who dissolve is not whether they argue, but their physiological capacity to make and accept bids for repair during and immediately following conflict.",
     psych_bn: "জন গটম্যানের দীর্ঘমেয়াদী গবেষণা প্রমাণ করে যে সফল ও অতৃপ্ত দম্পতির মধ্যে প্রধান পার্থক্য ঝগড়া না করা নয়, বরং ঝগড়ার সময় এবং পরে সংকেত শনাক্ত করে সংস্কার (repair attempt) গ্রহণ করার সক্ষমতা।",
     timelineStep: {
@@ -51,7 +51,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       title_en: "Pause & Complete the Bridge",
       title_bn: "বিরতি ও সংযোগ সম্পন্ন করা",
       action_en: "After the next disagreement: initiate a 20-minute cool-down pause, then one partner explicitly says, 'I value us, and I want to finish hearing your thoughts.'",
-      action_bn: "পরবর্তী মতভেদের পর: ২০ মিনিটের বিরতি নাও, তারপর একজন স্পষ্টভাবে বলো: 'আমাদের সম্পর্ক আমার কাছে গুরুত্বপূর্ণ, আমি শান্তভাবে তোমার কথাটা শুনতে চাই।'",
+      action_bn: "পরবর্তী মতভেদের পর ২০ মিনিটের বিরতি নিন। এরপর একজন স্পষ্টভাবে বলুন: 'আমাদের সম্পর্ক আমার কাছে গুরুত্বপূর্ণ, আমি শান্তভাবে আপনার কথাটা শুনতে চাই।' উদাহরণ হিসেবে, বিরতির সময় তর্ক চালিয়ে না গিয়ে পানি পান বা হাঁটার মাধ্যমে নিজেকে শান্ত করে নির্ধারিত সময়ে আবার কথায় ফিরুন।",
     },
   },
 
@@ -66,13 +66,13 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       "Intimacy and emotional attunement are far easier to preserve when secluded in isolation, but can face substantial dilution within a bustling, high-density household. Actively safeguard sacred micro-moments reserved strictly for the two of you.",
     ],
     detail_bn: [
-      "তুমি নিজেকে মূল্যবান ও স্বীকৃত অনুভব করো। সঙ্গী তোমার না-বলা আবেগ ও মেজাজের পরিবর্তন বুঝতে পারেন এবং সন্দেহের পেছনে মানসিক শক্তি অপচয় হয় না।",
-      "এই গভীর আস্থা সর্বত্র পাওয়া যায় না; একে সাধারণ কিছু না ভেবে সম্পর্কের একটি অমূল্য স্তম্ভ হিসেবে উদযাপন করা প্রয়োজন।",
-      "দুজনে একা থাকলে এই ঘনিষ্ঠতা রক্ষা করা সহজ, তবে যৌথ পরিবারের ব্যস্ততার মাঝে তা ম্লান হয়ে যেতে পারে। তাই প্রতিদিন কেবল নিজেদের জন্য কিছুটা সংরক্ষিত সময় রক্ষা করো।",
+      "আপনি নিজেকে মূল্যবান, স্বীকৃত এবং বোঝা হয়েছে বলে অনুভব করেন। আপনার সঙ্গী আপনার না বলা আবেগ বা মেজাজের পরিবর্তন বুঝতে পারেন এবং সন্দেহের পেছনে মানসিক শক্তি অপচয় হয় না। এই নিরাপত্তা সম্পর্ককে এমন একটি জায়গা দেয়, যেখানে দুর্বলতা প্রকাশ করলেও আপনাকে বিচার করা হবে না।",
+      "এই গভীর আস্থা সর্বত্র পাওয়া যায় না; একে স্বাভাবিক ধরে না নিয়ে সম্পর্কের একটি অমূল্য স্তম্ভ হিসেবে যত্ন নেওয়া প্রয়োজন। উদাহরণস্বরূপ, আপনি ক্লান্ত বা মন খারাপ থাকলে সঙ্গী যদি সঙ্গে সঙ্গে সমাধান চাপিয়ে না দিয়ে বলেন, ‘আপনি চাইলে আমি শুধু আপনার কথা শুনব’, তাহলে সেই ছোট প্রতিক্রিয়াই আবেগীয় নিরাপত্তা বাড়ায়।",
+      "দুজনে একা থাকলে এই ঘনিষ্ঠতা রক্ষা করা সহজ, তবে যৌথ পরিবারের ব্যস্ততার মাঝে তা ম্লান হয়ে যেতে পারে। তাই প্রতিদিন অন্তত ১০ থেকে ১৫ মিনিট কেবল নিজেদের জন্য রাখুন। এই সময়ে ফোন দূরে রেখে দিনের একটি ভালো লাগা ও একটি কষ্টের কথা ভাগ করে নিতে পারেন।",
     ],
     modality_en: "Emotionally Focused Therapy (EFT) & attachment-informed couples intervention.",
     modality_bn: "ইমোশনালি ফোকাসড থেরাপি (EFT) ও নিরাপদ অ্যাটাচমেন্ট-ভিত্তিক যুগল কাউন্সেলিং।",
-    psych_en: "Dr. Sue Johnson's Emotionally Focused Therapy (EFT) highlights that perceived emotional responsiveness (A.R.E. — Accessibility, Responsiveness, Engagement) activates neural safety signals that quiet the amygdala and foster unbreakable dyadic resilience.",
+    psych_en: "Dr. Sue Johnson's Emotionally Focused Therapy (EFT) highlights that perceived emotional responsiveness (A.R.E.  Accessibility, Responsiveness, Engagement) activates neural safety signals that quiet the amygdala and foster unbreakable dyadic resilience.",
     psych_bn: "ড. সু জনসনের ইমোশনালি ফোকাসড থেরাপি দেখায় যে সঙ্গীর আবেগীয় সান্নিধ্য ও সংবেদনশীলতা মানুষের স্নায়ুতন্ত্রে নিরাপত্তা তৈরি করে, যা সব ধরনের প্রতিকূলতার বিরুদ্ধে সুরক্ষা দেয়।",
     timelineStep: {
       week: "Week 2",
@@ -80,7 +80,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       title_en: "Unspoken Appreciation",
       title_bn: "না-বলা প্রশংসা ও কৃতজ্ঞতা",
       action_en: "Each evening for 7 days: spend 60 uninterrupted seconds naming one specific quality or kindness you noticed in your partner that day.",
-      action_bn: "প্রতি সন্ধ্যায় ৭ দিন ধরে: কোনো বিভ্রান্তি ছাড়া ৬০ সেকেন্ড সময় নিয়ে সঙ্গীর এমন একটি আচরণ বা সহমর্মিতার প্রশংসা করো যা সেদিন তোমার ভালো লেগেছে।",
+      action_bn: "প্রতি সন্ধ্যায় ৭ দিন ধরে কোনো বিভ্রান্তি ছাড়া ৬০ সেকেন্ড সময় নিয়ে সঙ্গীর এমন একটি আচরণ বা সহমর্মিতার প্রশংসা করুন যা সেদিন আপনার ভালো লেগেছে। যেমন, 'আজ আপনি আমার কথা মন দিয়ে শুনেছেন, এতে আমি স্বস্তি পেয়েছি' এ ধরনের নির্দিষ্ট প্রশংসা করুন।",
     },
   },
 
@@ -95,9 +95,9 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       "Unsettled operational expectations do not gracefully fade away; unaddressed, they quietly mutate and resurface during trivial everyday disagreements about domestic chores or budgeting.",
     ],
     detail_bn: [
-      "তোমরা জীবনের সামগ্রিক দিকনির্দেশনায় বহুলাংশে একমত, তবে কিছু ব্যবহারিক সিদ্ধান্ত ও প্রত্যাশা এখনো খোলামেলা আলোচনা করা হয়নি।",
-      "সুসংবাদ হলো, তোমাদের মিলের জায়গাগুলো অমিলের চেয়ে অনেক বেশি এবং কোনো অমিলই নীতিগত বৈপরীত্য নয়। সুনির্দিষ্ট গঠনমূলক আলোচনার মাধ্যমে এই ফাঁক সহজে পূরণ করা সম্ভব।",
-      "অনিষ্পন্ন প্রত্যাশা নিজের থেকে মিলিয়ে যায় না; বরং সময়ের সাথে তা ছোটখাটো আর্থিক বা সাংসারিক খুঁটিনাটি বিষয়ে ক্ষোভ হিসেবে ফিরে আসতে পারে।",
+      "আপনারা জীবনের সামগ্রিক দিকনির্দেশনায় বহুলাংশে একমত, তবে কিছু ব্যবহারিক সিদ্ধান্ত ও প্রত্যাশা এখনো খোলামেলা আলোচনা করা হয়নি। ভবিষ্যৎ পরিকল্পনা, অর্থের ব্যবহার, ধর্মীয় অনুশীলন, সন্তান পালনের দায়িত্ব বা কাজের ভারসাম্য নিয়ে আলাপ যত স্পষ্ট হবে, ভুল বোঝাবুঝির সুযোগ তত কমবে।",
+      "সুসংবাদ হলো, আপনাদের মিলের জায়গাগুলো অমিলের চেয়ে অনেক বেশি এবং কোনো অমিলই নীতিগত বৈপরীত্য নয়। সুনির্দিষ্ট ও সম্মানজনক আলোচনার মাধ্যমে এই ফাঁক পূরণ করা সম্ভব। মতের পার্থক্য থাকা মানেই সম্পর্কের অসামঞ্জস্য নয়; সিদ্ধান্ত নেওয়ার পদ্ধতিতে পারস্পরিক সম্মতি থাকাটাই বেশি গুরুত্বপূর্ণ।",
+      "অনিষ্পন্ন প্রত্যাশা নিজের থেকে মিলিয়ে যায় না; সময়ের সাথে তা ছোটখাটো আর্থিক বা সাংসারিক বিষয়ে ক্ষোভ হিসেবে ফিরে আসতে পারে। যেমন, একজন সঞ্চয় করতে চাইলে আর অন্যজন নিয়মিত পরিবারের খরচে বেশি অর্থ দিতে চাইলে আগে থেকে মাসিক বাজেট ও অগ্রাধিকার লিখে নিলে পরের ঝগড়া অনেকটাই কমতে পারে।",
     ],
     modality_en: "Structured value-clarification dialogue & premarital/marital expectation alignment.",
     modality_bn: "কাঠামোগত মূল্যবোধ স্পষ্টীকরণ ও দাম্পত্য প্রত্যাশা সমন্বয় কাউন্সেলিং।",
@@ -109,7 +109,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       title_en: "The Five-Year Alignment Blueprint",
       title_bn: "৫ বছরের যৌথ রূপরেখা",
       action_en: "Separately write down: 'What does our ideal, peaceful month look like 3 years from now regarding finances and career balance?' Compare notes without debate.",
-      action_bn: "দুজন আলাদাভাবে লেখো: 'আজ থেকে ৩ বছর পর আমাদের আর্থিক ও পেশাগত জীবনের একটি শান্তিময় মাস কেমন দেখাবে?' তর্ক না করে একে অপরের উত্তর মিলিয়ে দেখো।",
+      action_bn: "দুজন আলাদাভাবে লিখুন: 'আজ থেকে ৩ বছর পর আমাদের আর্থিক ও পেশাগত জীবনের একটি শান্তিময় মাস কেমন দেখাবে?' তর্ক না করে একে অপরের উত্তর মিলিয়ে দেখুন। কোথায় মিল আছে এবং কোথায় আলোচনা দরকার, তা আলাদা করে লিখুন।",
     },
   },
 
@@ -124,9 +124,9 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       "A relational boundary is never an act of rejection or hostility. The objective is not emotional detachment from family, but establishing a transparent demarcation regarding which decisions reside exclusively between spouses.",
     ],
     detail_bn: [
-      "পরিবারের অন্যান্যদের সন্তুষ্ট রাখতে গিয়ে তোমাদের নিজেদের ব্যক্তিগত পরিসর সংকুচিত হচ্ছে এবং যে সিদ্ধান্তগুলো কেবল তোমাদের নেওয়ার কথা, তা পরিবারের বাইরে বা বড়দের হস্তক্ষেপে চলে যাচ্ছে।",
-      "সবচেয়ে আশাব্যঞ্জক দিক হলো, তোমরা পরিবারের সম্পর্ক ছিন্ন করতে চাওনি। পরিবারের প্রতি ভালোবাসা বজায় রেখেই সুস্থ সীমারেখা তৈরি করা সম্ভব।",
-      "সীমারেখা মানে দূরত্ব বা অবাধ্যতা নয়। এর উদ্দেশ্য পরিবার কমানো নয়, বরং স্পষ্ট করা যে কোন সিদ্ধান্তগুলোর চূড়ান্ত কর্তৃত্ব কেবল তোমাদের দুজনের।",
+      "পরিবারের অন্যান্যদের সন্তুষ্ট রাখতে গিয়ে আপনাদের নিজেদের ব্যক্তিগত পরিসর সংকুচিত হচ্ছে এবং যে সিদ্ধান্তগুলো কেবল আপনাদের নেওয়ার কথা, সেগুলো পরিবারের বাইরের হস্তক্ষেপে চলে যাচ্ছে। এর ফলে বাইরে শান্তি থাকলেও আপনাদের মধ্যে চাপ, অভিমান বা অসহায়ত্ব তৈরি হতে পারে।",
+      "সবচেয়ে আশাব্যঞ্জক দিক হলো, আপনারা পরিবারের সম্পর্ক ছিন্ন করতে চাননি। পরিবারের প্রতি ভালোবাসা ও সম্মান বজায় রেখেই সুস্থ সীমারেখা তৈরি করা সম্ভব। যেমন, পরিবারের সঙ্গে দেখা করা বা খোঁজ নেওয়া সবার সম্মিলিত সিদ্ধান্ত হতে পারে, কিন্তু ব্যক্তিগত সময় বা দাম্পত্যের গোপন বিষয় আপনাদের দুজনের সিদ্ধান্তে থাকা স্বাভাবিক।",
+      "সীমারেখা মানে দূরত্ব বা অবাধ্যতা নয়। এর উদ্দেশ্য পরিবার কমানো নয়, বরং স্পষ্ট করা যে কোন সিদ্ধান্তগুলোর চূড়ান্ত কর্তৃত্ব কেবল আপনাদের দুজনের। সীমারেখা শান্তভাবে জানালে তা সম্পর্ক ভাঙার ঘোষণা নয়; বরং প্রত্যেক সম্পর্ককে তার উপযুক্ত সম্মান দেওয়ার একটি উপায়।",
     ],
     gap_en: [
       "The psychological burden of porous boundaries rarely distributes equally. The spouse who struggles to set boundaries with their biological family carries temporary comfort, while the spouse standing outside the inner circle bears escalating feelings of exclusion and powerlessness.",
@@ -154,7 +154,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       title_en: "Whose Decision Is Whose",
       title_bn: "কোন সিদ্ধান্তটি কার",
       action_en: "Identify 3 specific decisions from the past month that rightfully belonged only to the two of you. Write them down and agree on your joint boundary.",
-      action_bn: "গত এক মাসের এমন ৩টি সিদ্ধান্ত চিহ্নিত করো যা কেবল তোমাদের দুজনের নেওয়ার কথা ছিল। সেগুলোকে লিপিবদ্ধ করো এবং নিজেদের সিদ্ধান্তের পরিধি নির্ধারণ করো।",
+      action_bn: "গত এক মাসের এমন ৩টি সিদ্ধান্ত চিহ্নিত করুন যা কেবল আপনাদের দুজনের নেওয়ার কথা ছিল। সেগুলো লিখে রাখুন এবং নিজেদের সিদ্ধান্তের পরিধি নির্ধারণ করুন।",
     },
   },
 
@@ -164,21 +164,21 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
     summary_en: "Insulating the marriage from societal gossip, public scrutiny, and external judgment.",
     summary_bn: "সমাজের সমালোচনা, পরচর্চা ও পারিবারিক তুলনা থেকে বৈবাহিক বন্ধনকে সুরক্ষিত রাখা।",
     detail_en: [
-      "Exterior scrutiny — social chatter, critical commentary, and subtle familial disapproval — is actively penetrating your relationship core. Instead of functioning as an external storm you shelter against side by side, it is turning into internal polarization and estrangement.",
+      "Exterior scrutiny  social chatter, critical commentary, and subtle familial disapproval  is actively penetrating your relationship core. Instead of functioning as an external storm you shelter against side by side, it is turning into internal polarization and estrangement.",
       "This is one of the most frequent catalysts prompting Bangladeshi couples to seek professional guidance, and it is also the domain that exhibits the most immediate recovery when targeted with unified coping tools.",
       "The single most protective psychological maneuver is explicitly labeling outside scrutiny as an external challenge you face together, rather than viewing it as a personal failure or your partner's fault.",
     ],
     detail_bn: [
-      "বাইরের কথা, সামাজিক সমালোচনা ও অবাস্তব প্রত্যাশা সরাসরি তোমাদের সম্পর্কের অন্দরে প্রবেশ করছে। বাইরে থেকে আসা এই চাপ একসাথে সামলানোর বদলে তা তোমাদের দুজনের মধ্যে ভুল বোঝাবুঝি ও দূরত্ব বাড়িয়ে দিচ্ছে।",
-      "আমাদের সমাজে দম্পতিদের মানসিক কষ্টে পড়ার এটি প্রধানতম কারণ। কিন্তু সুসংবাদ হলো, সঠিক কৌশল ও ঐক্যবদ্ধ পদক্ষেপের মাধ্যমে এই চাপ সবচেয়ে দ্রুত কাটিয়ে ওঠা সম্ভব।",
-      "সবচেয়ে কার্যকর আত্মরক্ষা হলো বাইরের এই চাপকে 'আমাদের যৌথ চ্যালেঞ্জ' হিসেবে চিহ্নিত করা, সঙ্গীর দোষ বা তার পরিবারের দুর্বলতা হিসেবে নয়।",
+      "বাইরের কথা, সামাজিক সমালোচনা ও অবাস্তব প্রত্যাশা সরাসরি আপনাদের সম্পর্কের অন্দরে প্রবেশ করছে। বাইরে থেকে আসা এই চাপ একসাথে সামলানোর বদলে তা আপনাদের দুজনের মধ্যে ভুল বোঝাবুঝি ও দূরত্ব বাড়িয়ে দিতে পারে।",
+      "আমাদের সমাজে দম্পতিদের মানসিক কষ্টে পড়ার এটি একটি প্রধান কারণ। তবে সঠিক কৌশল ও ঐক্যবদ্ধ পদক্ষেপের মাধ্যমে এই চাপ অনেকটাই কমানো সম্ভব। প্রথমে সিদ্ধান্ত নিন, কোন মন্তব্য সত্যিই আপনাদের আলোচনার যোগ্য এবং কোনটি শুধু উপেক্ষা করা যায়।",
+      "সবচেয়ে কার্যকর আত্মরক্ষা হলো বাইরের এই চাপকে 'আমাদের যৌথ চ্যালেঞ্জ' হিসেবে চিহ্নিত করা, সঙ্গীর দোষ বা তাঁর পরিবারের দুর্বলতা হিসেবে নয়। যেমন, আত্মীয়ের কোনো মন্তব্যে মন খারাপ হলে ‘আপনার পরিবার এমন’ না বলে ‘এই মন্তব্যটি আমাদের দুজনকেই চাপে ফেলেছে, আমরা একসাথে কীভাবে উত্তর দেব’ বলা বেশি কার্যকর।",
     ],
     gap_en: [
-      "When external societal judgments infiltrate the home, couples begin to treat each other as the architect of their misery. Once community chatter takes residence inside the bedroom, the storm is no longer outside — it has taken over the house.",
+      "When external societal judgments infiltrate the home, couples begin to treat each other as the architect of their misery. Once community chatter takes residence inside the bedroom, the storm is no longer outside  it has taken over the house.",
       "The second hidden consequence is defensive isolation. As social engagements turn into emotional battlegrounds, couples retreat into isolation, which rapidly depletes critical mental health reserves.",
     ],
     gap_bn: [
-      "সমাজের চাপ যখন ঘরের ভেতর ঢোকে, তখন দম্পতি পরস্পরকে প্রতিপক্ষ ভাবতে শুরু করে। যখন 'লোকে কী বলবে' ঘরের সাধারণ আলাপে প্রাধান্য পায়, তখন ঝড় আর বাইরে থাকে না — তা সম্পর্কের ভিত নাড়িয়ে দেয়।",
+      "সমাজের চাপ যখন ঘরের ভেতর ঢোকে, তখন দম্পতি পরস্পরকে প্রতিপক্ষ ভাবতে শুরু করে। যখন 'লোকে কী বলবে' ঘরের সাধারণ আলাপে প্রাধান্য পায়, তখন ঝড় আর বাইরে থাকে না  তা সম্পর্কের ভিত নাড়িয়ে দেয়।",
       "এর দ্বিতীয় ক্ষতিকর দিক হলো একাকীত্ব। সামাজিক মেলামেশা যন্ত্রণাদায়ক মনে হওয়ায় দম্পতি যোগাযোগ কমিয়ে দেয়, যা মানসিক স্বাস্থ্যের জন্য মারাত্মক হুমকিস্বরূপ।",
     ],
     partner_en:
@@ -188,18 +188,18 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
     elders_en:
       "Refuse to funnel community gossip or external expectations into the couple's home. Simply eliminating the phrase 'Do you know what relatives are saying?' relieves an immense proportion of marital anxiety.",
     elders_bn:
-      "সমাজের বা আত্মীয়দের নেতিবাচক কথা দম্পতির ঘরে বয়ে আনবেন না। 'লোকে কী বলছে দেখেছ?' — এই ধরনের বাক্য বন্ধ রাখলেই তরুণ দম্পতির ওপর থেকে মানসিক চাপের সিংহভাগ উধাও হয়ে যায়।",
+      "সমাজের বা আত্মীয়দের নেতিবাচক কথা দম্পতির ঘরে বয়ে আনবেন না। 'লোকে কী বলছে দেখেছ?'  এই ধরনের বাক্য বন্ধ রাখলেই তরুণ দম্পতির ওপর থেকে মানসিক চাপের সিংহভাগ উধাও হয়ে যায়।",
     modality_en: "Dyadic Coping Training (Guy Bodenmann) & Social Support Mapping.",
     modality_bn: "গাই বোডেনম্যানের ডায়াডিক কোপিং ট্রেনিং ও সোশাল সাপোর্ট ম্যাপিং।",
     psych_en: "Guy Bodenmann's Systemic-Transactional Model (STM) reveals that when acute external stress reaches a dyad, the relationship diverges into one of two paths: it becomes 'our stress' (fostering dyadic coping and resilience) or 'your stress' (triggering detachment, blame, and eventual collapse).",
-    psych_bn: "মনোবিজ্ঞানী গাই বোডেনম্যানের ডায়াডিক কোপিং মডেল দেখায় যে বাইরে থেকে যখন চাপ আসে, সম্পর্ক দুটি ধারায় বিভক্ত হয়: এটি হয় 'আমাদের উভয়ের যৌথ লড়াই' হয়ে দম্পতিকে এক করে, নয়তো 'তোমার সমস্যা' হয়ে পরস্পরকে দূরে ঠেলে দেয়।",
+    psych_bn: "মনোবিজ্ঞানী গাই বোডেনম্যানের ডায়াডিক কোপিং মডেল দেখায় যে বাইরে থেকে যখন চাপ আসে, সম্পর্ক দুটি ধারায় বিভক্ত হয়: এটি হয় 'আমাদের উভয়ের যৌথ লড়াই' হয়ে দম্পতিকে এক করে, নয়তো 'আপনার সমস্যা' হয়ে পরস্পরকে দূরে ঠেলে দেয়।",
     timelineStep: {
       week: "Week 2",
       week_bn: "সপ্তাহ ২",
       title_en: "Reclaim One Decision",
-      title_bn: "একটি সিদ্ধান্ত ফিরিয়ে নাও",
+      title_bn: "একটি সিদ্ধান্ত ফিরিয়ে নিন",
       action_en: "Formulate a concrete joint decision (e.g., how you spend next weekend) without soliciting outside family validation, and execute it as a sovereign team.",
-      action_bn: "বাইরের কারো সম্মতি বা যাচাই ছাড়া পরবর্তী ছুটির দিন কাটানোর মতো একটি ছোট কিন্তু নিজস্ব সিদ্ধান্ত নাও এবং ঐক্যবদ্ধভাবে তা বাস্তবায়ন করো।",
+      action_bn: "বাইরের কারও সম্মতি বা যাচাই ছাড়া পরবর্তী ছুটির দিন কাটানোর মতো একটি ছোট কিন্তু নিজস্ব সিদ্ধান্ত নিন এবং ঐক্যবদ্ধভাবে তা বাস্তবায়ন করুন। সিদ্ধান্তটি আগে দুজনে আলোচনা করে নিন, তারপর প্রয়োজনে পরিবারের কাছে সংক্ষিপ্ত ও সম্মানজনকভাবে জানান।",
     },
   },
 
@@ -214,7 +214,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       "However, personal self-regulation is always the first vulnerability eroded during unrelenting environmental strain. If external pressures in Domains 4 and 5 persist unabated, irritability and emotional fatigue will inevitably manifest here first.",
     ],
     detail_bn: [
-      "স্বাভাবিক পরিস্থিতিতে তুমি নিজেকে যথেষ্ট সংযত রাখো এবং সংসার ও জীবনের ব্যবহারিক দায়িত্বগুলো নিষ্ঠার সাথে পালন করছো।",
+      "স্বাভাবিক পরিস্থিতিতে আপনি নিজেকে যথেষ্ট সংযত রাখেন এবং সংসার ও জীবনের ব্যবহারিক দায়িত্বগুলো নিষ্ঠার সাথে পালন করেন।",
       "এটি একটি চমৎকার ইতিবাচক লক্ষণ যা দৈনন্দিন জীবনের জন্য যথেষ্ট মজবুত।",
       "মনে রাখতে হবে, দীর্ঘস্থায়ী মানসিক চাপে মানুষের আত্মনিয়ন্ত্রণই সবার আগে ক্ষতিগ্রস্ত হয়। পারিবারিক ও সামাজিক চাপের অবসান না হলে রাগ বা হতাশা এখানে এসে প্রকাশ পেতে পারে।",
     ],
@@ -228,7 +228,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       title_en: "Sustain the Warmth & Celebrate",
       title_bn: "উষ্ণতা প্রকাশ ও ইতিবাচক পর্যালোচনা",
       action_en: "Reflect together on your 4-week milestones; intentionally thank each other for every small step taken toward protecting your sanctuary.",
-      action_bn: "চার সপ্তাহের পদক্ষেপগুলো পর্যালোচনা করো এবং নিজেদের সম্পর্কের নিরাপত্তা ও স্বকীয়তা রক্ষায় সঙ্গীর প্রতিটি ক্ষুদ্র প্রচেষ্টার জন্য আন্তরিক কৃতজ্ঞতা জানাও।",
+      action_bn: "চার সপ্তাহের পদক্ষেপগুলো পর্যালোচনা করুন এবং নিজেদের সম্পর্কের নিরাপত্তা ও স্বকীয়তা রক্ষায় সঙ্গীর প্রতিটি ক্ষুদ্র প্রচেষ্টার জন্য আন্তরিক কৃতজ্ঞতা জানান।",
     },
   },
 };
@@ -245,7 +245,7 @@ export const MILESTONE_PLAN = [
     action_en:
       "Sit together and catalog the decisions made over the past month. Identify which matters belong strictly to the two of you (finances, personal time, marital privacy) versus those open to consultation. Explicitly agree that neither will commit to an extended family expectation without discussing it privately first.",
     action_bn:
-      "দুজনে একসাথে বসে গত মাসের সিদ্ধান্তগুলো পর্যালোচনা করো। চিহ্নিত করো কোন বিষয়গুলো কেবল তোমাদের দুজনের (অর্থের ব্যবহার, ব্যক্তিগত সময়, দাম্পত্যের গোপনীয়তা) এবং কোনগুলো পরিবারের সাথে পরামর্শযোগ্য। স্পষ্ট সম্মতি নাও যে একান্ত আলাপের আগে পরিবারের কাউকে কোনো কথা দেওয়া হবে না।",
+      "দুজনে একসাথে বসে গত মাসের সিদ্ধান্তগুলো পর্যালোচনা করুন। চিহ্নিত করুন কোন বিষয়গুলো কেবল আপনাদের দুজনের (অর্থের ব্যবহার, ব্যক্তিগত সময়, দাম্পত্যের গোপনীয়তা) এবং কোনগুলো পরিবারের সাথে পরামর্শযোগ্য। স্পষ্ট সম্মতি নিন যে একান্ত আলাপের আগে পরিবারের কাউকে কোনো প্রতিশ্রুতি দেওয়া হবে না।",
     badge_en: "Boundary Clarity",
     badge_bn: "স্পষ্ট সীমারেখা",
   },
@@ -254,13 +254,13 @@ export const MILESTONE_PLAN = [
     week_en: "Week 2",
     week_bn: "সপ্তাহ ২",
     title_en: "Take one back",
-    title_bn: "একটি সিদ্ধান্ত ফিরিয়ে নাও",
+    title_bn: "একটি সিদ্ধান্ত ফিরিয়ে নিন",
     subtitle_en: "Practicing autonomous decision-making",
     subtitle_bn: "স্বাধীন সিদ্ধান্ত বাস্তবায়নের অনুশীলন",
     action_en:
-      "Pick one specific area previously decided by extended family or social expectations — such as how you spend your weekend or a minor domestic purchase. Make the choice entirely between the two of you, execute it quietly, and experience the sense of mutual agency without seeking external permission.",
+      "Pick one specific area previously decided by extended family or social expectations  such as how you spend your weekend or a minor domestic purchase. Make the choice entirely between the two of you, execute it quietly, and experience the sense of mutual agency without seeking external permission.",
     action_bn:
-      "এমন একটি নির্দিষ্ট ক্ষেত্র বেছে নাও যা আগে পরিবারের বড়রা বা সামাজিক রেওয়াজ ঠিক করে দিত (যেমন ছুটির দিন কাটানো বা ছোট কোনো সাংসারিক কেনাকাটা)। বাইরের অনুমোদন না খুঁজে কেবল নিজেদের পছন্দে সিদ্ধান্তটি কার্যকর করো এবং নিজেদের কর্তৃত্ব অনুভব করো।",
+      "এমন একটি নির্দিষ্ট ক্ষেত্র বেছে নিন যা আগে পরিবারের বড়রা বা সামাজিক রেওয়াজ ঠিক করে দিত (যেমন ছুটির দিন কাটানো বা ছোট কোনো সাংসারিক কেনাকাটা)। বাইরের অনুমোদন না খুঁজে কেবল নিজেদের পছন্দে সিদ্ধান্তটি কার্যকর করুন এবং নিজেদের যৌথ সিদ্ধান্তের অধিকার অনুভব করুন।",
     badge_en: "Autonomous Action",
     badge_bn: "স্বাধীন পদক্ষেপ",
   },
@@ -275,7 +275,7 @@ export const MILESTONE_PLAN = [
     action_en:
       "Formulate the rule of origin: each partner speaks directly, calmly, and privately to their own biological family regarding upcoming decisions and boundaries. Never send your partner into the firing line with your relatives. Offer complete emotional shelter when either partner is facing criticism.",
     action_bn:
-      "নিয়ম নির্ধারণ করো: প্রত্যেক সঙ্গী তার নিজের রক্তের পরিবারের সাথে শান্তভাবে ও একান্তভাবে সীমারেখার কথা বলবে। সঙ্গীকে নিজের পরিবারের মুখোমুখি সমালোচনার মুখে ফেলবে না। কেউ বাইরে বা পরিবারের সমালোচনার শিকার হলে অন্য সঙ্গী তাকে পরম সুরক্ষা দেবে।",
+      "নিয়ম নির্ধারণ করুন: প্রত্যেক সঙ্গী তাঁর নিজের পরিবারের সাথে শান্তভাবে ও একান্তভাবে সীমারেখার কথা বলবেন। সঙ্গীকে নিজের পরিবারের মুখোমুখি সমালোচনার মধ্যে ফেলবেন না। কেউ বাইরে বা পরিবারের সমালোচনার শিকার হলে অন্য সঙ্গী তাঁকে আবেগীয় সমর্থন দেবেন এবং প্রয়োজনে প্রকাশ্যে পাশে দাঁড়াবেন।",
     badge_en: "Protective Shield",
     badge_bn: "সুরক্ষামূলক প্রাচীর",
   },
@@ -290,7 +290,7 @@ export const MILESTONE_PLAN = [
     action_en:
       "Demonstrate genuine warmth and generosity toward both families in non-decision areas. Visit, share a meal, or send gifts voluntarily. This powerfully signals that setting healthy marital boundaries is not an act of hostility, but the foundation that keeps extended family relationships sustainable.",
     action_bn:
-      "সিদ্ধান্তের বাইরের ক্ষেত্রগুলোতে উভয় পরিবারের প্রতি আন্তরিক শ্রদ্ধা ও ভালোবাসা প্রকাশ করো। উপহার দেওয়া বা একসাথে খাওয়া-দাওয়া করার মাধ্যমে বুঝিয়ে দাও যে সীমারেখা বজায় রাখা কোনো অবাধ্যতা নয়, বরং পরিবারকে দীর্ঘমেয়াদে ভালোবাসার সুস্থ ভিত্তি।",
+      "সিদ্ধান্তের বাইরের ক্ষেত্রগুলোতে উভয় পরিবারের প্রতি আন্তরিক শ্রদ্ধা ও ভালোবাসা প্রকাশ করুন। উপহার দেওয়া বা একসাথে খাওয়া-দিনয়া করার মাধ্যমে বুঝিয়ে দিন যে সীমারেখা বজায় রাখা কোনো অবাধ্যতা নয়, বরং পরিবারকে দীর্ঘমেয়াদে ভালোবাসার সুস্থ ভিত্তি।",
     badge_en: "Sustainable Warmth",
     badge_bn: "স্থায়ী আন্তরিকতা",
   },
