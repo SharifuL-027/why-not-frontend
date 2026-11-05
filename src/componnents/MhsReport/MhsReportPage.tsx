@@ -302,7 +302,7 @@ export default function MhsReportPage({
             <h2 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
               {t.secFrameworkTitle}
             </h2>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 1</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 1</span>
           </div>
 
           {/* Bangladesh Context Narrative */}
@@ -386,7 +386,7 @@ export default function MhsReportPage({
               </h2>
               <p className="text-xs text-slate-500">{t.domainScoresSubtitle}</p>
             </div>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 2</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 2</span>
           </div>
 
           {/* Horizontal Bar Chart for all 5 domains */}
@@ -523,7 +523,7 @@ export default function MhsReportPage({
               </h2>
               <p className="text-xs text-slate-500">{t.symptomMatrixSubtitle}</p>
             </div>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 3</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 3</span>
           </div>
 
           {/* Full Frequency Matrix Grid */}
@@ -565,7 +565,7 @@ export default function MhsReportPage({
             <h2 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
               {t.secProfileTitle}
             </h2>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 4</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 4</span>
           </div>
 
           {/* Combined Psychological Patterns Callouts */}
@@ -635,7 +635,7 @@ export default function MhsReportPage({
             <h2 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
               {t.domains.anxiety.title}
             </h2>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 5.1</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 5.1</span>
           </div>
 
           {/* Score Banner */}
@@ -722,7 +722,7 @@ export default function MhsReportPage({
             <h2 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
               {t.domains.stress.title}
             </h2>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 5.2</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 5.2</span>
           </div>
 
           {/* Score Banner */}
@@ -806,7 +806,7 @@ export default function MhsReportPage({
             <h2 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
               {t.domains.depression.title}
             </h2>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 5.3</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 5.3</span>
           </div>
 
           {/* Score Banner */}
@@ -890,7 +890,7 @@ export default function MhsReportPage({
             <h2 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
               {isBn ? "ক্ষেত্র ৪ ও ৫: ঘুম ও শারীরিক উপসর্গ" : "Domains 4 & 5: Sleep & Somatic Symptoms"}
             </h2>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 5.4-5.5</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 5.4-5.5</span>
           </div>
 
           {/* Domain 4: Sleep */}
@@ -943,7 +943,7 @@ export default function MhsReportPage({
             <h2 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
               {t.secStrengthsRoadmapTitle}
             </h2>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 6-7</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 6-7</span>
           </div>
 
           {/* Structured Action Plan Roadmap Table */}
@@ -1040,7 +1040,7 @@ export default function MhsReportPage({
             <h2 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
               {t.secForwardPathsTitle}
             </h2>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 9-10</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 9-10</span>
           </div>
 
           {/* Comparative Paths: Path A vs Path B */}
@@ -1108,7 +1108,7 @@ export default function MhsReportPage({
             <h2 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
               {t.secHelpTitle}
             </h2>
-            <span className="text-xs font-mono text-slate-400">MHS-BD / Sec 11-12</span>
+            <span className="text-xs font-mono text-slate-400">MHS BD / Sec 11-12</span>
           </div>
 
           {/* Emergency Hotlines Directory */}
@@ -1203,7 +1203,7 @@ export default function MhsReportPage({
                 <span className="text-[10px] text-slate-500 block">{t.authorCreds}</span>
               </div>
               <div className="text-right">
-                <span className="font-mono text-xs font-bold text-slate-700">MHS-BD-2026</span>
+                <span className="font-mono text-xs font-bold text-slate-700">MHS BD-2026</span>
               </div>
             </div>
           </div>

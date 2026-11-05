@@ -17,8 +17,8 @@ export const RRS_DOMAINS_CONTENT: Record<string, RrsDomainContent> = {
     title_bn: "ব্যক্তিগত দায়িত্বশীলতা",
     definition_en: "Your capacity to follow through on commitments independently, manage time conscientiously, and acknowledge mistakes without shifting blame.",
     definition_bn: "নিজের কাজের দায়িত্ব নিজে পালন করা, সময়ের সদ্ব্যবহার করা এবং দোষ না চাপিয়ে নিজের ভুল অকপটে স্বীকার করার সক্ষমতা।",
-    scoreContext_en: "At 4.25, your score is in the High band. This is an exceptional personal asset that establishes you as a self-directed, disciplined, and reliable executor in everyday life.",
-    scoreContext_bn: "৪.২৫ স্কোরে এটি 'উচ্চ' ব্যান্ডে অবস্থান করছে। এটি একটি অসাধারণ ব্যক্তিগত শক্তি, যা আপনাকে দৈনন্দিন জীবনে স্ব-প্রণোদিত, সুশৃঙ্খল এবং বিশ্বস্ত ব্যক্তি হিসেবে প্রতিষ্ঠিত করে।",
+    scoreContext_en: "At 4.25, your score is in the High band. This is an exceptional personal asset that establishes you as a self directed, disciplined, and reliable executor in everyday life.",
+    scoreContext_bn: "৪.২৫ স্কোরে এটি 'উচ্চ' ব্যান্ডে অবস্থান করছে। এটি একটি অসাধারণ ব্যক্তিগত শক্তি, যা আপনাকে দৈনন্দিন জীবনে স্ব প্রণোদিত, সুশৃঙ্খল এবং বিশ্বস্ত ব্যক্তি হিসেবে প্রতিষ্ঠিত করে।",
     dayToDay_en: [
       "You complete tasks you take on without requiring external oversight or repeated reminders.",
       "When a project goes off track through your own error, your default impulse is to own the outcome rather than inventing excuses.",
@@ -34,12 +34,12 @@ export const RRS_DOMAINS_CONTENT: Record<string, RrsDomainContent> = {
     suggestions_en: [
       "Guard against burnout: Establish clear boundaries before taking on new tasks that rightfully belong to others.",
       "Practise healthy delegation: Allow colleagues and family members to experience the learning curve of their own responsibilities.",
-      "Notice silent overwork: Check whether self-reliance has turned into an aversion to asking for timely help.",
+      "Notice silent overwork: Check whether self reliance has turned into an aversion to asking for timely help.",
     ],
     suggestions_bn: [
       "ক্লান্তি ও অবসাদ এড়ান: অন্যের করণীয় কাজ নিজের ওপর নেওয়ার আগে স্বাস্থ্যকর সীমারেখা তৈরি করুন।",
       "দায়িত্ব ভাগ করে নেওয়ার চর্চা করুন: সহকর্মী ও পরিবারের সদস্যদের তাদের দায়িত্ব পালনের সুযোগ দিন।",
-      "নীরব অতি-পরিশ্রম লক্ষ্য করুন: স্বনির্ভরতা যেন প্রয়োজনে অন্যের সাহায্য চাওয়ার অনীহায় পরিণত না হয়।",
+      "নীরব অতি পরিশ্রম লক্ষ্য করুন: স্বনির্ভরতা যেন প্রয়োজনে অন্যের সাহায্য চাওয়ার অনীহায় পরিণত না হয়।",
     ],
   },
 
@@ -53,7 +53,7 @@ export const RRS_DOMAINS_CONTENT: Record<string, RrsDomainContent> = {
     dayToDay_en: [
       "In daily interactions, you avoid overt deceit and recognize the practical necessity of being trusted by peers.",
       "You reject major unethical shortcuts, particularly when institutional or relational consequences are apparent.",
-      "However, in high-stakes situations where 'everyone does it' or detection is near-zero, subtle rationalizations can emerge.",
+      "However, in high stakes situations where 'everyone does it' or detection is near zero, subtle rationalizations can emerge.",
       "Moral fatigue under prolonged competition can tempt small compromises that gradually blur ethical boundaries.",
     ],
     dayToDay_bn: [
@@ -63,12 +63,12 @@ export const RRS_DOMAINS_CONTENT: Record<string, RrsDomainContent> = {
       "দীর্ঘস্থায়ী প্রতিযোগিতার মাঝে নৈতিক ক্লান্তি এসে ছোট আপসকে গ্রহণযোগ্য দেখাতে শুরু করতে পারে।",
     ],
     suggestions_en: [
-      "Pre-commit to core principles: Explicitly define your non-negotiables before stepping into high-pressure negotiations.",
+      "Pre commit to core principles: Explicitly define your non negotiables before stepping into high pressure negotiations.",
       "Scrutinize everyday rationalizations: Challenge thoughts like 'it does not hurt anyone' or 'just this once'.",
       "Align public and private standards: Hold yourself to the identical benchmark whether supervised or alone.",
     ],
     suggestions_bn: [
-      "নীতিতে পূর্ব-প্রতিশ্রুতিবদ্ধ থাকুন: কঠিন পরিস্থিতিতে পড়ার আগেই নিজের অনড় মূল্যবোধগুলো নির্দিষ্ট করে রাখুন।",
+      "নীতিতে পূর্ব প্রতিশ্রুতিবদ্ধ থাকুন: কঠিন পরিস্থিতিতে পড়ার আগেই নিজের অনড় মূল্যবোধগুলো নির্দিষ্ট করে রাখুন।",
       "দৈনন্দিন আত্মপক্ষ সমর্থন পরীক্ষা করুন: 'এতে কার কী ক্ষতি' বা 'একবারই তো' — এই ধরনের ভাবনাকে প্রশ্নবিদ্ধ করুন।",
       "প্রকাশ্য ও গোপন মান এক রাখুন: লোকচক্ষুর সামনে এবং একা থাকা অবস্থায় একই নৈতিক মানদণ্ড রক্ষা করুন।",
     ],
@@ -94,9 +94,9 @@ export const RRS_DOMAINS_CONTENT: Record<string, RrsDomainContent> = {
       "ব্যক্তিগত কাজের ব্যস্ততার কারণে স্বেচ্ছাসেবী কাজে বা সামাজিক উদ্যোগে সক্রিয় অংশগ্রহণ অনেক সময় পিছিয়ে পড়ে।",
     ],
     suggestions_en: [
-      "Begin with micro-commitments: Dedicate one hour every fortnight to a shared family or neighbourhood welfare initiative.",
+      "Begin with micro commitments: Dedicate one hour every fortnight to a shared family or neighbourhood welfare initiative.",
       "Expand decision circles: Before making major domestic or career choices, actively consult those who will be indirectly impacted.",
-      "Build relational reciprocity: Cultivate at least two community relationships that are not transactional or work-dependent.",
+      "Build relational reciprocity: Cultivate at least two community relationships that are not transactional or work dependent.",
     ],
     suggestions_bn: [
       "ক্ষুদ্র পদক্ষেপ দিয়ে শুরু করুন: প্রতি পক্ষে এক ঘণ্টা সময় পরিবার বা মহল্লার কোনো সম্মিলিত কল্যাণে বরাদ্দ করুন।",
@@ -132,21 +132,21 @@ export const WHAT_THE_REPORT_GIVES_YOU = [
     num: "4",
     title_en: "The Meaning of Gaps",
     title_bn: "ব্যবধানের তাৎপর্য",
-    desc_en: "What the divergence between your highest and lowest areas indicates over a multi-year horizon.",
+    desc_en: "What the divergence between your highest and lowest areas indicates over a multi year horizon.",
     desc_bn: "সর্বোচ্চ ও সর্বনিম্ন স্কোরের মধ্যকার পার্থক্য দীর্ঘমেয়াদী জীবনে কী ধরনের প্রভাব ফেলে তার বিশ্লেষণ।",
   },
   {
     num: "5",
     title_en: "A 30- and 90-Day Action Plan",
     title_bn: "৩০ ও ৯০ দিনের কর্মপরিকল্পনা",
-    desc_en: "A structured, week-by-week implementation roadmap focused strictly on small, durable behavioral shifts.",
+    desc_en: "A structured, week by week implementation roadmap focused strictly on small, durable behavioral shifts.",
     desc_bn: "ছোট ছোট টেকসই অভ্যাসের মাধ্যমে মানসিক অগ্রগতি নিশ্চিত করার জন্য সপ্তাহভিত্তিক সুস্পষ্ট দিকনির্দেশনা।",
   },
   {
     num: "6",
     title_en: "The Underlying Psychology",
     title_bn: "মনস্তাত্ত্বিক ভিত্তি",
-    desc_en: "Evidence-based psychological science explaining why self-regulation and social capital operate this way.",
+    desc_en: "Evidence based psychological science explaining why self regulation and social capital operate this way.",
     desc_bn: "আত্মনিয়ন্ত্রণ ও সামাজিক আস্থার পেছনে কাজ করা বৈজ্ঞানিক মনস্তাত্ত্বিক তত্ত্বের সহজ ব্যাখ্যা।",
   },
   {
@@ -170,10 +170,10 @@ export const PROFILE_GAP_TENDENCIES = [
   {
     tendency_en: "A narrow circle of mutual support",
     tendency_bn: "পারস্পরিক সাহায্যের সীমিত পরিধি",
-    desc_en: "A lower Social Responsibility score combined with high self-reliance can mean you rarely ask for help and rarely build deep, reciprocal community safety nets.",
+    desc_en: "A lower Social Responsibility score combined with high self reliance can mean you rarely ask for help and rarely build deep, reciprocal community safety nets.",
     desc_bn: "উচ্চ স্বনির্ভরতার কারণে আপনি সহজে অন্যের সাহায্য চান না, যার ফলে বিপদে পাশে পাওয়ার মতো সামাজিক সংযোগ সংকুচিত হয়ে পড়ে।",
     remedy_en: "Practise asking for small assistance even when you could manage alone. Reciprocity creates relational safety.",
-    remedy_bn: "একা সামলাতে পারলেও মাঝেমধ্যে অন্যের সহযোগিতা নিন। পারস্পরিক আদান-প্রদান সামাজিক বন্ধন সুদৃঢ় করে।",
+    remedy_bn: "একা সামলাতে পারলেও মাঝেমধ্যে অন্যের সহযোগিতা নিন। পারস্পরিক আদান প্রদান সামাজিক বন্ধন সুদৃঢ় করে।",
   },
   {
     tendency_en: "Slow habituation to small compromises",
@@ -186,7 +186,7 @@ export const PROFILE_GAP_TENDENCIES = [
   {
     tendency_en: "The same pattern in the next generation",
     tendency_bn: "পরবর্তী প্রজন্মে একই রীতির পুনরাবৃত্তি",
-    desc_en: "Children and younger associates observe what we do rather than what we advise. High personal effort without social contribution teaches isolated self-sufficiency.",
+    desc_en: "Children and younger associates observe what we do rather than what we advise. High personal effort without social contribution teaches isolated self sufficiency.",
     desc_bn: "ছোটরা উপদেশের চেয়ে আমাদের আচরণ বেশি অনুকরণ করে। সামাজিক দায়হীন একক স্বনির্ভরতা তাদেরও বিচ্ছিন্নতা শেখায়।",
     remedy_en: "Involve younger family members in community service, helping them experience the joy of collective care.",
     remedy_bn: "তরুণ বা সন্তানদের সামাজিক কাজে সাথে রাখুন, যাতে তারা যৌথ কল্যাণের আনন্দ শৈশব থেকেই উপলব্ধি করতে পারে।",
@@ -205,7 +205,7 @@ export const ACTION_PLAN_30_DAYS = [
   {
     week_en: "Week 2",
     week_bn: "সপ্তাহ ২",
-    focus_en: "One Micro-Contribution",
+    focus_en: "One Micro Contribution",
     focus_bn: "একটি ক্ষুদ্র সামাজিক পদক্ষেপ",
     task_en: "Perform one helpful act for your extended circle (e.g., visiting an elderly relative or assisting a neighbour with a small task) with zero transaction motive.",
     task_bn: "কোনো স্বার্থ ছাড়া নিজের পরিবারের বাইরে বা প্রতিবেশীর জন্য একটি ছোট উপকারি কাজ করুন (যেমন খোঁজ নেওয়া বা টুকিটাকি সাহায্য)।",
@@ -221,7 +221,7 @@ export const ACTION_PLAN_30_DAYS = [
   {
     week_en: "Week 4",
     week_bn: "সপ্তাহ ৪",
-    focus_en: "First 30-Day Check-in",
+    focus_en: "First 30-Day Check in",
     focus_bn: "প্রথম ৩০ দিনের মূল্যায়ন",
     task_en: "Review your notes: Did reaching out feel burdensome or grounding? Decide on one small collective routine to maintain into month two.",
     task_bn: "নিজের অভিজ্ঞতা পর্যালোচনা করুন: অন্যের সাথে সংযোগ রাখা কি মানসিক স্বস্তি দিয়েছে? পরবর্তী মাসের জন্য একটি সাধারণ নিয়ম ঠিক করুন।",
@@ -257,13 +257,13 @@ export const THREE_CORE_HABITS = [
   {
     habit_en: "Tell someone",
     habit_bn: "কাউকে জানিয়ে রাখুন",
-    rule_en: "Private intentions lack systemic friction. Telling one trusted peer creates external scaffolding that anchors your follow-through.",
+    rule_en: "Private intentions lack systemic friction. Telling one trusted peer creates external scaffolding that anchors your follow through.",
     rule_bn: "একান্ত সংকল্পে বাহ্যিক তাগিদ থাকে না। একজন বিশ্বস্ত মানুষকে আপনার লক্ষ্যের কথা বলে রাখলে দায়িত্ব পালনের নিশ্চয়তা বাড়ে।",
   },
   {
     habit_en: "Keep it small",
     habit_bn: "পদক্ষেপ ছোট রাখুন",
-    rule_en: "Grand moral transformations collapse under daily strain. A five-minute deliberate routine practiced daily outlasts heroic occasional resolutions.",
+    rule_en: "Grand moral transformations collapse under daily strain. A five minute deliberate routine practiced daily outlasts heroic occasional resolutions.",
     rule_bn: "হঠাৎ বড় পরিবর্তনের সংকল্প দৈনন্দিন চাপে ভেঙে পড়ে। প্রতিদিন ৫ মিনিটের একটি সচেতন ক্ষুদ্র অভ্যাস দীর্ঘস্থায়ী রূপ নেয়।",
   },
 ];
@@ -282,7 +282,7 @@ export const FIVE_REFLECTION_QUESTIONS = [
     q_bn: "৩. আপনি কি এমন অন্তত একটি সম্পর্কে সময় দিয়েছেন যা থেকে কোনো জাগতিক বা পেশাগত লাভের প্রত্যাশা নেই?",
   },
   {
-    q_en: "4. When stressed, did your commitment to others hold firm or did you retreat into isolated self-protection?",
+    q_en: "4. When stressed, did your commitment to others hold firm or did you retreat into isolated self protection?",
     q_bn: "৪. মানসিক চাপে থাকার সময় কি অন্যের প্রতি আপনার দায়বদ্ধতা অটুট ছিল, নাকি নিজেকে গুটিয়ে নিয়েছিলেন?",
   },
   {

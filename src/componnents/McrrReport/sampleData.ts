@@ -75,7 +75,7 @@ export const SAMPLE_MCRR_DATA: McrrReportData = {
   domainResults: {
     D1: {
       name_en: "Communication & Conflict Repair",
-      name_bn: "যোগাযোগ ও দ্বন্দ্ব-সংস্কার",
+      name_bn: "যোগাযোগ ও দ্বন্দ্ব সংস্কার",
       scored: true,
       index: 81,
       band: DEFAULT_BANDS.lightgreen,
@@ -88,7 +88,7 @@ export const SAMPLE_MCRR_DATA: McrrReportData = {
       band: DEFAULT_BANDS.lightgreen,
     },
     D3: {
-      name_en: "Values & Life-Goal Congruence",
+      name_en: "Values & Life Goal Congruence",
       name_bn: "মূল্যবোধ ও জীবনলক্ষ্যের সামঞ্জস্য",
       scored: true,
       index: 56,
@@ -96,7 +96,7 @@ export const SAMPLE_MCRR_DATA: McrrReportData = {
     },
     D4: {
       name_en: "Family Integration & Boundary Balance",
-      name_bn: "পারিবারিক-সংযোগ ও সীমারেখা",
+      name_bn: "পারিবারিক সংযোগ ও সীমারেখা",
       scored: true,
       index: 31,
       band: DEFAULT_BANDS.red,
@@ -109,7 +109,7 @@ export const SAMPLE_MCRR_DATA: McrrReportData = {
       band: DEFAULT_BANDS.red,
     },
     D6: {
-      name_en: "Personal Readiness & Self-Regulation",
+      name_en: "Personal Readiness & Self Regulation",
       name_bn: "ব্যক্তিগত প্রস্তুতি ও আত্মনিয়ন্ত্রণ",
       scored: true,
       index: 69,
@@ -189,8 +189,8 @@ export const SAMPLE_MCRR_DATA: McrrReportData = {
       need_bn: "সহিংসতা, হুমকি বা অসঙ্গত নিয়ন্ত্রণ",
       service: "National Helpline Centre",
       number: "109",
-      hours_en: "24/7 (Toll-Free)",
-      hours_bn: "২৪ ঘণ্টা (টোল-ফ্রি)",
+      hours_en: "24/7 (Toll Free)",
+      hours_bn: "২৪ ঘণ্টা (টোল ফ্রি)",
       badge: "National",
     },
     {
@@ -198,14 +198,14 @@ export const SAMPLE_MCRR_DATA: McrrReportData = {
       need_bn: "যেকোনো জরুরি অবস্থা (পুলিশ / অ্যাম্বুলেন্স)",
       service: "National Emergency Service",
       number: "999",
-      hours_en: "24/7 (Toll-Free)",
-      hours_bn: "২৪ ঘণ্টা (টোল-ফ্রি)",
+      hours_en: "24/7 (Toll Free)",
+      hours_bn: "২৪ ঘণ্টা (টোল ফ্রি)",
       badge: "Emergency",
     },
     {
-      need_en: "Medical, Psycho-legal Care for Victims",
+      need_en: "Medical, Psycho legal Care for Victims",
       need_bn: "সহিংসতার পর চিকিৎসা ও জরুরি আইনি সহায়তা",
-      service: "One-Stop Crisis Centre (OCC)",
+      service: "One Stop Crisis Centre (OCC)",
       number: "Via 109 or Medical Colleges",
       hours_en: "24/7 Medical Units",
       hours_bn: "২৪ ঘণ্টা মেডিকেল ইউনিট",
@@ -216,8 +216,8 @@ export const SAMPLE_MCRR_DATA: McrrReportData = {
       need_bn: "১৮ বছরের কম বয়সী যে কারও জরুরি সুরক্ষা",
       service: "Child Helpline",
       number: "1098",
-      hours_en: "24/7 (Toll-Free)",
-      hours_bn: "২৪ ঘণ্টা (টোল-ফ্রি)",
+      hours_en: "24/7 (Toll Free)",
+      hours_bn: "২৪ ঘণ্টা (টোল ফ্রি)",
       badge: "Child Protection",
     },
     {

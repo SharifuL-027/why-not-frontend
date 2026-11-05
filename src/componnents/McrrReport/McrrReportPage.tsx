@@ -111,7 +111,7 @@ export default function McrrReportPage({
     <div className="flex items-center justify-between text-xs text-stone-400 font-sans pb-3 mb-6 border-b border-stone-200/80">
       <div className="flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-[#1B4D3E]" />
-        <span className="font-semibold text-stone-600">MCRR-BD</span>
+        <span className="font-semibold text-stone-600">MCRR BD</span>
       </div>
       <div className="hidden sm:block font-mono text-stone-400 text-[11px]">
         {refCode} · {version}

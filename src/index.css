@@ -22,6 +22,57 @@ body {
   display: inline;
 }
 
+/* Keep long assessment reports readable on phones without changing their print layout. */
+@media (max-width: 640px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .cfi-report,
+  .cfi-report * {
+    min-width: 0;
+  }
+
+  .cfi-report .cfi-page {
+    margin-bottom: 1rem;
+    border-radius: 0.75rem;
+    min-height: auto;
+  }
+
+  .cfi-report table {
+    font-size: 0.7rem;
+  }
+
+  .cfi-report th,
+  .cfi-report td {
+    overflow-wrap: anywhere;
+  }
+
+  .mcrr-page,
+  .rrs-page,
+  .mhs-page,
+  .pcs-report {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .mcrr-page table,
+  .rrs-page table,
+  .mhs-page table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .mcrr-page svg,
+  .rrs-page svg,
+  .mhs-page svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
 
 .playfair-regular {
   font-family: "Playfair Display SC", serif;

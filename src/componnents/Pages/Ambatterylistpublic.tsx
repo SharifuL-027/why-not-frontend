@@ -403,7 +403,7 @@ function SelectionInfo() {
           <div className="border-t-2 border-[#5DBB4D] pt-6">
             <p className="text-[#8A6F55] text-xs sm:text-sm font-bold uppercase tracking-wider mb-3">What assessment may help explore</p>
             <h3 className={`font-serif font-medium ${INK} text-2xl sm:text-[1.7rem] leading-snug mb-3`}>Below the Waterline</h3>
-            <Para>Work-related personality traits, interpersonal style, approach to responsibility, emotional tendencies, teamwork preferences and leadership-related characteristics.</Para>
+            <Para>Work related personality traits, interpersonal style, approach to responsibility, emotional tendencies, teamwork preferences and leadership related characteristics.</Para>
           </div>
         </div>
         <div className="space-y-6 mt-10">

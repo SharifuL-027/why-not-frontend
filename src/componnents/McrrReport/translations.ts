@@ -28,7 +28,7 @@ export interface DomainContent {
 export const DOMAIN_DETAILS: Record<string, DomainContent> = {
   D1: {
     title_en: "Communication & Conflict Repair",
-    title_bn: "যোগাযোগ ও দ্বন্দ্ব-সংস্কার",
+    title_bn: "যোগাযোগ ও দ্বন্দ্ব সংস্কার",
     summary_en: "Your ability to address friction cleanly and restore warmth after arguments.",
     summary_bn: "মতভেদের পর সুস্থভাবে ফিরে আসা এবং উষ্ণতা পুনরুদ্ধারের সক্ষমতা।",
     detail_en: [
@@ -41,8 +41,8 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       "এটি দাম্পত্যের একটি প্রধান চালিকাশক্তি। দ্বন্দ্বের পর মেরামতের সক্ষমতা দম্পতিকে নিয়ন্ত্রণের বাইরের বাহ্যিক ঝড় সামলানোর মানসিক ঢাল দেয়। যেমন, কোনো পারিবারিক মন্তব্যে মন খারাপ হলেও আপনারা যদি পরে শান্তভাবে বলেন, ‘কথাটা আমাদের দুজনকেই কষ্ট দিয়েছে, আমরা একসাথে কীভাবে সামলাব’, তাহলে বাইরের চাপ আপনাদের মধ্যে স্থায়ী দূরত্ব তৈরি করতে পারে না।",
       "তবে এই দক্ষতা যদি কেবল নিজেদের মধ্যকার বিষয়েই সীমাবদ্ধ থাকে এবং বাইরের পারিবারিক বা সামাজিক চাপের সময় প্রয়োগ না হয়, তাহলে চাপ বাড়তে পারে। বাইরের কোনো ঘটনার পর একে অপরকে দোষ না দিয়ে আগে নিজেদের অবস্থান পরিষ্কার করুন, তারপর কীভাবে একসাথে প্রতিক্রিয়া জানাবেন তা ঠিক করুন।",
     ],
-    modality_en: "Gottman-style conflict repair & attunement training  targeted and structured.",
-    modality_bn: "গটম্যান-ধাঁচের দ্বন্দ্ব-সংস্কার ও যোগাযোগ প্রশিক্ষণ  সুনির্দিষ্ট এবং কাঠামোগত।",
+    modality_en: "Gottman style conflict repair & attunement training  targeted and structured.",
+    modality_bn: "গটম্যান ধাঁচের দ্বন্দ্ব সংস্কার ও যোগাযোগ প্রশিক্ষণ  সুনির্দিষ্ট এবং কাঠামোগত।",
     psych_en: "John Gottman's decades of longitudinal relationship research demonstrate that the single strongest differentiator between couples who thrive and those who dissolve is not whether they argue, but their physiological capacity to make and accept bids for repair during and immediately following conflict.",
     psych_bn: "জন গটম্যানের দীর্ঘমেয়াদী গবেষণা প্রমাণ করে যে সফল ও অতৃপ্ত দম্পতির মধ্যে প্রধান পার্থক্য ঝগড়া না করা নয়, বরং ঝগড়ার সময় এবং পরে সংকেত শনাক্ত করে সংস্কার (repair attempt) গ্রহণ করার সক্ষমতা।",
     timelineStep: {
@@ -50,7 +50,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       week_bn: "সপ্তাহ ১",
       title_en: "Pause & Complete the Bridge",
       title_bn: "বিরতি ও সংযোগ সম্পন্ন করা",
-      action_en: "After the next disagreement: initiate a 20-minute cool-down pause, then one partner explicitly says, 'I value us, and I want to finish hearing your thoughts.'",
+      action_en: "After the next disagreement: initiate a 20-minute cool down pause, then one partner explicitly says, 'I value us, and I want to finish hearing your thoughts.'",
       action_bn: "পরবর্তী মতভেদের পর ২০ মিনিটের বিরতি নিন। এরপর একজন স্পষ্টভাবে বলুন: 'আমাদের সম্পর্ক আমার কাছে গুরুত্বপূর্ণ, আমি শান্তভাবে আপনার কথাটা শুনতে চাই।' উদাহরণ হিসেবে, বিরতির সময় তর্ক চালিয়ে না গিয়ে পানি পান বা হাঁটার মাধ্যমে নিজেকে শান্ত করে নির্ধারিত সময়ে আবার কথায় ফিরুন।",
     },
   },
@@ -59,36 +59,36 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
     title_en: "Emotional Attunement & Trust",
     title_bn: "আবেগীয় সংবেদনশীলতা ও আস্থা",
     summary_en: "Depth of mutual security, reading subtle cues, and freedom from suspicion.",
-    summary_bn: "পারস্পরিক নিরাপত্তা, না-বলা মানসিক অবস্থা উপলব্ধি এবং গভীর আস্থা।",
+    summary_bn: "পারস্পরিক নিরাপত্তা, না বলা মানসিক অবস্থা উপলব্ধি এবং গভীর আস্থা।",
     detail_en: [
       "You genuinely feel perceived, acknowledged, and validated. Your partner detects your subtle shifts in mood without demanding verbal explanations, and psychological energy is not depleted by pervasive suspicion, surveillance, or doubt.",
       "Trust operating at this degree of clarity is by no means automatic; it deserves recognition as a foundational pillar rather than being taken for granted.",
-      "Intimacy and emotional attunement are far easier to preserve when secluded in isolation, but can face substantial dilution within a bustling, high-density household. Actively safeguard sacred micro-moments reserved strictly for the two of you.",
+      "Intimacy and emotional attunement are far easier to preserve when secluded in isolation, but can face substantial dilution within a bustling, high density household. Actively safeguard sacred micro moments reserved strictly for the two of you.",
     ],
     detail_bn: [
       "আপনি নিজেকে মূল্যবান, স্বীকৃত এবং বোঝা হয়েছে বলে অনুভব করেন। আপনার সঙ্গী আপনার না বলা আবেগ বা মেজাজের পরিবর্তন বুঝতে পারেন এবং সন্দেহের পেছনে মানসিক শক্তি অপচয় হয় না। এই নিরাপত্তা সম্পর্ককে এমন একটি জায়গা দেয়, যেখানে দুর্বলতা প্রকাশ করলেও আপনাকে বিচার করা হবে না।",
       "এই গভীর আস্থা সর্বত্র পাওয়া যায় না; একে স্বাভাবিক ধরে না নিয়ে সম্পর্কের একটি অমূল্য স্তম্ভ হিসেবে যত্ন নেওয়া প্রয়োজন। উদাহরণস্বরূপ, আপনি ক্লান্ত বা মন খারাপ থাকলে সঙ্গী যদি সঙ্গে সঙ্গে সমাধান চাপিয়ে না দিয়ে বলেন, ‘আপনি চাইলে আমি শুধু আপনার কথা শুনব’, তাহলে সেই ছোট প্রতিক্রিয়াই আবেগীয় নিরাপত্তা বাড়ায়।",
       "দুজনে একা থাকলে এই ঘনিষ্ঠতা রক্ষা করা সহজ, তবে যৌথ পরিবারের ব্যস্ততার মাঝে তা ম্লান হয়ে যেতে পারে। তাই প্রতিদিন অন্তত ১০ থেকে ১৫ মিনিট কেবল নিজেদের জন্য রাখুন। এই সময়ে ফোন দূরে রেখে দিনের একটি ভালো লাগা ও একটি কষ্টের কথা ভাগ করে নিতে পারেন।",
     ],
-    modality_en: "Emotionally Focused Therapy (EFT) & attachment-informed couples intervention.",
-    modality_bn: "ইমোশনালি ফোকাসড থেরাপি (EFT) ও নিরাপদ অ্যাটাচমেন্ট-ভিত্তিক যুগল কাউন্সেলিং।",
+    modality_en: "Emotionally Focused Therapy (EFT) & attachment informed couples intervention.",
+    modality_bn: "ইমোশনালি ফোকাসড থেরাপি (EFT) ও নিরাপদ অ্যাটাচমেন্ট ভিত্তিক যুগল কাউন্সেলিং।",
     psych_en: "Dr. Sue Johnson's Emotionally Focused Therapy (EFT) highlights that perceived emotional responsiveness (A.R.E.  Accessibility, Responsiveness, Engagement) activates neural safety signals that quiet the amygdala and foster unbreakable dyadic resilience.",
     psych_bn: "ড. সু জনসনের ইমোশনালি ফোকাসড থেরাপি দেখায় যে সঙ্গীর আবেগীয় সান্নিধ্য ও সংবেদনশীলতা মানুষের স্নায়ুতন্ত্রে নিরাপত্তা তৈরি করে, যা সব ধরনের প্রতিকূলতার বিরুদ্ধে সুরক্ষা দেয়।",
     timelineStep: {
       week: "Week 2",
       week_bn: "সপ্তাহ ২",
       title_en: "Unspoken Appreciation",
-      title_bn: "না-বলা প্রশংসা ও কৃতজ্ঞতা",
+      title_bn: "না বলা প্রশংসা ও কৃতজ্ঞতা",
       action_en: "Each evening for 7 days: spend 60 uninterrupted seconds naming one specific quality or kindness you noticed in your partner that day.",
       action_bn: "প্রতি সন্ধ্যায় ৭ দিন ধরে কোনো বিভ্রান্তি ছাড়া ৬০ সেকেন্ড সময় নিয়ে সঙ্গীর এমন একটি আচরণ বা সহমর্মিতার প্রশংসা করুন যা সেদিন আপনার ভালো লেগেছে। যেমন, 'আজ আপনি আমার কথা মন দিয়ে শুনেছেন, এতে আমি স্বস্তি পেয়েছি' এ ধরনের নির্দিষ্ট প্রশংসা করুন।",
     },
   },
 
   D3: {
-    title_en: "Values & Life-Goal Congruence",
+    title_en: "Values & Life Goal Congruence",
     title_bn: "মূল্যবোধ ও জীবনলক্ষ্যের সামঞ্জস্য",
-    summary_en: "Shared financial principles, spiritual pace, child-rearing, and career priorities.",
-    summary_bn: "আর্থিক দৃষ্টিভঙ্গি, ধর্মীয় অনুশীলন, সন্তান লালন-পালন ও ভবিষ্যৎ পরিকল্পনার মিল।",
+    summary_en: "Shared financial principles, spiritual pace, child rearing, and career priorities.",
+    summary_bn: "আর্থিক দৃষ্টিভঙ্গি, ধর্মীয় অনুশীলন, সন্তান লালন পালন ও ভবিষ্যৎ পরিকল্পনার মিল।",
     detail_en: [
       "The two of you broadly share an overarching philosophical trajectory for your joint life, yet several crucial tactical parameters remain open, ambiguous, or deferred.",
       "The positive reality is that your areas of agreement vastly outnumber points of discord, and none of the existing gaps reflect fundamentally incompatible ethical principles. That makes these alignment gaps straightforward to harmonize with intentional conversation.",
@@ -99,14 +99,14 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       "সুসংবাদ হলো, আপনাদের মিলের জায়গাগুলো অমিলের চেয়ে অনেক বেশি এবং কোনো অমিলই নীতিগত বৈপরীত্য নয়। সুনির্দিষ্ট ও সম্মানজনক আলোচনার মাধ্যমে এই ফাঁক পূরণ করা সম্ভব। মতের পার্থক্য থাকা মানেই সম্পর্কের অসামঞ্জস্য নয়; সিদ্ধান্ত নেওয়ার পদ্ধতিতে পারস্পরিক সম্মতি থাকাটাই বেশি গুরুত্বপূর্ণ।",
       "অনিষ্পন্ন প্রত্যাশা নিজের থেকে মিলিয়ে যায় না; সময়ের সাথে তা ছোটখাটো আর্থিক বা সাংসারিক বিষয়ে ক্ষোভ হিসেবে ফিরে আসতে পারে। যেমন, একজন সঞ্চয় করতে চাইলে আর অন্যজন নিয়মিত পরিবারের খরচে বেশি অর্থ দিতে চাইলে আগে থেকে মাসিক বাজেট ও অগ্রাধিকার লিখে নিলে পরের ঝগড়া অনেকটাই কমতে পারে।",
     ],
-    modality_en: "Structured value-clarification dialogue & premarital/marital expectation alignment.",
+    modality_en: "Structured value clarification dialogue & premarital/marital expectation alignment.",
     modality_bn: "কাঠামোগত মূল্যবোধ স্পষ্টীকরণ ও দাম্পত্য প্রত্যাশা সমন্বয় কাউন্সেলিং।",
-    psych_en: "Empirical marriage research shows that discrepancies in financial allocation, religious observance, and in-law boundary norms do not cause marital dissolution by themselves; distress arises when expectations remain covert and unnegotiated.",
+    psych_en: "Empirical marriage research shows that discrepancies in financial allocation, religious observance, and in law boundary norms do not cause marital dissolution by themselves; distress arises when expectations remain covert and unnegotiated.",
     psych_bn: "গবেষণা দেখায় যে আর্থিক বা পারিবারিক নিয়মের পার্থক্য নিজে কোনো সম্পর্ক ভাঙে না; সমস্যা হয় যখন সেই প্রত্যাশাগুলো নিয়ে খোলামেলা কথা না বলে অস্পষ্ট রেখে দেওয়া হয়।",
     timelineStep: {
       week: "Week 3",
       week_bn: "সপ্তাহ ৩",
-      title_en: "The Five-Year Alignment Blueprint",
+      title_en: "The Five Year Alignment Blueprint",
       title_bn: "৫ বছরের যৌথ রূপরেখা",
       action_en: "Separately write down: 'What does our ideal, peaceful month look like 3 years from now regarding finances and career balance?' Compare notes without debate.",
       action_bn: "দুজন আলাদাভাবে লিখুন: 'আজ থেকে ৩ বছর পর আমাদের আর্থিক ও পেশাগত জীবনের একটি শান্তিময় মাস কেমন দেখাবে?' তর্ক না করে একে অপরের উত্তর মিলিয়ে দেখুন। কোথায় মিল আছে এবং কোথায় আলোচনা দরকার, তা আলাদা করে লিখুন।",
@@ -115,8 +115,8 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
 
   D4: {
     title_en: "Family Integration & Boundary Balance",
-    title_bn: "পারিবারিক-সংযোগ ও সীমারেখা",
-    summary_en: "Managing in-law expectations, protecting couple autonomy, and sovereign decisions.",
+    title_bn: "পারিবারিক সংযোগ ও সীমারেখা",
+    summary_en: "Managing in law expectations, protecting couple autonomy, and sovereign decisions.",
     summary_bn: "পরিবারের প্রত্যাশা রক্ষা, যুগলের নিজস্ব সিদ্ধান্ত এবং সুস্থ সীমারেখা বজায় রাখা।",
     detail_en: [
       "Maintaining external peace with extended household members is currently exacting an unsustainable toll on your private marital sanctum. Fundamental decisions belonging solely to the two of you are regularly being outsourced, overridden, or dictated from beyond.",
@@ -130,7 +130,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
     ],
     gap_en: [
       "The psychological burden of porous boundaries rarely distributes equally. The spouse who struggles to set boundaries with their biological family carries temporary comfort, while the spouse standing outside the inner circle bears escalating feelings of exclusion and powerlessness.",
-      "Over time, this dynamic generates suppressed resentment directed toward the partner rather than the family of origin, because the pathway to confront extended family feels socially prohibited. In homes with children, this implicitly teaches them that self-advocacy and honest communication are unsafe.",
+      "Over time, this dynamic generates suppressed resentment directed toward the partner rather than the family of origin, because the pathway to confront extended family feels socially prohibited. In homes with children, this implicitly teaches them that self advocacy and honest communication are unsafe.",
     ],
     gap_bn: [
       "দুর্বল সীমারেখার মানসিক মূল্য কখনোই দুজনের ওপর সমানভাবে পড়ে না। যে সঙ্গী নিজের পরিবারের মুখোমুখি হতে দ্বিধা বোধ করেন, তিনি সাময়িক শান্তি পান; কিন্তু অন্য সঙ্গী বাদ পড়ে গিয়ে দীর্ঘস্থায়ী একাকীত্ব ও ক্ষোভে ভোগেন।",
@@ -182,7 +182,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       "এর দ্বিতীয় ক্ষতিকর দিক হলো একাকীত্ব। সামাজিক মেলামেশা যন্ত্রণাদায়ক মনে হওয়ায় দম্পতি যোগাযোগ কমিয়ে দেয়, যা মানসিক স্বাস্থ্যের জন্য মারাত্মক হুমকিস্বরূপ।",
     ],
     partner_en:
-      "Unequivocally defend your partner in public when family or acquaintances make disparaging remarks. Comfort whispered in private afterwards cannot mend the wound; the spouse needs to see you stand shoulder-to-shoulder in that exact moment.",
+      "Unequivocally defend your partner in public when family or acquaintances make disparaging remarks. Comfort whispered in private afterwards cannot mend the wound; the spouse needs to see you stand shoulder to shoulder in that exact moment.",
     partner_bn:
       "অন্যদের সামনে সঙ্গীকে নিয়ে কোনো কটূক্তি বা উপহাস হলে তাৎক্ষণিকভাবে দৃঢ়তার সাথে তার পাশে দাঁড়ান। পরে আড়ালে সান্ত্বনা দেওয়ার চেয়ে ওই মুহূর্তে তার সাথে থাকা হাজার গুণ বেশি আস্থার জন্ম দেয়।",
     elders_en:
@@ -191,7 +191,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
       "সমাজের বা আত্মীয়দের নেতিবাচক কথা দম্পতির ঘরে বয়ে আনবেন না। 'লোকে কী বলছে দেখেছ?'  এই ধরনের বাক্য বন্ধ রাখলেই তরুণ দম্পতির ওপর থেকে মানসিক চাপের সিংহভাগ উধাও হয়ে যায়।",
     modality_en: "Dyadic Coping Training (Guy Bodenmann) & Social Support Mapping.",
     modality_bn: "গাই বোডেনম্যানের ডায়াডিক কোপিং ট্রেনিং ও সোশাল সাপোর্ট ম্যাপিং।",
-    psych_en: "Guy Bodenmann's Systemic-Transactional Model (STM) reveals that when acute external stress reaches a dyad, the relationship diverges into one of two paths: it becomes 'our stress' (fostering dyadic coping and resilience) or 'your stress' (triggering detachment, blame, and eventual collapse).",
+    psych_en: "Guy Bodenmann's Systemic Transactional Model (STM) reveals that when acute external stress reaches a dyad, the relationship diverges into one of two paths: it becomes 'our stress' (fostering dyadic coping and resilience) or 'your stress' (triggering detachment, blame, and eventual collapse).",
     psych_bn: "মনোবিজ্ঞানী গাই বোডেনম্যানের ডায়াডিক কোপিং মডেল দেখায় যে বাইরে থেকে যখন চাপ আসে, সম্পর্ক দুটি ধারায় বিভক্ত হয়: এটি হয় 'আমাদের উভয়ের যৌথ লড়াই' হয়ে দম্পতিকে এক করে, নয়তো 'আপনার সমস্যা' হয়ে পরস্পরকে দূরে ঠেলে দেয়।",
     timelineStep: {
       week: "Week 2",
@@ -204,14 +204,14 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
   },
 
   D6: {
-    title_en: "Personal Readiness & Self-Regulation",
+    title_en: "Personal Readiness & Self Regulation",
     title_bn: "ব্যক্তিগত প্রস্তুতি ও আত্মনিয়ন্ত্রণ",
     summary_en: "Emotional composure under duress, individual maturity, and household responsibility.",
     summary_bn: "চাপের মুখে রাগ নিয়ন্ত্রণ, মানসিক পরিপক্বতা এবং সাংসারিক দায়িত্ব গ্রহণের প্রস্তুতি।",
     detail_en: [
-      "You demonstrate notable personal poise and self-regulation in ordinary circumstances, carrying your share of domestic and practical responsibilities with consistency.",
+      "You demonstrate notable personal poise and self regulation in ordinary circumstances, carrying your share of domestic and practical responsibilities with consistency.",
       "This indicates a dependable operational baseline sufficient for standard weekly life demands.",
-      "However, personal self-regulation is always the first vulnerability eroded during unrelenting environmental strain. If external pressures in Domains 4 and 5 persist unabated, irritability and emotional fatigue will inevitably manifest here first.",
+      "However, personal self regulation is always the first vulnerability eroded during unrelenting environmental strain. If external pressures in Domains 4 and 5 persist unabated, irritability and emotional fatigue will inevitably manifest here first.",
     ],
     detail_bn: [
       "স্বাভাবিক পরিস্থিতিতে আপনি নিজেকে যথেষ্ট সংযত রাখেন এবং সংসার ও জীবনের ব্যবহারিক দায়িত্বগুলো নিষ্ঠার সাথে পালন করেন।",
@@ -220,7 +220,7 @@ export const DOMAIN_DETAILS: Record<string, DomainContent> = {
     ],
     modality_en: "Cognitive Behavioral Therapy (CBT) & Dialectical Behavior Therapy (DBT) emotion regulation.",
     modality_bn: "সিবিটি (CBT) ও ডিবিটি (DBT) ভিত্তিক মানসিক আবেগ নিয়ন্ত্রণ দক্ষতা।",
-    psych_en: "Individual affect regulation and physiological self-soothing are prerequisite competencies for relationship longevity. John Bowlby's attachment theory underscores that personal emotional stability serves as the anchor during systemic family turbulence.",
+    psych_en: "Individual affect regulation and physiological self soothing are prerequisite competencies for relationship longevity. John Bowlby's attachment theory underscores that personal emotional stability serves as the anchor during systemic family turbulence.",
     psych_bn: "ব্যক্তিগত আবেগ নিয়ন্ত্রণ ও মানসিক স্থিরতা দীর্ঘস্থায়ী সম্পর্কের অপরিহার্য ভিত্তি। নিজের আবেগকে শান্ত রাখার দক্ষতা সম্পর্কের কঠিন সময়ে নোঙরের মতো কাজ করে।",
     timelineStep: {
       week: "Week 4",
@@ -255,7 +255,7 @@ export const MILESTONE_PLAN = [
     week_bn: "সপ্তাহ ২",
     title_en: "Take one back",
     title_bn: "একটি সিদ্ধান্ত ফিরিয়ে নিন",
-    subtitle_en: "Practicing autonomous decision-making",
+    subtitle_en: "Practicing autonomous decision making",
     subtitle_bn: "স্বাধীন সিদ্ধান্ত বাস্তবায়নের অনুশীলন",
     action_en:
       "Pick one specific area previously decided by extended family or social expectations  such as how you spend your weekend or a minor domestic purchase. Make the choice entirely between the two of you, execute it quietly, and experience the sense of mutual agency without seeking external permission.",
@@ -288,9 +288,9 @@ export const MILESTONE_PLAN = [
     subtitle_en: "Balancing boundaries with active affection",
     subtitle_bn: "সীমারেখার সাথে শ্রদ্ধাশীল সম্পর্কের মেলবন্ধন",
     action_en:
-      "Demonstrate genuine warmth and generosity toward both families in non-decision areas. Visit, share a meal, or send gifts voluntarily. This powerfully signals that setting healthy marital boundaries is not an act of hostility, but the foundation that keeps extended family relationships sustainable.",
+      "Demonstrate genuine warmth and generosity toward both families in non decision areas. Visit, share a meal, or send gifts voluntarily. This powerfully signals that setting healthy marital boundaries is not an act of hostility, but the foundation that keeps extended family relationships sustainable.",
     action_bn:
-      "সিদ্ধান্তের বাইরের ক্ষেত্রগুলোতে উভয় পরিবারের প্রতি আন্তরিক শ্রদ্ধা ও ভালোবাসা প্রকাশ করুন। উপহার দেওয়া বা একসাথে খাওয়া-দিনয়া করার মাধ্যমে বুঝিয়ে দিন যে সীমারেখা বজায় রাখা কোনো অবাধ্যতা নয়, বরং পরিবারকে দীর্ঘমেয়াদে ভালোবাসার সুস্থ ভিত্তি।",
+      "সিদ্ধান্তের বাইরের ক্ষেত্রগুলোতে উভয় পরিবারের প্রতি আন্তরিক শ্রদ্ধা ও ভালোবাসা প্রকাশ করুন। উপহার দেওয়া বা একসাথে খাওয়া দিনয়া করার মাধ্যমে বুঝিয়ে দিন যে সীমারেখা বজায় রাখা কোনো অবাধ্যতা নয়, বরং পরিবারকে দীর্ঘমেয়াদে ভালোবাসার সুস্থ ভিত্তি।",
     badge_en: "Sustainable Warmth",
     badge_bn: "স্থায়ী আন্তরিকতা",
   },

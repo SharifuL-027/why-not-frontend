@@ -1,8 +1,8 @@
 import type { CfiBdReportData } from "./types";
 
 export const sampleCfiBdReportData: CfiBdReportData = {
-  instrumentSlug: "cfi-bd",
-  reportNumber: "CFI-BD-PREVIEW",
+  instrumentSlug: "cfi bd",
+  reportNumber: "CFI BD PREVIEW",
   participantName: "Nusrat Jahan",
   date: "November 4, 2026",
   hollandCode: ["S", "A", "I"],
@@ -38,7 +38,7 @@ export const sampleCfiBdReportData: CfiBdReportData = {
     { step: "Choose a target field", route: "Review your top occupations and speak with a practitioner.", institution: "DSHE · dshe.gov.bd" },
     { step: "Select an academic route", route: "Apply through the relevant university or professional admission process.", institution: "DU · du.ac.bd" },
     { step: "Build supervised experience", route: "Complete placement, practicum or inclusive education training.", institution: "BRAC IED · bracied.bracu.ac.bd" },
-    { step: "Meet professional requirements", route: "Check registration, recruitment and regulatory requirements.", institution: "BPA · bpa-bd.org" },
+    { step: "Meet professional requirements", route: "Check registration, recruitment and regulatory requirements.", institution: "BPA · bpa bd.org" },
   ],
   subjects: [
     { subject: "Psychology", entry: "University unit admission test", leads: "Counselling and clinical psychology" },
@@ -59,9 +59,9 @@ export const sampleCfiBdReportData: CfiBdReportData = {
     ],
   },
   activities: [
-    { type: "Social", recommendation: "Volunteer with children or join peer-support activities." },
-    { type: "Artistic", recommendation: "Build an art, writing or expressive-arts portfolio." },
-    { type: "Investigative", recommendation: "Join a research, debate or data-literacy club." },
+    { type: "Social", recommendation: "Volunteer with children or join peer support activities." },
+    { type: "Artistic", recommendation: "Build an art, writing or expressive arts portfolio." },
+    { type: "Investigative", recommendation: "Join a research, debate or data literacy club." },
   ],
   preferences: [
     { trait: "Organisation and punctuality", tendency: "Moderate", tendencyBn: "মাঝারি" },
@@ -75,10 +75,10 @@ export const sampleCfiBdReportData: CfiBdReportData = {
     { title: "International NGOs and development organisations", authority: "NGO Affairs Bureau", scope: "Build local experience before applying for regional roles." },
   ],
   scholarships: [
-    { name: "Erasmus Mundus Joint Masters", where: "European Union", note: "Fully funded two-year postgraduate study." },
-    { name: "Chevening", where: "United Kingdom", note: "One-year postgraduate study; work experience is normally expected." },
+    { name: "Erasmus Mundus Joint Masters", where: "European Union", note: "Fully funded two year postgraduate study." },
+    { name: "Chevening", where: "United Kingdom", note: "One year postgraduate study; work experience is normally expected." },
     { name: "DAAD", where: "Germany", note: "Strong options in development and applied research." },
-    { name: "Australia Awards", where: "Australia", note: "Development-focused awards with a return commitment." },
+    { name: "Australia Awards", where: "Australia", note: "Development focused awards with a return commitment." },
   ],
   gaps: [{ type: "C", gap: 24 }],
   clarity: 66,

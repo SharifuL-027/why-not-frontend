@@ -421,7 +421,7 @@ function FadssReport({ r }: { r: Record<string, any> }) {
   const overallRank = r.overallState?.rank ?? 0;
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       {/* Overall Mental State Severity Banner */}
       <div className={`p-6 sm:p-8 border rounded-sm text-center ${rankColor[overallRank]}`}>
         <span className="text-xs font-bold uppercase tracking-[0.2em] opacity-80 block mb-2">
@@ -502,7 +502,7 @@ function FadssReport({ r }: { r: Record<string, any> }) {
 
       {/* Interpretations and Action Steps */}
       <Section title="Domain Interpretations & Evidence-Based Guidance">
-        <div className="space-y-6">
+        <div className="pcs-report min-w-0 space-y-6">
           {constructKeys.map((key) => {
             const cr = r.constructResults[key];
             if (!cr.interpretation) return null;

@@ -8,8 +8,8 @@ export const sampleMhsReportData: MhsReportData = {
     ageGender: "28 / Male (পুরুষ)",
     occupation: "Software Engineer (সফটওয়্যার প্রকৌশলী)",
     date: "27 September 2026",
-    reference: "Self-Referred / Career Stride Bangladesh",
-    scaleTitle: "Mansik Shasthya Scannar - Bangladesh (MHS-BD)",
+    reference: "Self Referred / Career Stride Bangladesh",
+    scaleTitle: "Mansik Shasthya Scannar - Bangladesh (MHS BD)",
     organization: "Why Not You - Psychological Services",
   },
   overallIndex: {
@@ -31,8 +31,8 @@ export const sampleMhsReportData: MhsReportData = {
       rawScore: 15,
       maxRaw: 21,
       severity: "severe",
-      severity_en: "Moderate-Severe",
-      severity_bn: "মাঝারি-তীব্র (সতর্কতা প্রয়োজন)",
+      severity_en: "Moderate Severe",
+      severity_bn: "মাঝারি তীব্র (সতর্কতা প্রয়োজন)",
       percentDeviation: 42,
       color: "#EA580C", // Vibrant Orange / Crimson
       tools_en: "GAD-7, DASS-21 Anxiety Subscale",
@@ -96,17 +96,17 @@ export const sampleMhsReportData: MhsReportData = {
       percentDeviation: 0,
       color: "#16A34A", // Forest Green
       tools_en: "PHQ-15, Somatic Symptom Scale-8 (SSS-8)",
-      tools_bn: "PHQ-15, সোমাটিক সিম্পটম স্কেল-৮ (SSS-8)",
+      tools_bn: "PHQ-15, সোমাটিক সিম্পটম স্কেল ৮ (SSS-8)",
     },
   },
   primaryConcerns: [
     "Constant anticipatory anxiety and intrusive thoughts regarding deadlines (ভবিষ্যত নিয়ে অতিরিক্ত উদ্বেগ ও অস্থিরতা)",
-    "Sleep onset latency taking over 60–90 minutes with late-night mobile phone browsing (দেরিতে ঘুম আসা ও রাত জাগা)",
+    "Sleep onset latency taking over 60–90 minutes with late night mobile phone browsing (দেরিতে ঘুম আসা ও রাত জাগা)",
     "Workplace cognitive exhaustion and feeling overwhelmed under tight pressure (কাজের অতিরিক্ত চাপ ও মানসিক ক্লান্তি)",
     "Mild social withdrawal from friends and leisure activities on weekends (সামাজিক মেলামেশা থেকে নিজেকে গুটিয়ে নেওয়া)",
   ],
   protectiveStrengths: [
-    "High level of psychological self-awareness and eagerness to seek structured guidance (উচ্চ আত্ম-সচেতনতা ও সাহায্য চাওয়ার আগ্রহ)",
+    "High level of psychological self awareness and eagerness to seek structured guidance (উচ্চ আত্ম সচেতনতা ও সাহায্য চাওয়ার আগ্রহ)",
     "Stable supportive family environment and reliable friend network (সহযোগিতাপূর্ণ পারিবারিক বলয়)",
     "Good physical health baseline with minimal persistent somatic complaints (শারীরিক গুরুতর অসুস্থতা না থাকা)",
     "Commitment to professional and personal growth (পেশাগত দায়িত্ববোধ ও উন্নতির সদিচ্ছা)",

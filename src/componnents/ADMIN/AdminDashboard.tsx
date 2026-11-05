@@ -269,10 +269,10 @@ export default function AdminDashboard() {
               >
                 <option value="all">All Instruments</option>
                 <option value="fadss">FADSS (Stress & Depression)</option>
-                <option value="cfi-bd">CFI-BD (Career Fit)</option>
-                <option value="pcs-bd">PCS-BD (Parenting Capability)</option>
+                <option value="cfi-bd">CFI BD (Career Fit)</option>
+                <option value="pcs-bd">PCS BD (Parenting Capability)</option>
                 <option value="rrs-24">RRS-24 (Reliability Scale)</option>
-                <option value="mcrrs-bd">MCRRS-BD (Marriage Compatibility)</option>
+                <option value="mcrrs-bd">MCRRS BD (Marriage Compatibility)</option>
               </select>
 
               <select

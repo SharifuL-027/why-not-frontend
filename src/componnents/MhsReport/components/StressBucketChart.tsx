@@ -38,7 +38,7 @@ export default function StressBucketChart({
             </li>
             <li className="flex items-start gap-1">
               <span className="text-rose-500 font-bold">•</span>
-              <span>{isBn ? "রাত জেগে স্ক্রিন দেখা ও ঘুমের অভাব" : "Late-night screen use & insomnia"}</span>
+              <span>{isBn ? "রাত জেগে স্ক্রিন দেখা ও ঘুমের অভাব" : "Late night screen use & insomnia"}</span>
             </li>
           </ul>
         </div>
