@@ -468,7 +468,7 @@ export default function ArtTherapy() {
               <li className="flex gap-4">
                 <span className="text-[#C05C44] font-bold mt-1">01</span>
                 <div>
-                  <h4 className="font-bold text-[#222222] mb-1">Boosts Self-Esteem</h4>
+                  <h4 className="font-bold text-[#222222] mb-1">Boosts Self Esteem</h4>
                   <p className="text-[#4A4A4A] text-sm leading-relaxed text-justify sm:text-left hyphens-auto">The act of creating something tangible provides an immediate sense of accomplishment and agency.</p>
                 </div>
               </li>
@@ -476,7 +476,7 @@ export default function ArtTherapy() {
                 <span className="text-[#C05C44] font-bold mt-1">02</span>
                 <div>
                   <h4 className="font-bold text-[#222222] mb-1">Enhances Emotional Resilience</h4>
-                  <p className="text-[#4A4A4A] text-sm leading-relaxed text-justify sm:text-left hyphens-auto">Provides a safe sandbox to experience and tolerate frustration, imperfection, and problem-solving.</p>
+                  <p className="text-[#4A4A4A] text-sm leading-relaxed text-justify sm:text-left hyphens-auto">Provides a safe sandbox to experience and tolerate frustration, imperfection, and problem solving.</p>
                 </div>
               </li>
             </ul>

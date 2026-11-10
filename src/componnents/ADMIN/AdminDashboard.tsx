@@ -269,10 +269,10 @@ export default function AdminDashboard() {
               >
                 <option value="all">All Instruments</option>
                 <option value="fadss">FADSS (Stress & Depression)</option>
-                <option value="cfi-bd">CFI-BD (Career Fit)</option>
-                <option value="pcs-bd">PCS-BD (Parenting Capability)</option>
+                <option value="cfi-bd">CFI BD (Career Fit)</option>
+                <option value="pcs-bd">PCS BD (Parenting Capability)</option>
                 <option value="rrs-24">RRS-24 (Reliability Scale)</option>
-                <option value="mcrrs-bd">MCRRS-BD (Marriage Compatibility)</option>
+                <option value="mcrrs-bd">MCRRS BD (Marriage Compatibility)</option>
               </select>
 
               <select
@@ -347,6 +347,14 @@ export default function AdminDashboard() {
                         <td className="py-4 px-6">
                           <div className="font-bold text-[#2C3338]">{info.name || "Anonymous Participant"}</div>
                           <div className="text-xs text-[#7A8691] font-mono">{info.email || "No email"}</div>
+                          <div className="mt-1 text-[11px] text-[#596573]">
+                            {[info.institution, info.age, info.gender].filter(Boolean).join(" · ")}
+                          </div>
+                          {info.studyStatus && (
+                            <div className="mt-0.5 max-w-xs text-[11px] text-[#7A8691]">
+                              {info.studyStatus}
+                            </div>
+                          )}
                         </td>
                         <td className="py-4 px-6">
                           <span className="font-semibold text-[#2C3338] uppercase tracking-wider text-xs block">
@@ -571,7 +579,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Participant Demographics */}
-            <div className="bg-[#FAF7F2] p-4 rounded-sm border border-[#EAEFF0] mb-6 grid grid-cols-2 gap-4 text-xs">
+            <div className="bg-[#FAF7F2] p-4 rounded-sm border border-[#EAEFF0] mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
                 <span className="text-[#7A8691] block uppercase text-[10px] font-bold">Email:</span>
                 <strong className="text-[#2C3338] font-mono">{selectedResponse.personalInfo?.email || "N/A"}</strong>
@@ -581,8 +589,24 @@ export default function AdminDashboard() {
                 <strong className="text-[#2C3338] uppercase font-mono">{selectedResponse.instrumentSlug}</strong>
               </div>
               <div>
+                <span className="text-[#7A8691] block uppercase text-[10px] font-bold">Institution:</span>
+                <strong className="text-[#2C3338]">{selectedResponse.personalInfo?.institution || "N/A"}</strong>
+              </div>
+              <div>
                 <span className="text-[#7A8691] block uppercase text-[10px] font-bold">Age Range:</span>
                 <strong className="text-[#2C3338]">{selectedResponse.personalInfo?.age || "18+"}</strong>
+              </div>
+              <div>
+                <span className="text-[#7A8691] block uppercase text-[10px] font-bold">Gender:</span>
+                <strong className="text-[#2C3338]">{selectedResponse.personalInfo?.gender || "N/A"}</strong>
+              </div>
+              <div>
+                <span className="text-[#7A8691] block uppercase text-[10px] font-bold">Study Status:</span>
+                <strong className="text-[#2C3338]">{selectedResponse.personalInfo?.studyStatus || "N/A"}</strong>
+              </div>
+              <div>
+                <span className="text-[#7A8691] block uppercase text-[10px] font-bold">Reference:</span>
+                <strong className="text-[#2C3338]">{selectedResponse.personalInfo?.referral || "N/A"}</strong>
               </div>
               <div>
                 <span className="text-[#7A8691] block uppercase text-[10px] font-bold">Payment Status:</span>

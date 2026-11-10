@@ -211,8 +211,12 @@ export default function Quiz() {
   const [participantInfo, setParticipantInfo] = useState({
     name: "",
     email: "",
-    age: "25-29",
-    gender: "Prefer not to say",
+    institution: "",
+    age: "",
+    gender: "",
+    studyStatus: "",
+    referral: "",
+    referralOrganisation: "",
     extra: {} as Record<string, any>,
   });
 
@@ -241,9 +245,12 @@ export default function Quiz() {
 
   // Validation
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(participantInfo.email.trim());
-  const isNameValid = participantInfo.name.trim().length >= 2;
+  const isDemographicInfoValid =
+    participantInfo.age !== "" &&
+    participantInfo.gender !== "" &&
+    participantInfo.studyStatus !== "";
   const canStartAssessment =
-    consentChecked && isEmailValid && isNameValid && paymentAcknowledged;
+    consentChecked && isEmailValid && isDemographicInfoValid && paymentAcknowledged;
 
   const selectAnswer = (value: any) => {
     const q = questions[cursor];
@@ -259,8 +266,12 @@ export default function Quiz() {
     const payloadPersonalInfo = {
       name: participantInfo.name.trim(),
       email: participantInfo.email.trim(),
+      institution: participantInfo.institution.trim(),
       age: participantInfo.age,
       gender: participantInfo.gender,
+      studyStatus: participantInfo.studyStatus,
+      referral: participantInfo.referral,
+      referralOrganisation: participantInfo.referralOrganisation.trim(),
       ...participantInfo.extra,
       paymentMethod: testFee > 0 ? paymentMethod : "Free",
       fee: testFee,
@@ -281,9 +292,15 @@ export default function Quiz() {
       } else {
         navigate(`/tests/${slug}/result/${result.responseId}`);
       }
-    } catch (err) {
+    } catch (err: any) {
       setSubmitting(false);
-      alert(lang === "en" ? "Submission error. Please ensure all answers are completed." : "সাবমিট করতে সমস্যা হয়েছে। সব প্রশ্নের উত্তর দিয়ে আবার চেষ্টা করুন।");
+      const serverMessage = err?.response?.data?.message;
+      alert(
+        serverMessage ||
+          (lang === "en"
+            ? "Submission error. Please ensure all answers are completed."
+            : "সাবমিট করতে সমস্যা হয়েছে। সব প্রশ্নের উত্তর দিয়ে আবার চেষ্টা করুন।")
+      );
     }
   };
 
@@ -295,6 +312,21 @@ export default function Quiz() {
     if (isMcrrs && !careDone) {
       setCareDone(true);
       return;
+    }
+    if (slug === "cfi-bd") {
+      const missingIndex = questions.findIndex((question) => {
+        const answer = answers[question.id];
+        return answer === undefined || answer === null || answer === "";
+      });
+      if (missingIndex !== -1) {
+        setCursor(missingIndex);
+        alert(
+          lang === "en"
+            ? `Please answer question ${missingIndex + 1} before submitting.`
+            : `সাবমিট করার আগে ${missingIndex + 1} নম্বর প্রশ্নের উত্তর দিন।`
+        );
+        return;
+      }
     }
     await submitFinal();
   };
@@ -369,26 +401,24 @@ export default function Quiz() {
               <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#A38771] mb-3 flex items-center gap-2">
                 <span>01</span> {lang === "en" ? "CONSENT OF THE PARTICIPANT" : "অংশগ্রহণকারীর সম্মতি (CONSENT)"}
               </h2>
-              <div className="text-xs sm:text-sm text-[#596573] leading-relaxed mb-5 space-y-2">
+              <div className="max-h-80 overflow-y-auto rounded-xl border border-[#EAEFF0] bg-white p-4 text-xs sm:text-sm text-[#596573] leading-7 mb-5 space-y-3">
                 {lang === "en" ? (
                   <>
-                    <p>
-                      This psychometric instrument is a standardized self-reflection screening tool.
-                      It provides evidence-informed insight into your behavioural tendencies and is not a clinical or custodial diagnosis.
-                    </p>
-                    <p>
-                      Your responses and contact details are handled with strict confidentiality.
-                      Participation is voluntary and you may withdraw at any time prior to submission.
-                    </p>
+                    <h3 className="font-bold text-[#2C3338]">Informed Consent and Declaration</h3>
+                    <p>By proceeding with this assessment, I declare that I am an adult or participating with the full consent of my parents. I understand that the questionnaires on whynotyoupsy.com are intended for psychological assessment, self awareness and screening purposes only and do not constitute a clinical diagnosis, medical advice or a substitute for professional psychological or psychiatric care.</p>
+                    <p>Participation is voluntary, and I may discontinue at any time. I expressly consent to the temporary processing of my personal, psychological and health related responses solely to calculate scores and generate my individual report.</p>
+                    <p>My individual responses will not be retained after report generation. Only my report will be securely stored for a maximum of one year to allow future access and comparison with subsequent assessments, after which it will be permanently deleted, subject to mandatory legal requirements.</p>
+                    <p>My responses and reports will not be sold, used for advertising or research, or disclosed to any third party without my separate explicit consent, except where legally required or necessary to address an imminent threat to life or safety. Appropriate confidentiality and security measures will apply to service providers handling my data.</p>
+                    <p>I may request access to or deletion of my retained report, or withdraw consent for future processing, by contacting <b>whynotyou.psy@gmail.com</b>. I confirm that I have read and understood the <a className="font-semibold text-[#A38771] underline" href="/privacy" target="_blank" rel="noreferrer">Privacy Policy</a> and voluntarily agree to participate in accordance with applicable laws of Bangladesh.</p>
                   </>
                 ) : (
                   <>
-                    <p>
-                      এই মূল্যায়নটি একটি নির্ভরযোগ্য আত্ম-অনুসন্ধানমূলক টুল। এটি আপনার মানসিক ও আচরণগত প্রবণতা সম্পর্কে প্রাথমিক ধারণা দেয় এবং কোনো রোগ নির্ণয় বা আইনি রায় নয়।
-                    </p>
-                    <p>
-                      আপনার দেওয়া প্রতিটি উত্তর ও যোগাযোগের তথ্য সম্পূর্ণ গোপন রাখা হবে। এতে অংশগ্রহণ সম্পূর্ণ ঐচ্ছিক এবং সাবমিট করার পূর্ব পর্যন্ত আপনি যেকোনো সময় থামতে পারেন।
-                    </p>
+                    <h3 className="font-bold text-[#2C3338]">অবহিত সম্মতি ও ঘোষণা</h3>
+                    <p>এই মূল্যায়নে অংশগ্রহণের মাধ্যমে আমি নিশ্চিত করছি যে আমি একজন প্রাপ্তবয়স্ক অথবা অভিভাবকের পূর্ণ সম্মতিতে অংশগ্রহণ করছি। WhyNotYouPsy.com এর প্রশ্নমালাগুলো মনোবৈজ্ঞানিক মূল্যায়ন, আত্ম উপলব্ধি ও প্রাথমিক স্ক্রিনিংয়ের উদ্দেশ্যে পরিচালিত হয়। এগুলো কোনো ক্লিনিক্যাল রোগ নির্ণয়, চিকিৎসা পরামর্শ অথবা পেশাদার মনোবিজ্ঞানী বা মনোরোগ বিশেষজ্ঞের সেবার বিকল্প নয়।</p>
+                    <p>অংশগ্রহণ সম্পূর্ণ স্বেচ্ছামূলক এবং আমি যেকোনো সময় মূল্যায়ন বন্ধ করতে পারি। স্কোর নির্ণয় ও ব্যক্তিগত প্রতিবেদন তৈরির একমাত্র উদ্দেশ্যে আমার ব্যক্তিগত, মনোবৈজ্ঞানিক ও স্বাস্থ্যসংক্রান্ত উত্তরসমূহ সাময়িকভাবে প্রক্রিয়াকরণের জন্য আমি সুস্পষ্ট সম্মতি প্রদান করছি।</p>
+                    <p>প্রতিবেদন তৈরির পর আমার পৃথক উত্তরসমূহ সংরক্ষণ করা হবে না। কেবল ভবিষ্যতে প্রতিবেদন পুনরায় পাওয়া এবং পরবর্তী মূল্যায়নের সঙ্গে তুলনা করার সুবিধার্থে প্রতিবেদনটি সর্বোচ্চ এক বছর নিরাপদে সংরক্ষণ করা হবে এবং প্রযোজ্য আইনগত বিধান সাপেক্ষে পরবর্তীতে স্থায়ীভাবে মুছে ফেলা হবে।</p>
+                    <p>আমার উত্তর বা প্রতিবেদন বিক্রি, বিজ্ঞাপন বা গবেষণার কাজে ব্যবহার কিংবা আমার পৃথক সুস্পষ্ট সম্মতি ছাড়া কোনো তৃতীয় পক্ষের কাছে প্রকাশ করা হবে না, তবে আইনগত বাধ্যবাধকতা অথবা জীবন ও নিরাপত্তার তাৎক্ষণিক ঝুঁকি মোকাবিলায় প্রয়োজন হলে ব্যতিক্রম প্রযোজ্য হবে।</p>
+                    <p>আমি <b>whynotyou.psy@gmail.com</b> ঠিকানায় যোগাযোগ করে আমার সংরক্ষিত প্রতিবেদন দেখা বা মুছে ফেলার অনুরোধ জানাতে এবং ভবিষ্যতে তথ্য প্রক্রিয়াকরণের জন্য প্রদত্ত সম্মতি প্রত্যাহার করতে পারব। আমি <a className="font-semibold text-[#A38771] underline" href="/privacy">গোপনীয়তা নীতিমালা</a> পড়েছি ও বুঝেছি এবং বাংলাদেশের প্রযোজ্য আইন অনুসারে স্বেচ্ছায় এই মূল্যায়নে অংশগ্রহণে সম্মতি প্রদান করছি।</p>
                   </>
                 )}
               </div>
@@ -422,6 +452,21 @@ export default function Quiz() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {/* Institution Field */}
+                <div>
+                  <label htmlFor="p_institution" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
+                    {lang === "en" ? "Institution / College" : "প্রতিষ্ঠান / কলেজ"}
+                  </label>
+                  <input
+                    id="p_institution"
+                    type="text"
+                    value={participantInfo.institution}
+                    onChange={(e) => setParticipantInfo((prev) => ({ ...prev, institution: e.target.value }))}
+                    placeholder={lang === "en" ? "Optional" : "ঐচ্ছিক"}
+                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors"
+                  />
+                </div>
+
                 {/* Email Field */}
                 <div className="sm:col-span-2">
                   <label htmlFor="p_email" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
@@ -484,6 +529,7 @@ export default function Quiz() {
                     }}
                     className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors cursor-pointer"
                   >
+                    <option value="">{lang === "en" ? "Select your age" : "বয়স নির্বাচন করুন"}</option>
                     <option value="18-24">18–24 {lang === "en" ? "years" : "বছর"}</option>
                     <option value="25-29">25–29 {lang === "en" ? "years" : "বছর"}</option>
                     <option value="30-34">30–34 {lang === "en" ? "years" : "বছর"}</option>
@@ -508,11 +554,64 @@ export default function Quiz() {
                     }}
                     className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors cursor-pointer"
                   >
+                    <option value="">{lang === "en" ? "Select your gender" : "লিঙ্গ নির্বাচন করুন"}</option>
                     <option value="Female">{lang === "en" ? "Female" : "নারী"}</option>
                     <option value="Male">{lang === "en" ? "Male" : "পুরুষ"}</option>
                     <option value="Non-binary / Other">{lang === "en" ? "Other" : "অন্যান্য"}</option>
                     <option value="Prefer not to say">{lang === "en" ? "Prefer not to say" : "বলতে অনিচ্ছুক"}</option>
                   </select>
+                </div>
+
+                {/* Study status */}
+                <div className="sm:col-span-2">
+                  <label htmlFor="p_study" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
+                    5. {lang === "en" ? "Current study status" : "বর্তমান পড়াশোনার অবস্থা"} <span className="text-red-500">*</span>
+                  </label>
+                  <select
+                    id="p_study"
+                    value={participantInfo.studyStatus}
+                    onChange={(e) => setParticipantInfo((prev) => ({ ...prev, studyStatus: e.target.value }))}
+                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors cursor-pointer"
+                  >
+                    <option value="">{lang === "en" ? "Select one" : "একটি নির্বাচন করুন"}</option>
+                    <option value="HSC or A Level completed">{lang === "en" ? "HSC or A Level completed" : "এইচএসসি বা এ লেভেল শেষ করেছি"}</option>
+                    <option value="Currently studying at university">{lang === "en" ? "Currently studying at university" : "বর্তমানে বিশ্ববিদ্যালয়ে অধ্যয়নরত"}</option>
+                    <option value="Bachelor's degree completed">{lang === "en" ? "Bachelor's degree completed" : "স্নাতক শেষ করেছি"}</option>
+                    <option value="Master's degree completed">{lang === "en" ? "Master's degree completed" : "স্নাতকোত্তর শেষ করেছি"}</option>
+                  </select>
+                </div>
+
+                {/* Referral */}
+                <div>
+                  <label htmlFor="p_referral" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
+                    {lang === "en" ? "Reference" : "রেফারেন্স"}
+                  </label>
+                  <select
+                    id="p_referral"
+                    value={participantInfo.referral}
+                    onChange={(e) => setParticipantInfo((prev) => ({ ...prev, referral: e.target.value }))}
+                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors cursor-pointer"
+                  >
+                    <option value="">{lang === "en" ? "Select an option" : "একটি নির্বাচন করুন"}</option>
+                    <option value="Friend or family">{lang === "en" ? "Friend or family" : "বন্ধু বা পরিবার"}</option>
+                    <option value="Educational institution">{lang === "en" ? "Educational institution" : "শিক্ষা প্রতিষ্ঠান"}</option>
+                    <option value="Organisation">{lang === "en" ? "Organisation" : "প্রতিষ্ঠান"}</option>
+                    <option value="Social media">{lang === "en" ? "Social media" : "সামাজিক যোগাযোগমাধ্যম"}</option>
+                    <option value="Other">{lang === "en" ? "Other" : "অন্যান্য"}</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="p_referral_org" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
+                    {lang === "en" ? "Referring organisation" : "রেফার করা প্রতিষ্ঠান"}
+                  </label>
+                  <input
+                    id="p_referral_org"
+                    type="text"
+                    value={participantInfo.referralOrganisation}
+                    onChange={(e) => setParticipantInfo((prev) => ({ ...prev, referralOrganisation: e.target.value }))}
+                    placeholder={lang === "en" ? "If applicable" : "প্রযোজ্য হলে লিখুন"}
+                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors"
+                  />
                 </div>
 
                 {/* Test-specific Demographic Helper if present */}
@@ -610,8 +709,8 @@ export default function Quiz() {
             {!canStartAssessment && (
               <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-sm">
                 {lang === "en"
-                  ? "Please check the participant consent, enter a valid email & name, and acknowledge the fee terms to begin."
-                  : "অনুগ্রহ করে সম্মতি দিন, সঠিক নাম ও ইমেইল ঠিকানা লিখুন এবং ফি-এর শর্তাবলীতে সম্মতি দিন।"}
+                  ? "Please check consent, enter a valid email, select your age, gender and study status, and acknowledge the fee terms to begin."
+                  : "অনুগ্রহ করে সম্মতি দিন, সঠিক ইমেইল দিন, বয়স, লিঙ্গ ও পড়াশোনার অবস্থা নির্বাচন করুন এবং ফি-এর শর্তাবলীতে সম্মতি দিন।"}
               </p>
             )}
 
