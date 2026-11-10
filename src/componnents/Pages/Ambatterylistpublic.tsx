@@ -360,15 +360,33 @@ function SelectionInfo() {
   return (
     <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto pb-20 sm:pb-28 space-y-16 sm:space-y-24">
       {/* ---------- Intro ---------- */}
-      <motion.div {...reveal} className="max-w-4xl">
-        <span className="block w-14 h-0.5 bg-linear-to-r from-[#1A6BBA] to-[#5DBB4D] mb-6" />
-        <h2 className={`font-serif font-medium ${INK} text-3xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight mb-6 sm:mb-8 break-words`}>
-          Look Beyond the CV. Understand the Person.
-        </h2>
-        <p className={`${BODY} text-lg sm:text-xl lg:text-2xl leading-[1.7] break-words`}>
-          Hire with greater insight. Strengthen your selection process with online psychological personality assessments designed to help organizations understand the people behind the qualifications.
-        </p>
-      </motion.div>
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+  {/* Left Content */}
+  <motion.div {...reveal} className="max-w-4xl">
+    <span className="block w-14 h-0.5 bg-linear-to-r from-[#1A6BBA] to-[#5DBB4D] mb-6" />
+    <h2 className={`font-serif font-medium ${INK} text-3xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight mb-6 sm:mb-8 break-words`}>
+      Look Beyond the CV. Understand the Person.
+    </h2>
+    <p className={`${BODY} text-lg sm:text-xl lg:text-2xl leading-[1.7] break-words`}>
+      Hire with greater insight. Strengthen your selection process with online psychological personality assessments designed to help organizations understand the people behind the qualifications.
+    </p>
+  </motion.div>
+
+  {/* Right Image */}
+  <motion.div 
+    initial={{ opacity: 0, x: 30 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.8 }}
+    className="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] bg-[#EFECE5] overflow-hidden rounded-sm border border-[#A38771]/20 shadow-sm"
+  >
+    <img 
+      src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1000&auto=format&fit=crop" 
+      alt="Look Beyond the CV - Professional Assessment" 
+      className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+    />
+  </motion.div>
+</div>
 
       {/* ---------- 01 ---------- */}
       <Section no="01" title="The Missing Dimension in Recruitment">

@@ -141,7 +141,7 @@ export default function ImageQuizListPublic() {
   }
 
   return (
-    <div className="relative w-full min-h-screen flex flex-col bg-[#FAF7F2] overflow-hidden">
+    <div className="relative w-full mt-20 min-h-screen flex flex-col bg-[#FAF7F2] overflow-hidden">
       {/* Background */}
       <div
         className="absolute inset-0 z-0 opacity-15 pointer-events-none"
