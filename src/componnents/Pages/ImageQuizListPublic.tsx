@@ -289,7 +289,7 @@ export default function ImageQuizListPublic() {
           backgroundAttachment: "fixed",
         }}
       />
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#FAF7F2]/95 via-[#FAF7F2]/85 to-[#FAF7F2] pointer-events-none" />
+      <div className="absolute inset-0 z-0 bg-linear-to-b from-[#FAF7F2]/95 via-[#FAF7F2]/85 to-[#FAF7F2] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Navigation Breadcrumb */}

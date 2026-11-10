@@ -335,7 +335,7 @@ export default function ArtTherapy() {
   };
 
   const experts = [
-    { initials: "RS", name: "Roksana Sultana, PhD" },
+    { initials: "RS", name: "Roksana Sultana, PhD Researcher" },
     { initials: "FZ", name: "Farzana Ferdous Zaman" },
     { initials: "NC", name: "Nowsaba Chowdhury" },
     { initials: "SM", name: "Sania Mahima" }

@@ -381,7 +381,7 @@ function SelectionInfo() {
     className="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] bg-[#EFECE5] overflow-hidden rounded-sm border border-[#A38771]/20 shadow-sm"
   >
     <img 
-      src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1000&auto=format&fit=crop" 
+      src="https://res.cloudinary.com/dsrs8hryx/image/upload/v1794292925/WhatsApp_Image_2026-10-29_at_1.06.01_PM_zjvykw.jpg" 
       alt="Look Beyond the CV - Professional Assessment" 
       className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
     />
@@ -442,14 +442,27 @@ function SelectionInfo() {
 
       {/* ---------- 03 ---------- */}
       <Section no="03" title="Why Organizations Should Add Personality Assessment to Recruitment">
-        <Para className="mb-8">
-          A well-designed recruitment process should evaluate candidates against the actual requirements of the position. Personality assessment can contribute useful information when the traits being measured are relevant to the job.
-        </Para>
-        <RuledList items={whyAssess} />
-        <p className="text-sm sm:text-base text-[#2C3338]/70 leading-relaxed mt-6">
-          These are potential benefits, not guarantees of hiring success. Results depend on job relevance, test quality and appropriate use.
-        </p>
-      </Section>
+  <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-10">
+    <Para>
+      A well-designed recruitment process should evaluate candidates against the actual requirements of the position. Personality assessment can contribute useful information when the traits being measured are relevant to the job.
+    </Para>
+    
+    {/* Added Image at the beginning */}
+    <div className="w-full aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 bg-[#EFECE5] overflow-hidden rounded-sm border border-[#A38771]/20 shadow-sm">
+      <img 
+        src="https://res.cloudinary.com/dsrs8hryx/image/upload/v1794292925/WhatsApp_Image_2026-10-29_at_1.06.25_PM_o4yrgb.jpg" 
+        alt="Why Organizations Should Add Personality Assessment" 
+        className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+      />
+    </div>
+  </div>
+
+  <RuledList items={whyAssess} />
+  
+  <p className="text-sm sm:text-base text-[#2C3338]/70 leading-relaxed mt-6">
+    These are potential benefits, not guarantees of hiring success. Results depend on job relevance, test quality and appropriate use.
+  </p>
+</Section>
 
       {/* ---------- 04 ---------- */}
       <Section no="04" title="Research-Backed Recruitment: The Evidence">
@@ -515,7 +528,13 @@ function SelectionInfo() {
           The aim is not to create a single test that decides who gets hired. It is to help organizations consider more relevant information before making an important decision.
         </Para>
       </Section>
-
+<div className="w-full aspect-[16/9] sm:aspect-[21/9] bg-[#EFECE5] overflow-hidden rounded-sm border border-[#A38771]/20 mb-8">
+      <img 
+        src="https://res.cloudinary.com/dsrs8hryx/image/upload/v1794292925/WhatsApp_Image_2026-10-29_at_1.06.40_PM_si6wap.jpg" 
+        alt="Organizational Levels Assessment Platform" 
+        className="w-full h-auto object-cover"
+      />
+    </div>
       {/* ---------- 05 ---------- */}
       <Section no="05" title="One Assessment Platform. Six Organizational Levels.">
         <Para className="mb-8">
