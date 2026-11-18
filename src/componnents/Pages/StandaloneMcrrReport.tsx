@@ -4,6 +4,7 @@ import McrrReportPage from "../McrrReport/McrrReportPage";
 import { fetchResult } from "../api/instruments";
 import { SAMPLE_MCRR_DATA } from "../McrrReport/sampleData";
 import { McrrReportData } from "../McrrReport/types";
+import ReportCover from "../ReportCover";
 
 export default function StandaloneMcrrReport() {
   const { responseId } = useParams<{ responseId?: string }>();
@@ -85,7 +86,8 @@ export default function StandaloneMcrrReport() {
   }
 
   return (
-    <div className="w-full min-h-screen bg-[#F4F3EF]">
+    <ReportCover reportType="mcrr" name={data?.metadata?.participantName} date={submittedDate || data?.metadata?.dateCompleted} reportId={data?.metadata?.referenceCode}>
+      <div className="w-full min-h-screen bg-[#F4F3EF]">
       {/* Top breadcrumb navigation for standalone exploration */}
       <div className="max-w-5xl mx-auto pt-4 px-4 sm:px-6 flex justify-between items-center text-xs print:hidden">
         <Link
@@ -105,6 +107,7 @@ export default function StandaloneMcrrReport() {
         submittedDate={submittedDate}
         defaultLang="en"
       />
-    </div>
+      </div>
+    </ReportCover>
   );
 }

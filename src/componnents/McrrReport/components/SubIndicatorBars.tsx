@@ -85,12 +85,12 @@ export default function SubIndicatorBars({ indicators, lang }: SubIndicatorBarsP
     <div className="bg-stone-50/70 border border-stone-200 rounded-xl p-5 sm:p-6 my-4 shadow-sm">
       <div className="flex justify-between items-center mb-4 text-[11px] font-semibold text-stone-500 uppercase tracking-wider border-b border-stone-200/60 pb-2">
         <span>{lang === "en" ? "Sub Indicator Analysis" : "উপ সূচক বিশ্লেষণ"}</span>
-        <span>{lang === "en" ? "Scale: 0 — 100" : "স্কেল: ০ — ১০০"}</span>
+        <span>{lang === "en" ? "Scale: 0 to 100" : "স্কেল: ০ থেকে ১০০"}</span>
       </div>
 
       {d4Items.length > 0 &&
         renderGroup(
-          "Family Integration & Boundary Micro-Indicators",
+          "Family Integration & Boundary Micro Indicators",
           "পারিবারিক-সংযোগ ও সীমারেখার সূচকসমূহ",
           "D4",
           d4Items
@@ -98,7 +98,7 @@ export default function SubIndicatorBars({ indicators, lang }: SubIndicatorBarsP
 
       {d5Items.length > 0 &&
         renderGroup(
-          "Social Pressure & Dyadic Coping Micro-Indicators",
+          "Social Pressure & Dyadic Coping Micro Indicators",
           "সামাজিক চাপ মোকাবিলা ও যৌথ সমর্থনের সূচকসমূহ",
           "D5",
           d5Items

@@ -145,17 +145,16 @@ export default function AmBatteryListPublic() {
                     </div>
 
                     {/* Image Section */}
-                    <div className="relative h-48 overflow-hidden bg-[#EDE5DA]">
+                    <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#EDE5DA]">
                       <img
                         src={b.coverImage || "/placeholder.png"}
                         alt={b.name?.en || b.name?.bn}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
                       />
-                      <div className="absolute inset-0 bg-linear-to-t from-[#FAF7F2] via-[#FAF7F2]/20 to-transparent" />
                     </div>
                     
                     {/* Content Section */}
-                    <div className="p-8 flex-1 flex flex-col relative z-10 -mt-10">
+                    <div className="p-8 flex-1 flex flex-col relative z-10">
                       <h3 className="text-lg sm:text-xl font-bold text-[#2C3338] mb-4 line-clamp-2 leading-snug drop-shadow-sm font-serif group-hover:text-[#D4BCA6] transition-colors">
                         {b.name?.en || b.name?.bn}
                       </h3>
@@ -212,11 +211,11 @@ const reveal = {
 };
 
 const whyAssess = [
-  { title: "Look Beyond Credentials", text: "Qualifications demonstrate what candidates have studied and experience documents what they have done. Personality assessment adds information about selected work-related tendencies that may be relevant to how they approach their responsibilities." },
+  { title: "Look Beyond Credentials", text: "Qualifications demonstrate what candidates have studied and experience documents what they have done. Personality assessment adds information about selected work related tendencies that may be relevant to how they approach their responsibilities." },
   { title: "Understand Teamwork Tendencies", text: "Many positions require collaboration, communication, cooperation and constructive working relationships. Assessment findings may help interviewers explore these areas more systematically." },
   { title: "Explore Leadership Characteristics", text: "Leadership positions may require initiative, sound judgement, accountability, adaptability and the ability to work with others. Assessment can contribute relevant information without replacing evidence of leadership performance." },
   { title: "Structure Candidate Comparisons", text: "Standardized assessments can provide a consistent framework for reviewing selected personality characteristics, provided the same appropriate procedures and interpretation standards are used." },
-  { title: "Strengthen Interviews", text: "Assessment findings can help recruiters identify areas for further exploration during structured interviews, reference checks or job-related exercises." },
+  { title: "Strengthen Interviews", text: "Assessment findings can help recruiters identify areas for further exploration during structured interviews, reference checks or job related exercises." },
   { title: "Support Better-Informed Decisions", text: "Combine personality findings with qualifications, experience, interviews and other relevant evidence. No single test should determine a hiring decision on its own." },
 ];
 
@@ -230,11 +229,11 @@ const validityBars = [
 ];
 
 const orgLevels = [
-  { title: "General Manager", tag: "Strategic leadership and organizational responsibility", text: "Assessment may explore role-relevant leadership style, accountability, decision-making tendencies, interpersonal effectiveness and approaches to organizational challenges." },
+  { title: "General Manager", tag: "Strategic leadership and organizational responsibility", text: "Assessment may explore role-relevant leadership style, accountability, decision making tendencies, interpersonal effectiveness and approaches to organizational challenges." },
   { title: "Manager", tag: "Team leadership and operational management", text: "Explore relevant working styles, collaboration, responsibility, adaptability and approaches to supervising people and coordinating work." },
   { title: "Assistant Manager", tag: "Coordination and supervisory readiness", text: "Assessment may contribute insight into communication, organization, initiative, teamwork and balancing assigned tasks with emerging leadership responsibilities." },
   { title: "Senior Executive", tag: "Independent work and professional accountability", text: "Relevant areas may include responsibility, collaboration, initiative, work organization and adaptability to changing priorities." },
-  { title: "Executive", tag: "Professional effectiveness and team contribution", text: "Explore selected work-related tendencies relevant to communication, cooperation, dependability, initiative and completing assigned responsibilities." },
+  { title: "Executive", tag: "Professional effectiveness and team contribution", text: "Explore selected work related tendencies relevant to communication, cooperation, dependability, initiative and completing assigned responsibilities." },
   { title: "Staff", tag: "Role-specific working style and workplace interaction", text: "Assessment may help explore relevant work habits, cooperation, responsibility and interpersonal tendencies in relation to the actual duties of the position." },
 ];
 
@@ -271,11 +270,11 @@ const faqs = [
 ];
 
 const references = [
-  { title: "U.S. Office of Personnel Management (OPM) — Personality Tests.", note: "An overview of personality assessment, common work-related personality dimensions, applications and limitations.", href: "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/personality-tests/", cta: "Read OPM guidance" },
+  { title: "U.S. Office of Personnel Management (OPM): Personality Tests.", note: "An overview of personality assessment, common work related personality dimensions, applications and limitations.", href: "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/personality-tests/", cta: "Read OPM guidance" },
   { title: "Society for Industrial and Organizational Psychology (SIOP), 2018.", note: "Principles for the Validation and Use of Personnel Selection Procedures, fifth edition. Industrial and Organizational Psychology, 11(S1), 1–97.", href: "https://doi.org/10.1017/iop.2018.195", cta: "Publication record" },
   { title: "Schmidt, F. L., & Hunter, J. E. (1998).", note: "“The Validity and Utility of Selection Methods in Personnel Psychology: Practical and Theoretical Implications of 85 Years of Research Findings.” Psychological Bulletin, 124(2), 262–274.", href: "https://doi.org/10.1037/0033-2909.124.2.262", cta: "Read the research paper" },
   { title: "International Test Commission (ITC) and Association of Test Publishers (ATP), 2025.", note: "Guidelines for Technology-Based Assessment.", href: "https://www.intestcom.org/page/16", cta: "Read ITC guidance" },
-  { title: "U.S. Office of Personnel Management — Designing an Assessment Strategy.", note: "Practical guidance on reliability, validity, combining assessment methods and designing a job-relevant selection process.", href: "https://www.opm.gov/policy-data-oversight/assessment-and-selection/assessment-strategy/", cta: "Read the assessment strategy guidance" },
+  { title: "U.S. Office of Personnel Management: Designing an Assessment Strategy.", note: "Practical guidance on reliability, validity, combining assessment methods and designing a job relevant selection process.", href: "https://www.opm.gov/policy-data-oversight/assessment-and-selection/assessment-strategy/", cta: "Read the assessment strategy guidance" },
 ];
 
 const INK = "text-[#0F1214]";
@@ -385,7 +384,7 @@ function SelectionInfo() {
         <div className="space-y-6">
           <Para>This is where psychological personality assessment can make a meaningful contribution.</Para>
           <Para>
-            Why Not You Psychology offers organizations an opportunity to incorporate online personality testing into their recruitment and selection systems. The objective is to provide an additional source of structured information about candidates' work-related personality characteristics, helping recruitment teams make more informed, evidence-conscious decisions.
+            Why Not You Psychology offers organizations an opportunity to incorporate online personality testing into their recruitment and selection systems. The objective is to provide an additional source of structured information about candidates' work related personality characteristics, helping recruitment teams make more informed, evidence-conscious decisions.
           </Para>
           <Para>Rather than replacing established recruitment methods, our approach is designed to complement them.</Para>
         </div>
@@ -411,7 +410,7 @@ function SelectionInfo() {
             Below the waterline lie less immediately observable characteristics: habitual work styles, interpersonal tendencies, responses to pressure, preferences for collaboration, approaches to responsibility and other personality-related factors that may influence workplace behaviour.
           </Para>
           <Para>
-            These characteristics cannot all be reliably inferred from a CV or a brief conversation. Nor can an online personality test reveal every hidden aspect of a person. However, an appropriately designed and job-relevant assessment can provide additional information about selected psychological characteristics that matter in the workplace.
+            These characteristics cannot all be reliably inferred from a CV or a brief conversation. Nor can an online personality test reveal every hidden aspect of a person. However, an appropriately designed and job relevant assessment can provide additional information about selected psychological characteristics that matter in the workplace.
           </Para>
         </div>
         <Pull tone="green">
@@ -478,7 +477,7 @@ function SelectionInfo() {
           {[
             { t: "Qualifications", s: "Education and experience" },
             { t: "Interview", s: "Communication and evidence" },
-            { t: "Psychological Personality Assessment", s: "Additional insight into selected work-related characteristics" },
+            { t: "Psychological Personality Assessment", s: "Additional insight into selected work related characteristics" },
           ].map((x, i) => (
             <div key={x.t} className="border-t-2 border-[#D4BCA6] pt-5 min-w-0">
               <p className={`font-serif ${INK} text-xl sm:text-2xl leading-snug mb-2 break-words`}>
@@ -491,7 +490,7 @@ function SelectionInfo() {
         </div>
         <p className={`mt-10 font-serif ${INK} text-2xl sm:text-3xl leading-snug`}>
           <span className="text-[#5DBB4D] mr-2">=</span>
-          A more comprehensive evidence base for informed human decision-making.
+          A more comprehensive evidence base for informed human decision making.
         </p>
         <Para className="mt-8">
           The aim is not to create a single test that decides who gets hired. It is to help organizations consider more relevant information before making an important decision.
@@ -530,7 +529,7 @@ function SelectionInfo() {
         <RuledList items={whyChoose} />
         <div className="space-y-6 mt-10">
           <Para>
-            The International Test Commission's technology-based assessment guidelines, developed in collaboration with the Association of Test Publishers and updated in July 2025, address good practice in digital test delivery, scoring, fairness, accessibility, security and privacy.
+            The International Test Commission's technology based assessment guidelines, developed in collaboration with the Association of Test Publishers and updated in July 2025, address good practice in digital test delivery, scoring, fairness, accessibility, security and privacy.
           </Para>
           <Para>
             Our vision is to help organizations make personality assessment a more accessible and meaningful part of their recruitment systems.
@@ -584,7 +583,7 @@ function SelectionInfo() {
             Your Next Recruitment Decision Deserves a Deeper Look.
           </h2>
           <p className="text-[#FAF7F2]/90 text-lg sm:text-xl leading-[1.7] max-w-3xl mb-5">
-            Give your organization the opportunity to explore work-related personality assessment as an additional dimension of candidate screening.
+            Give your organization the opportunity to explore work related personality assessment as an additional dimension of candidate screening.
           </p>
           <p className="font-serif text-[#D4BCA6] text-xl sm:text-2xl mb-5">Partner with Why Not You Psychology.</p>
           <p className="text-[#FAF7F2]/90 text-base sm:text-lg leading-[1.8] max-w-3xl mb-10">

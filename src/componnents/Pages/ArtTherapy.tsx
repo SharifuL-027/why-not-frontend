@@ -57,8 +57,8 @@ const retreat = {
   lead: "Roksana Sultana led a one-day art therapy and mindfulness retreat in the open green of The Spot, Sector 28, Purbachal, from 9:30 am to 4:30 pm.",
   paragraphs: [
     "Most of us carry a week's worth of noise into the weekend. This retreat gives that noise somewhere to go. The day moves between guided art activities, slow time outdoors and quiet reflection, and nobody is expected to leave with a finished painting.",
-    "Roksana built the programme around six practices: neuro art, mindful walking, the emotional tree, mandala work, the spider mindful practice, and nature-based expressive art. A neuro art drawing starts as one loose, continuous line that is gradually rounded and coloured until the page feels settled. The emotional tree asks participants to place what holds them up and what weighs on them onto roots, trunk and branches. Mandala work keeps bringing the eye back to a centre, which many people find steadying after a restless week.",
-    "Skill is not a condition for benefit. In a study of 39 adults published in the journal Art Therapy, 45 minutes of art-making lowered salivary cortisol in about three quarters of participants, and prior art experience made no difference to the result (Kaimal, Ray and Muniz, 2016).",
+    "Roksana built the programme around six practices: neuro art, mindful walking, the emotional tree, mandala work, the spider mindful practice, and nature based expressive art. A neuro art drawing starts as one loose, continuous line that is gradually rounded and coloured until the page feels settled. The emotional tree asks participants to place what holds them up and what weighs on them onto roots, trunk and branches. Mandala work keeps bringing the eye back to a centre, which many people find steadying after a restless week.",
+    "Skill is not a condition for benefit. In a study of 39 adults published in the journal Art Therapy, 45 minutes of art making lowered salivary cortisol in about three quarters of participants, and prior art experience made no difference to the result (Kaimal, Ray and Muniz, 2016).",
     "Time outside is part of the method. Participants walk the grounds slowly, collect leaves, stones and petals, and use them in a closing nature composition. Sharing is invited and never required, and what someone makes or says stays within the group.",
   ],
   facts: [
@@ -75,11 +75,11 @@ const retreat = {
 const programmes = [
   {
     id: "colors-of-inner-peace",
-    kicker: "Signature programme · Day-long workshop",
+    kicker: "Signature programme · Day long workshop",
     title: "Colors of Inner Peace",
     lead: "Roksana's signature workshop: six hours of art therapy, mindfulness and creative expression in a group of ten.",
     image: IMG.workshopPoster,
-    imageAlt: "Poster for the Colors of Inner Peace day-long art therapy workshop",
+    imageAlt: "Poster for the Colors of Inner Peace day long art therapy workshop",
     paragraphs: [
       "Colors of Inner Peace: A Journey through Healing by Art is the programme Roksana returns to most often. The February edition ran from 10 am to 4 pm on Saturday 7 February at the Nutrition Solutions office, with seats capped at ten so that every participant could be seen and heard.",
       "The capacity is a clinical choice. In a group of ten, the facilitator can notice when someone has gone quiet, when a drawing has become heavy, or when a person needs a few minutes away from the table. Larger events trade that attention for reach.",
@@ -369,7 +369,7 @@ export default function ArtTherapy() {
           className="flex-1 max-w-lg border-l-2 border-[#A38771]/30 pl-6 md:pl-10"
         >
           <p className="text-[#4A4A4A] text-lg leading-relaxed mb-8 text-justify sm:text-left hyphens-auto">
-            For when talking isn't enough, we use art to understand what's happening inside. A specialized therapeutic approach blending psychological theory with the creative process to improve mental, emotional, and physical well-being.
+            For when talking isn't enough, we use art to understand what's happening inside. A specialized therapeutic approach blending psychological theory with the creative process to improve mental, emotional, and physical wellbeing.
           </p>
           <p className="text-[#4A4A4A] text-lg leading-relaxed mb-8 text-justify sm:text-left hyphens-auto">
             This is not about making "good" art. It is about expressing what words cannot capture.
@@ -397,7 +397,7 @@ export default function ArtTherapy() {
           >
             <h2 className="text-3xl sm:text-4xl font-serif mb-6 text-white">What is Art Therapy?</h2>
             <p className="text-[#F9F6F0]/80 leading-relaxed text-lg mb-6 text-justify sm:text-left hyphens-auto">
-              Art therapy is an integrative mental health and human services profession that enriches the lives of individuals, families, and communities through active art-making, creative process, applied psychological theory, and human experience within a psychotherapeutic relationship.
+              Art therapy is an integrative mental health and human services profession that enriches the lives of individuals, families, and communities through active art making, creative process, applied psychological theory, and human experience within a psychotherapeutic relationship.
             </p>
             <p className="text-[#A38771] font-bold tracking-widest uppercase text-sm mb-4">The Core Methodology</p>
             <p className="text-[#F9F6F0]/80 leading-relaxed text-justify sm:text-left hyphens-auto">
@@ -452,7 +452,7 @@ export default function ArtTherapy() {
             Research shows that creating art engages different parts of the brain than talking does. It bypasses the language centers (which are often blocked during trauma or extreme stress), allowing us to access memories, emotions, and thoughts that might be too difficult or painful to put into words.
           </p>
           <p className="text-[#4A4A4A] text-lg leading-relaxed text-justify sm:text-left hyphens-auto">
-            By externalizing a problem—putting it on paper—it becomes something you can look at objectively, manipulate, and eventually understand and resolve.
+            By externalizing a problem, putting it on paper, it becomes something you can look at objectively, manipulate, and eventually understand and resolve.
           </p>
         </motion.div>
 
@@ -573,7 +573,7 @@ export default function ArtTherapy() {
           <p className="text-sm text-[#C05C44] uppercase tracking-widest font-bold mb-8">Psychologist · Art Therapist</p>
           
           <p className="text-[#4A4A4A] leading-relaxed mb-6 text-justify sm:text-left hyphens-auto">
-            With over 15 years of clinical and assessment practice, Dr. Sultana pioneers the integration of art-based methods in Bangladesh. She specializes in working with adults and adolescents dealing with profound stress, trauma, and life transitions.
+            With over 15 years of clinical and assessment practice, Dr. Sultana pioneers the integration of art based methods in Bangladesh. She specializes in working with adults and adolescents dealing with profound stress, trauma, and life transitions.
           </p>
           <p className="text-[#4A4A4A] leading-relaxed mb-10 text-justify sm:text-left hyphens-auto">
             Her approach is rooted in the belief that when cognitive and verbal channels are overwhelmed by trauma or anxiety, the creative process offers a dignified, non-threatening pathway back to the self.
@@ -612,7 +612,7 @@ export default function ArtTherapy() {
                 Her painting practice runs alongside the clinical work. Between 2023 and 2025 she showed in ten group exhibitions, including Dreamscape Nepal at the Nepal Art Council in Kathmandu, One at the Nandalal Bose Gallery of the Indian Council for Cultural Relations, Red Horse at Dubai Warehouse, and shows at Drik Gallery, Bangla Academy and Shilpakala Academy in Bangladesh. Her canvases explore inner peace, identity and resilience.
               </p>
               <p>
-                She works with individuals on stress, trauma and emotional regulation, runs themed group workshops, and designs art-based wellbeing programmes for corporate teams. She also holds certifications in art therapy, mindfulness, the Quantum Method and the Silva Method. Sessions are available in Bangla and English, in person in Dhaka or online.
+                She works with individuals on stress, trauma and emotional regulation, runs themed group workshops, and designs art based wellbeing programmes for corporate teams. She also holds certifications in art therapy, mindfulness, the Quantum Method and the Silva Method. Sessions are available in Bangla and English, in person in Dhaka or online.
               </p>
             </div>
             <blockquote className="border-l-2 border-[#C05C44] pl-6 py-2 mt-8">
@@ -804,7 +804,7 @@ export default function ArtTherapy() {
           <span className="text-[#A38771] text-xs font-bold uppercase tracking-[0.2em] mb-2 block">Programmes</span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#222222] mb-6">Workshops and Sessions with Roksana</h2>
           <p className="text-[#4A4A4A] text-base sm:text-lg leading-relaxed text-justify sm:text-left hyphens-auto">
-            From a day-long group workshop to a family painting or a live session on Zoom, here is what working with Roksana looks like in practice.
+            From a day long group workshop to a family painting or a live session on Zoom, here is what working with Roksana looks like in practice.
           </p>
         </motion.div>
 
@@ -898,7 +898,7 @@ export default function ArtTherapy() {
           <div className="text-center mb-4">
             <h2 className="text-3xl sm:text-4xl font-serif mb-4 text-white">Begin Your Healing Journey</h2>
             <p className="text-[#F9F6F0]/70 leading-relaxed max-w-2xl mx-auto">
-              Art therapy sessions are available for individuals, couples, and specialized groups. No prior art experience is needed—only a willingness to explore.
+              Art therapy sessions are available for individuals, couples, and specialized groups. No prior art experience is needed, only a willingness to explore.
             </p>
           </div>
 

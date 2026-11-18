@@ -7,6 +7,7 @@ import SymptomFrequencyGrid from "./components/SymptomFrequencyGrid";
 import ProportionalShareBar from "./components/ProportionalShareBar";
 import CbtCycleChart from "./components/CbtCycleChart";
 import StressBucketChart from "./components/StressBucketChart";
+import { useReportLanguage } from "../ReportLanguageContext";
 
 interface MhsReportPageProps {
   initialData?: MhsReportData;
@@ -18,7 +19,10 @@ export default function MhsReportPage({
   initialLang = "bn", // Default to Bangla as per user request & demographic context
 }: MhsReportPageProps) {
   const [data] = useState<MhsReportData>(initialData);
-  const [lang, setLang] = useState<MhsLang>(initialLang);
+  const sharedLanguage = useReportLanguage();
+  const [localLang, setLocalLang] = useState<MhsLang>(initialLang);
+  const lang = sharedLanguage?.language || localLang;
+  const setLang = sharedLanguage?.setLanguage || setLocalLang;
 
   const t = mhsTranslations[lang];
   const isBn = lang === "bn";

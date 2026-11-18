@@ -98,7 +98,7 @@ export default function AmBatteryCreate() {
           <input
             value={nameBn}
             onChange={(e) => setNameBn(e.target.value)}
-            placeholder="Assistant Manager / Mid-Level Manager Battery"
+            placeholder="Assistant Manager / Mid Level Manager Battery"
             className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm"
           />
         </div>
@@ -110,7 +110,7 @@ export default function AmBatteryCreate() {
           <input
             value={nameEn}
             onChange={(e) => setNameEn(e.target.value)}
-            placeholder="Assistant Manager / Mid-Level Manager Battery"
+            placeholder="Assistant Manager / Mid Level Manager Battery"
             className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm"
           />
         </div>

@@ -149,7 +149,7 @@ export default function ImageQuizList() {
                     <div className="text-xs text-gray-400 font-mono mt-0.5">{q.slug}</div>
                   </td>
                   
-                  {/* Age Group — inline updater */}
+                  {/* Age Group: inline updater */}
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
                       <select
@@ -158,7 +158,7 @@ export default function ImageQuizList() {
                         onChange={(e) => handleAgeGroupChange(q, e.target.value)}
                         className="bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] text-xs px-2.5 py-1.5 rounded-sm outline-none focus:border-[#A38771] cursor-pointer transition-colors"
                       >
-                        <option value="">-- ব্যবহার সেট নাই --</option>
+                        <option value="">ব্যবহার সেট নাই</option>
                         <option value="5-8">৫–৮ বছর (5-8)</option>
                         <option value="9-12">৯–১২ বছর (9-12)</option>
                         <option value="11-12">১১–১২ বছর (Band A)</option>

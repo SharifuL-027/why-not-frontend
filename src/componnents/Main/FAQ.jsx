@@ -10,17 +10,17 @@ const faqs = [
   {
     id: 2,
     question: "Why is there an upfront cost?",
-    answer: "Your fee grants you access to our highly advanced, doctor-trained clinical algorithm. Unlike generic free quizzes, our system performs an instant, expert-level analysis of your psychological profile, cross-referencing your traits against thousands of real-world career data points to generate your precise roadmap."
+    answer: "Your fee grants you access to our highly advanced, doctor trained clinical algorithm. Unlike generic free quizzes, our system performs an instant, expert-level analysis of your psychological profile, cross-referencing your traits against thousands of real-world career data points to generate your precise roadmap."
   },
   {
     id: 3,
-    question: "I'm already mid-career. Is this still useful for me?",
+    question: "I'm already mid career. Is this still useful for me?",
     answer: "Absolutely. A large portion of our clients are professionals experiencing burnout or seeking a meaningful career pivot. The assessment will instantly help you understand if your current dissatisfaction is due to the industry, the specific role, or a misalignment with your natural psychological traits."
   },
   {
     id: 4,
     question: "What exactly is included in the final roadmap?",
-    answer: "You will receive a comprehensive breakdown of your psychological profile and your statistically optimal career matches across various industries. It also includes a tailored, step-by-step action plan detailing exactly how to transition into those fields based on your unique strengths."
+    answer: "You will receive a comprehensive breakdown of your psychological profile and your statistically optimal career matches across various industries. It also includes a tailored, step by step action plan detailing exactly how to transition into those fields based on your unique strengths."
   },
   {
     id: 5,

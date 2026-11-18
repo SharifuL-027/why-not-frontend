@@ -52,15 +52,15 @@ export const SAMPLE_RRS_DATA: RrsReportData = {
     authorCredit: "Kazi Fardous Iqbal",
     authorTitle: "PhD Researcher & Licensed Psychologist",
     affiliation: "Bangladesh University of Professionals",
-    scaleTitle: "Responsibility and Reliability Scale — RRS-24",
+    scaleTitle: "Responsibility and Reliability Scale: RRS-24",
   },
   domainResults: {
     PR: {
       code: "PR",
       name_en: "Personal Responsibility",
       name_bn: "ব্যক্তিগত দায়িত্বশীলতা",
-      measures_en: "Fulfilling duties taken upon oneself — finishing tasks, keeping time, and admitting errors rather than making excuses.",
-      measures_bn: "নিজে যা দায়িত্ব নিয়েছেন তা নিষ্ঠার সাথে পালন করা — কাজ শেষ করা, সময় রক্ষা করা এবং অজুহাতের বদলে ভুল স্বীকার করা।",
+      measures_en: "Fulfilling duties taken upon oneself: finishing tasks, keeping time, and admitting errors rather than making excuses.",
+      measures_bn: "নিজে যা দায়িত্ব নিয়েছেন তা নিষ্ঠার সাথে পালন করা: কাজ শেষ করা, সময় রক্ষা করা এবং অজুহাতের বদলে ভুল স্বীকার করা।",
       score: 4.25,
       scoreDisplay: 4.25,
       band: RRS_BANDS.high,

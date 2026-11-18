@@ -175,7 +175,7 @@ const awarenessPostsData: Post[] = [
   },
   {
     id: 5,
-    category: "WOMEN'S WELL-BEING",
+    category: "WOMEN'S WELL BEING",
     readTime: "6 MIN READ",
     title: "The Woman Who Cares for Everyone... Who Cares for Her?",
     excerpt: "Behind a familiar smile, many housewives carry unpaid work, financial dependence, and emotional loneliness. A psychological awareness feature on the silent struggles at home.",

@@ -7,7 +7,7 @@
  * আর Item Manager ফর্মের instrument/facet dropdown এখান থেকেই আসবে।
  *
  * সতর্কতা: D2, D3, D4, D5, D6, D7, D8-এর বাংলা narrative টেক্সট (low/mid/high)
- * ম্যানুয়েলের ইংরেজি টেবিল অনুযায়ী আনুমানিক অনুবাদ — client-facing দেওয়ার
+ * ম্যানুয়েলের ইংরেজি টেবিল অনুযায়ী আনুমানিক অনুবাদ: client-facing দেওয়ার
  * আগে অবশ্যই SME/client রিভিউ লাগবে (ম্যানুয়েল নিজেও এই সতর্কতা দিয়েছে)।
  */
 
@@ -70,8 +70,8 @@ export const AM_INSTRUMENTS: AmInstrumentMeta[] = [
   },
   {
     key: "sjt",
-    name_bn: "পরিস্থিতিগত বিচার — ব্যবস্থাপনাগত সিদ্ধান্তগ্রহণ",
-    name_en: "SJT — Managerial Decision-Making",
+    name_bn: "পরিস্থিতিগত বিচার: ব্যবস্থাপনাগত সিদ্ধান্তগ্রহণ",
+    name_en: "SJT: Managerial Decision Making",
     format: "mcq_single_best",
     hasValidity: false,
     facets: [
@@ -120,7 +120,7 @@ export const AM_INSTRUMENTS: AmInstrumentMeta[] = [
   },
   {
     key: "honesty",
-    name_bn: "সততা ও নির্ভরযোগ্যতা মূল্যায়ন — কর্তৃত্ব-সচেতন",
+    name_bn: "সততা ও নির্ভরযোগ্যতা মূল্যায়ন: কর্তৃত্ব সচেতন",
     name_en: "Honesty & Dependability Assessment",
     format: "likert_5",
     hasValidity: true,
@@ -247,7 +247,7 @@ export const AM_FIT_STATEMENT_RULE = {
   thresholds: { wellSuited: 4, suitedWithCoaching: 3 },
 };
 
-/** ⚠ DRAFT অনুবাদ — SME রিভিউ ছাড়া candidate-facing এ পাঠানো ঠিক না */
+/** ⚠ DRAFT অনুবাদ: SME রিভিউ ছাড়া candidate-facing এ পাঠানো ঠিক না */
 export const AM_NARRATIVE_TEMPLATES: Record<string, { low: string; mid: string; high: string }> = {
   D1: {
     low: "এই পদের জন্য প্রয়োজনীয় সম্পদ-বণ্টন ও বহু-ধাপ যুক্তিতে চ্যালেঞ্জের মুখে পড়তে পারেন।",
@@ -262,7 +262,7 @@ export const AM_NARRATIVE_TEMPLATES: Record<string, { low: string; mid: string; 
   D3: {
     low: "দলের আবেগীয়/সামাজিক পরিস্থিতি পড়তে ও পরিচালনা করতে সক্রিয় সহায়তা প্রয়োজন হতে পারে।",
     mid: "রুটিন আবেগীয়/সামাজিক পরিস্থিতি পর্যাপ্তভাবে সামলাতে পারেন।",
-    high: "দলের আবেগীয় গতিবিধি ভালোভাবে সামলান — self-report ও situational judgment উভয়েই।",
+    high: "দলের আবেগীয় গতিবিধি ভালোভাবে সামলান, self report ও situational judgment উভয়েই।",
   },
   D4: {
     low: "সম্পদ, দ্বন্দ্ব ও নৈতিক সিদ্ধান্তে ঘনিষ্ঠ প্রাথমিক কোচিং প্রয়োজন হতে পারে।",

@@ -1,0 +1,63 @@
+{
+  "id": "mcrrs-bd",
+  "graph": {
+    "type": "donut-6",
+    "centerText": { "en": "MCRRS", "bn": "MCRRS" },
+    "segments": [
+      { "en": "1 Communication & Conflict Resolution", "bn": "1 যোগাযোগ ও দ্বন্দ্ব নিরসন" },
+      { "en": "2 Emotional Connection & Trust", "bn": "2 আবেগীয় সংযোগ ও আস্থা" },
+      { "en": "3 Values & Life Goals", "bn": "3 মূল্যবোধ ও জীবনলক্ষ্য" },
+      { "en": "4 Family Integration & Boundaries", "bn": "4 পরিবার-সংযুক্তি ও সীমারেখা" },
+      { "en": "5 Coping with Social Pressure", "bn": "5 সামাজিক চাপ মোকাবিলা" },
+      { "en": "6 Personal Readiness & Self-Regulation", "bn": "6 ব্যক্তিগত প্রস্তুতি ও আত্মনিয়ন্ত্রণ" }
+    ],
+    "colors": ["#2563EB", "#167B9A", "#0D9488", "#166534", "#4D7C0F", "#65A30D"]
+  },
+  "coverPage": {
+    "subtitle": { "en": "YOUR RELATIONSHIP REPORT", "bn": "আপনার সম্পর্ক প্রতিবেদন" },
+    "title": { "en": "Marital Compatibility and Relationship Readiness Scale", "bn": "বৈবাহিক সামঞ্জস্য ও সম্পর্ক-প্রস্তুতি স্কেল" },
+    "region": { "en": "BANGLADESH", "bn": "বাংলাদেশ" },
+    "tagline": { "en": "Six areas, read together", "bn": "ছয়টি ক্ষেত্র, একসঙ্গে পড়া" },
+    "infoBox": {
+      "labels": [
+        { "en": "REFERENCE", "bn": "রেফারেন্স" },
+        { "en": "FORM", "bn": "ফর্ম" },
+        { "en": "MARRIAGE DURATION", "bn": "বিয়ের সময়কাল" },
+        { "en": "AGE BAND", "bn": "বয়সসীমা" },
+        { "en": "DATE", "bn": "তারিখ" }
+      ],
+      "values": ["—", "—", "—", "—", "—"]
+    }
+  },
+  "aboutPage": {
+    "title": { "en": "01 About this assessment", "bn": "01 এই মূল্যায়ন সম্পর্কে" },
+    "quote": { "en": "Most traditional marital questionnaires are created in societies where couples build separate households after marriage and the role of elders is limited. In Bangladesh, the family exists within the relationship.", "bn": "প্রচলিত দাম্পত্য প্রশ্নমালাগুলোর বেশিরভাগ তৈরি হয়েছে এমন সমাজে, যেখানে বিয়ের পর দম্পতি আলাদা সংসার গড়েন এবং বড়দের ভূমিকা সীমিত। বাংলাদেশে পরিবার থাকে সম্পর্কের ভেতরেই।" },
+    "paragraphs": [],
+    "sidebar": {
+      "title": { "en": "AT A GLANCE", "bn": "এক নজরে" },
+      "items": [
+        { "en": "24 core pair questions", "bn": "২৪ কোরযুগ্ম প্রশ্ন" },
+        { "en": "6 relationship areas", "bn": "৬ সম্পর্কের ক্ষেত্র" },
+        { "en": "3 forms: Married, Engaged, Unmarried", "bn": "৩ ফর্ম: বিবাহিত, বাগদত্ত, অবিবাহিত" },
+        { "en": "8 minutes, approx", "bn": "৮ মিনিট, প্রায়" }
+      ]
+    },
+    "infoCard": {
+      "title": { "en": "WHAT YOU WILL FIND IN THIS REPORT", "bn": "এই প্রতিবেদনে আপনি যা পাবেন" },
+      "items": [
+        { "en": "01 Where your relationship stands now", "bn": "01 আপনার সম্পর্ক এখন কোথায় দাঁড়িয়ে" },
+        { "en": "02 Strengths and gaps across six areas", "bn": "02 ছয়টি ক্ষেত্রে শক্তি ও ঘাটতি" },
+        { "en": "03 How gaps affect you, your partner and children", "bn": "03 ঘাটতিগুলো আপনার, সঙ্গীর ও সন্তানদের ওপর কী প্রভাব ফেলছে" },
+        { "en": "04 What usually happens if the pattern stays unchanged", "bn": "04 ধারা অপরিবর্তিত থাকলে সাধারণত কী ঘটে" },
+        { "en": "05 A step-by-step four-week plan", "bn": "05 চার সপ্তাহের ধাপে ধাপে পরিকল্পনা" },
+        { "en": "06 How others in the family can help", "bn": "06 পরিবারের অন্যরা কীভাবে সাহায্য করতে পারেন" },
+        { "en": "07 The psychology behind it, in plain language", "bn": "07 এর পেছনের মনোবিজ্ঞান, সহজ ভাষায়" },
+        { "en": "08 Where to get help if needed", "bn": "08 প্রয়োজনে কোথায় সাহায্য পাবেন" }
+      ]
+    },
+    "usageCard": {
+      "title": { "en": "HOW TO GET THE MOST FROM THIS REPORT", "bn": "প্রতিবেদনটি যেভাবে সবচেয়ে বেশি কাজে লাগাবেন" },
+      "description": { "en": "Do not use the score to blame; use it to start a conversation. Look at the strengths and gaps together and choose small, realistic changes.", "bn": "স্কোরকে দোষারোপের জন্য নয়, কথোপকথন শুরু করার জন্য ব্যবহার করুন। দুজন মিলে শক্তি ও ঘাটতি দেখুন এবং ছোট, বাস্তবসম্মত পরিবর্তন বেছে নিন।" }
+    }
+  }
+}

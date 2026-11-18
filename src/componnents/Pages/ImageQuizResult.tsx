@@ -86,7 +86,7 @@ function getIQCategory(iq: number): IQCategory {
     label: "উন্নয়নের সুযোগ রয়েছে",
     labelEn: "Below Average",
     range: "৮০-এর নিচে",
-    description: "চিন্তার দরকার নেই — নিয়মিত মানসিক অনুশীলন ও অধ্যয়নের মাধ্যমে বুদ্ধিমত্তার বিকাশ সম্ভব।",
+    description: "চিন্তার দরকার নেই, নিয়মিত মানসিক অনুশীলন ও অধ্যয়নের মাধ্যমে বুদ্ধিমত্তার বিকাশ সম্ভব।",
     color: "#E05C5C",
     bgColor: "#FFF0F0",
     borderColor: "#FFD6D6",

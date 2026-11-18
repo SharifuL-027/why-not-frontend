@@ -146,7 +146,7 @@ export default function ImageQuizDetailsPublic() {
               className="bg-white/90 backdrop-blur-md border border-[#EAEFF0] shadow-[0_15px_40px_rgba(0,0,0,0.05)] flex flex-col relative rounded-xl"
             >
               {/* Image Section */}
-              <div className="relative w-full h-64 sm:h-80 md:h-[350px] overflow-hidden bg-[#FAF7F2] rounded-t-xl">
+              <div className="relative w-full aspect-[4/3] max-h-[520px] overflow-hidden bg-[#FAF7F2] rounded-t-xl">
                 <img
                   src={quiz.coverImage || "/placeholder.png"}
                   alt={quiz.name?.en || quiz.name?.bn}
@@ -155,7 +155,6 @@ export default function ImageQuizDetailsPublic() {
                     (e.target as HTMLImageElement).src = "/placeholder.png";
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent" />
 
                 {quiz.price === 0 && (
                   <div className="absolute top-6 right-6 bg-[#C8D0C0] text-black text-sm font-bold px-6 py-2.5 tracking-[0.2em] uppercase shadow-sm rounded-full">
@@ -165,7 +164,7 @@ export default function ImageQuizDetailsPublic() {
               </div>
 
               {/* Content Section */}
-              <div className="p-8 sm:p-12 md:p-16 relative z-10 -mt-16 md:-mt-24">
+              <div className="p-8 sm:p-12 md:p-16 relative z-10">
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6 font-serif tracking-tight leading-tight drop-shadow-sm">
                   {quiz.name?.bn || quiz.name?.en}
                 </h1>

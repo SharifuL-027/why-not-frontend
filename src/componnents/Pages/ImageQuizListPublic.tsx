@@ -305,7 +305,7 @@ export default function ImageQuizListPublic() {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans max-w-2xl mx-auto">
-            Select your age-appropriate assessment band to begin the standardized visual pattern recognition and logical reasoning evaluation.
+            Select your age appropriate assessment band to begin the standardized visual pattern recognition and logical reasoning evaluation.
           </p>
 
           {/* Value Propositions Pill Bar in English */}
@@ -333,11 +333,10 @@ export default function ImageQuizListPublic() {
               <button
                 key={f.id}
                 onClick={() => setFilter(f.id)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
-                  filter === f.id
-                    ? "bg-[#0F172A] text-white shadow-sm"
-                    : "bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900"
-                }`}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${filter === f.id
+                  ? "bg-[#0F172A] text-white shadow-sm"
+                  : "bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900"
+                  }`}
               >
                 {f.label}
               </button>

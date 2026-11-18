@@ -49,7 +49,7 @@ export default function OnlineCounselling() {
       initials: "RS",
       name: "Roksana Sultana, PhD",
       title: "PSYCHOLOGIST - ART THERAPIST - WELLBEING SPECIALIST",
-      desc: "20+ years of clinical and assessment practice. Works with adults and couples in relationships, life direction and recovery from prolonged stress, and uses art-based methods where words are hard."
+      desc: "20+ years of clinical and assessment practice. Works with adults and couples in relationships, life direction and recovery from prolonged stress, and uses art based methods where words are hard."
     },
     {
       initials: "FZ",
@@ -146,7 +146,7 @@ export default function OnlineCounselling() {
             <span className="italic font-light text-[#A38771]">actually be talking to</span>
           </h1>
           <p className="text-[#4A4A4A] text-base sm:text-[22px] max-w-3xl leading-relaxed lato-regular border-l-2 border-[#A38771] pl-4">
-            Choose the specialist whose work fits your situation; or describe the concern and let us route you. Every first session begins with a short call from us — you will never be handed a link and left to it.
+            Choose the specialist whose work fits your situation; or describe the concern and let us route you. Every first session begins with a short call from us: you will never be handed a link and left to it.
           </p>
         </motion.div>
 

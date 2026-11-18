@@ -104,23 +104,25 @@ export default function InstrumentDetailsPage() {
         >
           
           {/* ==========================================
-              IMAGE SECTION
+              IMAGE SECTION (Exact 4:3 Aspect Ratio)
               ========================================== */}
-          <div className="relative w-full h-64 sm:h-80 md:h-[400px] overflow-hidden bg-[#EDE5DA]">
-            <img
-              src={instrument.coverImage || "/placeholder.png"}
-              alt={instrument.instrumentName.en || instrument.instrumentName.bn}
-              className="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-1000 ease-out"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = "/placeholder.png";
-              }}
-            />
-            {/* Light Gradient Overlay for seamless blending with content */}
-            <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent" />
+          <div className="relative w-full aspect-[4/3] max-h-[520px] overflow-hidden bg-[#181B1F] flex items-center justify-center">
+            {instrument.coverImage ? (
+              <img
+                src={instrument.coverImage}
+                alt={instrument.instrumentName.en || instrument.instrumentName.bn}
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000 ease-out"
+              />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1E3A34] via-[#243F38] to-[#122420] text-white p-8">
+                <span className="text-xs uppercase tracking-[0.25em] text-[#D4BCA6] font-bold mb-2">Clinical Assessment</span>
+                <h3 className="text-2xl font-serif text-white font-medium text-center">{instrument.instrumentName.en || instrument.instrumentName.bn}</h3>
+              </div>
+            )}
             
             {/* Free Badge (Sage Mist & Square) */}
             {instrument.price === 0 && (
-              <div className="absolute top-6 right-6 bg-[#C8D0C0] text-[#2C3338] text-sm font-bold px-6 py-2.5 tracking-[0.2em] uppercase shadow-sm">
+              <div className="absolute top-6 right-6 bg-[#2C3338]/85 backdrop-blur-md text-[#FAF7F2] text-xs font-bold px-5 py-2 tracking-[0.2em] uppercase shadow-sm border border-white/20">
                 Free
               </div>
             )}
@@ -129,7 +131,7 @@ export default function InstrumentDetailsPage() {
           {/* ==========================================
               CONTENT SECTION
               ========================================== */}
-          <div className="p-8 sm:p-12 md:p-16 relative z-10 -mt-16 md:-mt-24">
+          <div className="p-8 sm:p-12 md:p-16 relative z-10 bg-white border-t border-[#EAEFF0]">
             
             {/* Tags (Time & Questions) - Light Mode styling with Original Leaf Icons */}
             <div className="flex flex-wrap gap-4 mb-8">

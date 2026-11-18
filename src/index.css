@@ -10,6 +10,26 @@ body {
   font-family: "Jost", sans-serif;
 }
 
+.report-a4 {
+  min-height: 280mm;
+  max-width: 210mm;
+}
+
+@media print {
+  .report-a4 {
+    break-after: page;
+    page-break-after: always;
+    min-height: 287mm;
+    max-width: none;
+  }
+}
+
+@media screen {
+  .report-detail button {
+    display: none !important;
+  }
+}
+
 .cfi-bn {
   display: none;
 }
@@ -174,5 +194,17 @@ body {
   .cfi-page:last-child {
     page-break-after: auto !important;
     break-after: auto !important;
+  }
+
+  .report-cover {
+    page-break-after: always !important;
+    break-after: page !important;
+    box-shadow: none !important;
+  }
+
+  .report-about {
+    page-break-after: always !important;
+    break-after: page !important;
+    box-shadow: none !important;
   }
 }

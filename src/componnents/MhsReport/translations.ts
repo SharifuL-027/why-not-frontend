@@ -50,7 +50,7 @@ export const mhsTranslations = {
     secFrameworkTitle: "1. Assessment Framework & Bangladesh Context",
     bdContextTitle: "The Mental Health Landscape in Bangladesh",
     bdContextText:
-      "According to the National Mental Health Survey of Bangladesh (conducted in collaboration with WHO and NIMH), approximately 18.7% of adult individuals in Bangladesh experience varying degrees of mental health conditions. Alarmingly, more than 92% of affected individuals do not receive timely evidence based interventions due to lack of accessible screening, cultural stigma, and delayed recognition. MHS BD was designed specifically to bridge this gap—providing a validated, non stigmatizing, and scientifically rigorous screening tool calibrated for Bangladeshi sociocultural realities.",
+      "According to the National Mental Health Survey of Bangladesh (conducted in collaboration with WHO and NIMH), approximately 18.7% of adult individuals in Bangladesh experience varying degrees of mental health conditions. Alarmingly, more than 92% of affected individuals do not receive timely evidence based interventions due to lack of accessible screening, cultural stigma, and delayed recognition. MHS BD was designed specifically to bridge this gap: providing a validated, non stigmatizing, and scientifically rigorous screening tool calibrated for Bangladeshi sociocultural realities.",
     screeningToolsTitle: "Validated Global Screening Inventories Integrated in MHS BD",
     screeningToolsText:
       "The MHS-BD assessment synthesizes items from gold standard, peer reviewed psychological instruments:",
@@ -330,7 +330,7 @@ export const mhsTranslations = {
     scienceTitle: "Understanding the Mind: Accessible Psychological Science",
     stressBucketTitle: "The Stress Vulnerability Model (The 'Stress Bucket' - চাপের বালতি)",
     stressBucketText:
-      "Imagine your psychological capacity as a bucket. Stressful life events, work pressures, and daily worries act as water pouring in. If your coping valves (sleep, exercise, therapy, social support) are closed or clogged, the bucket will inevitably overflow—resulting in burnout, anxiety, or breakdown. Opening healthy release valves keeps the water level safe regardless of the inflow.",
+      "Imagine your psychological capacity as a bucket. Stressful life events, work pressures, and daily worries act as water pouring in. If your coping valves (sleep, exercise, therapy, social support) are closed or clogged, the bucket will inevitably overflow, resulting in burnout, anxiety, or breakdown. Opening healthy release valves keeps the water level safe regardless of the inflow.",
     cbtCycleTitle: "The Cognitive Behavioral Therapy (CBT) Interconnection Cycle",
     cbtCycleText:
       "Our thoughts, physical sensations, emotions, and behaviors constantly influence one another in a circular loop. Changing just one element (such as reframing a catastrophic thought or practicing deep breathing) interrupts the negative loop and restores balance.",
@@ -357,9 +357,9 @@ export const mhsTranslations = {
     ],
     recommendedReadingTitle: "Recommended Reading & Self Help Books",
     readingList: [
-      "Feeling Good: The New Mood Therapy — Dr. David D. Burns (Classic guide to Cognitive Behavioral Therapy)",
-      "Why We Sleep: Unlocking the Power of Sleep and Dreams — Dr. Matthew Walker (Comprehensive science of sleep)",
-      "The Stress Solution: 4 Steps to Reset Your Body, Mind, Relationships & Purpose — Dr. Rangan Chatterjee",
+      "Feeling Good: The New Mood Therapy: Dr. David D. Burns (Classic guide to Cognitive Behavioral Therapy)",
+      "Why We Sleep: Unlocking the Power of Sleep and Dreams: Dr. Matthew Walker (Comprehensive science of sleep)",
+      "The Stress Solution: 4 Steps to Reset Your Body, Mind, Relationships & Purpose: Dr. Rangan Chatterjee",
     ],
     reassessmentScheduleTitle: "Report Tracking & Recommended Re Evaluation Schedule",
     reassessmentScheduleText:
@@ -602,7 +602,7 @@ export const mhsTranslations = {
         neglectRisk:
           "ক্রনিক ইনসোমনিয়া ভবিষ্যতে উচ্চ রক্তচাপ, হার্টের সমস্যা এবং গভীর বিষণ্ণতার ঝুঁকি বহুগুণ বাড়িয়ে দেয়।",
         actionSteps:
-          "স্টিমুলাস কন্ট্রোল পদ্ধতি প্রয়োগ করুন—বিছানা কেবল ঘুমের জন্য রাখুন; ঘুমানোর অন্তত ১ ঘণ্টা আগে সকল ধরণের নীল আলো (ফোন/ল্যাপটপ) বন্ধ রাখুন।",
+          "স্টিমুলাস কন্ট্রোল পদ্ধতি প্রয়োগ করুন: বিছানা কেবল ঘুমের জন্য রাখুন; ঘুমানোর অন্তত ১ ঘণ্টা আগে সকল ধরণের নীল আলো (ফোন/ল্যাপটপ) বন্ধ রাখুন।",
         exerciseTitle: "কার্যকর স্লিপ হাইজিন ও স্টিমুলাস কন্ট্রোল প্রটোকল",
         exerciseSteps: [
           "বিছানায় শোয়ার পর ২০ ২৫ মিনিটে ঘুম না আসলে উঠে অন্য ঘরে যান। অনুজ্জ্বল আলোয় কোনো বই পড়ুন। ঘুম আসলে তবেই আবার বিছানায় আসুন।",
@@ -697,13 +697,13 @@ export const mhsTranslations = {
         "ভবিষ্যতে মানসিক চাপ মোকাবিলায় দীর্ঘমেয়াদী লাইফ স্কিল তৈরি হওয়া",
       ],
     },
-    scienceTitle: "মনকে বুঝুন — সহজ ভাষায় মনস্তাত্ত্বিক বিজ্ঞান",
+    scienceTitle: "মনকে বুঝুন: সহজ ভাষায় মনস্তাত্ত্বিক বিজ্ঞান",
     stressBucketTitle: "চাপ ও সহনশীলতার বিজ্ঞান: 'চাপের বালতি' মডেল (Stress Vulnerability Model)",
     stressBucketText:
-      "কল্পনা করুন আপনার মানসিক সহনশীলতা একটি বালতির মতো। দৈনন্দিন কাজের চাপ, দুশ্চিন্তা ও অপ্রাপ্তিগুলো হলো পানি যা প্রতিনিয়ত বালতিতে জমা হচ্ছে। যদি আপনার পানি বের করার কলগুলো (ভালো ঘুম, মানসিক বিশ্রাম, থেরাপি, শরীরচর্চা) বন্ধ থাকে, তবে বালতি উপচে পড়বেই—যাকে আমরা বলি মানসিক ব্রেকডাউন বা তীব্র উদ্বেগ। স্বাস্থ্যকর অভ্যাসের মাধ্যমে এই কলগুলো খোলা রাখলে বালতি কখনোই উপচে পড়ে না।",
+      "কল্পনা করুন আপনার মানসিক সহনশীলতা একটি বালতির মতো। দৈনন্দিন কাজের চাপ, দুশ্চিন্তা ও অপ্রাপ্তিগুলো হলো পানি যা প্রতিনিয়ত বালতিতে জমা হচ্ছে। যদি আপনার পানি বের করার কলগুলো (ভালো ঘুম, মানসিক বিশ্রাম, থেরাপি, শরীরচর্চা) বন্ধ থাকে, তবে বালতি উপচে পড়বেই, যাকে আমরা বলি মানসিক ব্রেকডাউন বা তীব্র উদ্বেগ। স্বাস্থ্যকর অভ্যাসের মাধ্যমে এই কলগুলো খোলা রাখলে বালতি কখনোই উপচে পড়ে না।",
     cbtCycleTitle: "কগনিটিভ বিহেভিওরাল থেরাপি (CBT) চক্র: চিন্তা, আবেগ, শরীর ও আচরণ",
     cbtCycleText:
-      "আমাদের চিন্তা (Thought), আবেগ (Emotion), শারীরিক অনুভূতি (Physical Sensations) এবং আচরণ (Behavior)—সবগুলো একটি চক্রে জড়িত। একটি নেতিবাচক চিন্তা পুরো শরীরের ওপর প্রতিক্রিয়া সৃষ্টি করে। CBT থেরাপির মাধ্যমে এই চক্রের যেকোনো একটি স্থান ভেঙে দিলে পুরো নেতিবাচক চক্রটি বন্ধ হয়ে মন পুনরায় শান্ত হয়ে যায়।",
+      "আমাদের চিন্তা (Thought), আবেগ (Emotion), শারীরিক অনুভূতি (Physical Sensations) এবং আচরণ (Behavior), সবগুলো একটি চক্রে জড়িত। একটি নেতিবাচক চিন্তা পুরো শরীরের ওপর প্রতিক্রিয়া সৃষ্টি করে। CBT থেরাপির মাধ্যমে এই চক্রের যেকোনো একটি স্থান ভেঙে দিলে পুরো নেতিবাচক চক্রটি বন্ধ হয়ে মন পুনরায় শান্ত হয়ে যায়।",
 
     // Page 12: Help, Helplines & Resources
     secHelpTitle: "১১ ও ১২. সহায়তা ডিরেক্টরি, ভিডিও লাইব্রেরি ও ফলো আপ সূচি",
@@ -727,9 +727,9 @@ export const mhsTranslations = {
     ],
     recommendedReadingTitle: "পড়ার জন্য সুপারিশকৃত সহায়ক বই ও নির্দেশিকা",
     readingList: [
-      "ফিলিং গুড: দ্য নিউ মুড থেরাপি — ডাঃ ডেভিড ডি বার্নস (সিবিটি থেরাপির ক্লাসিক গাইড)",
-      "হোয়াই উই স্লিপ (ঘুমের মহিমা ও বিজ্ঞান) — ডাঃ ম্যাথিউ ওয়াকার (ঘুমের পূর্ণাঙ্গ বিজ্ঞান)",
-      "দ্য স্ট্রেস সলিউশন — ডাঃ রঙ্গন চ্যাটার্জি (জীবনযাত্রার চারটি স্তম্ভের মাধ্যমে মানসিক চাপ নিয়ন্ত্রণ)",
+      "ফিলিং গুড: দ্য নিউ মুড থেরাপি: ডাঃ ডেভিড ডি বার্নস (সিবিটি থেরাপির ক্লাসিক গাইড)",
+      "হোয়াই উই স্লিপ (ঘুমের মহিমা ও বিজ্ঞান): ডাঃ ম্যাথিউ ওয়াকার (ঘুমের পূর্ণাঙ্গ বিজ্ঞান)",
+      "দ্য স্ট্রেস সলিউশন: ডাঃ রঙ্গন চ্যাটার্জি (জীবনযাত্রার চারটি স্তম্ভের মাধ্যমে মানসিক চাপ নিয়ন্ত্রণ)",
     ],
     reassessmentScheduleTitle: "রিপোর্ট ট্র্যাকিং ও পরবর্তী পুনঃমূল্যায়নের সময়সূচি",
     reassessmentScheduleText:

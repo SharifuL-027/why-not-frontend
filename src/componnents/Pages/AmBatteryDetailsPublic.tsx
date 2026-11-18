@@ -115,7 +115,7 @@ export default function AmBatteryDetailsPublic() {
           {/* ==========================================
               IMAGE SECTION
               ========================================== */}
-          <div className="relative w-full h-64 sm:h-80 md:h-[350px] overflow-hidden bg-[#EDE5DA]">
+          <div className="relative w-full aspect-[4/3] max-h-[520px] overflow-hidden bg-[#EDE5DA]">
             <img
               src={battery.coverImage || "/placeholder.png"}
               alt={battery.name?.en || battery.name?.bn}
@@ -124,8 +124,6 @@ export default function AmBatteryDetailsPublic() {
                 (e.target as HTMLImageElement).src = "/placeholder.png";
               }}
             />
-            {/* Light Gradient Overlay for seamless blending with content */}
-            <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent" />
             
             {/* Free Badge (Sage Mist) */}
             {battery.price === 0 && (
@@ -138,7 +136,7 @@ export default function AmBatteryDetailsPublic() {
           {/* ==========================================
               CONTENT SECTION
               ========================================== */}
-          <div className="p-8 sm:p-12 md:p-16 relative z-10 -mt-16 md:-mt-24">
+          <div className="p-8 sm:p-12 md:p-16 relative z-10">
             
             {/* Title & Version Tag */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#2C3338] mb-6 font-serif tracking-tight leading-tight drop-shadow-sm">

@@ -108,10 +108,10 @@ export default function AboutUs() {
             {[
               {
                 title: "Dignity First",
-                desc: "We believe that reaching out for help is an act of profound courage. Our entire framework is built to ensure that seeking guidance costs you absolutely nothing in dignity or self-respect."
+                desc: "We believe that reaching out for help is an act of profound courage. Our entire framework is built to ensure that seeking guidance costs you absolutely nothing in dignity or self respect."
               },
               {
-                title: "Evidence-Based",
+                title: "Evidence Based",
                 desc: "Every assessment, roadmap, and counseling technique we deploy is anchored in rigorous, peer-reviewed psychological science. We do not deal in assumptions; we deal in data."
               },
               {

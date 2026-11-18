@@ -17,7 +17,7 @@ const WhatYouGet = () => {
     {
       id: 2,
       title: "You receive",
-      description: "Ranked fields and roles, study paths for each, and the strengths worth building on — as a PDF report written for you, not for a file.",
+      description: "Ranked fields and roles, study paths for each, and the strengths worth building on: as a PDF report written for you, not for a file.",
       icon: (
         <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="url(#bgGrad)">
           <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -116,7 +116,7 @@ const WhatYouGet = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-base sm:text-lg text-[#596573] lato-regular leading-relaxed mb-12"
             >
-              Subject choice and first career move are settled, for most people, by whoever spoke loudest — a parent, a cousin who did well, a coaching centre. The <strong className="text-[#2C3338] font-semibold">Career Fit Inventory</strong> replaces that with evidence: your interests, aptitudes and work temperament measured together, then read against realistic directions.
+              Subject choice and first career move are settled, for most people, by whoever spoke loudest: a parent, a cousin who did well, a coaching centre. The <strong className="text-[#2C3338] font-semibold">Career Fit Inventory</strong> replaces that with evidence: your interests, aptitudes and work temperament measured together, then read against realistic directions.
             </motion.p>
 
             {/* Cards for "Why it matters" & "You receive" */}

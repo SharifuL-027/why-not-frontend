@@ -37,7 +37,7 @@ const Footer = () => {
             </Link>
 
             <p className="text-[#4A4A4A] leading-relaxed mb-8 max-w-sm text-sm sm:text-base border-l-2 border-[#A38771] pl-4">
-              An evidence-based psychological profiling and counseling sanctuary designed to align cognitive patterns with genuine personal clarity.
+              An evidence based psychological profiling and counseling sanctuary designed to align cognitive patterns with genuine personal clarity.
             </p>
             
             {/* Minimalist Square Social Buttons */}

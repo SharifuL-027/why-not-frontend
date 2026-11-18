@@ -223,7 +223,7 @@ export default function AmItemManager() {
             ← All Batteries
           </Link>
           <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#222222] tracking-wide mt-3">
-            {battery.name?.en || battery.name?.bn} — Manage Questions
+            {battery.name?.en || battery.name?.bn}: Manage Questions
           </h1>
           <p className="text-xs text-[#4A4A4A] mt-2 uppercase tracking-widest font-medium">
             Total {items.length} questions added <span className="mx-2 text-[#EFECE5]">|</span> Status: {battery.status}

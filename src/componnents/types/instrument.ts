@@ -24,7 +24,7 @@ export interface QuizInstrument {
   instrumentName: { bn: string; en?: string };
   scoringType: string;
   price: number;
-  data: Record<string, any>; // পুরো config — items, occupations, bands...
+  data: Record<string, any>; // পুরো config: items, occupations, bands...
 }
 
 export interface SubmitResponseResult {

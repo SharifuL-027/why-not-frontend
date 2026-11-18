@@ -114,7 +114,7 @@ export default function InstrumentList() {
           {/* =========================================
               INDEXED GRID (3 Columns)
               ========================================= */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
             {instruments.map((inst, index) => {
               const serialNum = String(index + 1).padStart(2, '0');
 
@@ -122,62 +122,156 @@ export default function InstrumentList() {
                 <Link
                   to={`/tests/${inst.instrumentSlug}`}
                   key={inst._id}
-                  className="group flex flex-col bg-white/80 backdrop-blur-md border border-[#EAEFF0] overflow-hidden hover:border-[#D4BCA6] hover:shadow-[0_15px_30px_rgba(0,0,0,0.05)] hover:-translate-y-2 transition-all duration-300 relative"
+                  className="group flex flex-col bg-white border border-[#E8E4DC] rounded-xl overflow-hidden hover:border-[#A38771] hover:shadow-[0_20px_45px_rgba(40,30,20,0.08)] hover:-translate-y-2 transition-all duration-300 relative shadow-sm"
                 >
                   {/* Index Badge */}
-                  <div className="absolute top-0 right-0 z-20 bg-[#C8D0C0] text-[#2C3338] font-bold font-serif text-sm px-4 py-2 shadow-sm">
+                  <div className="absolute top-3.5 right-3.5 z-20 bg-[#2C3338]/85 backdrop-blur-md text-[#FAF7F2] font-mono font-semibold text-xs px-3 py-1 rounded-full border border-white/20 shadow-md">
                     {serialNum}
                   </div>
 
-                  {/* Top Image Section */}
-                  <div className="relative h-56 overflow-hidden bg-[#EDE5DA]">
-                    <img
-                      // Using English name for alt text if available, otherwise Bengali fallback
-                      src={inst.coverImage || "/placeholder.png"}
-                      alt={inst.instrumentName.en || inst.instrumentName.bn}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-[#FAF7F2] via-[#FAF7F2]/20 to-transparent" />
+                  {/* Top Image Section (Exact 4:3 Aspect Ratio for 1448x1086 Artwork) */}
+                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#181B1F] flex items-center justify-center">
+                    {inst.coverImage ? (
+                      <img
+                        src={inst.coverImage}
+                        alt={inst.instrumentName.en || inst.instrumentName.bn}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1E3A34] via-[#243F38] to-[#122420] text-white p-6 relative overflow-hidden">
+                        <div className="w-16 h-16 rounded-full border border-[#D4BCA6]/40 flex items-center justify-center mb-3 bg-white/5 backdrop-blur-sm shadow-inner">
+                          <svg className="w-8 h-8 text-[#D4BCA6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                          </svg>
+                        </div>
+                        <span className="text-[11px] uppercase tracking-[0.2em] text-[#D4BCA6] font-bold">Clinical Screener</span>
+                        <span className="text-sm font-serif text-white/90 text-center mt-1 font-medium px-4">
+                          {inst.instrumentName.en || inst.instrumentName.bn}
+                        </span>
+                      </div>
+                    )}
                   </div>
                   
                   {/* Content Section */}
-                  <div className="p-8 flex-1 flex flex-col relative z-10 -mt-10">
-                    <h3 className="text-[18px] sm:text-2xl text-[#2C3338] mb-4 line-clamp-2 leading-snug drop-shadow-sm font-serif group-hover:text-[#D4BCA6] transition-colors">
-                      {/* Displays English name if available, otherwise falls back to Bengali */}
-                      {inst.instrumentName.en || inst.instrumentName.bn}
-                    </h3>
+                  <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-white">
+                    <div>
+                      <h3 className="text-xl sm:text-[22px] text-[#2C3338] font-serif font-bold mb-2 line-clamp-2 leading-snug group-hover:text-[#A38771] transition-colors">
+                        {inst.instrumentName.en || inst.instrumentName.bn}
+                      </h3>
+                      {inst.instrumentName.en && inst.instrumentName.bn && (
+                        <p className="text-xs text-[#7A8691] font-sans line-clamp-1 mb-4">
+                          {inst.instrumentName.bn}
+                        </p>
+                      )}
+                    </div>
                     
                     {/* Price and Action Footer */}
-                    <div className="mt-auto flex items-center justify-between pt-6 border-t border-[#EAEFF0]">
-                      
+                    <div className="mt-5 pt-4 border-t border-[#F0ECE6] flex items-center justify-between">
                       {/* Price Tag */}
                       <span 
-                        className={`px-5 py-2 text-xs sm:text-sm font-bold tracking-widest uppercase border ${
+                        className={`px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase rounded-sm border ${
                           inst.price > 0 
-                            ? 'bg-[#EAEFF0] text-[#596573] border-[#C8D0C0]/50' 
-                            : 'bg-[#D4BCA6] text-white border-transparent' 
+                            ? 'bg-[#FAF7F2] text-[#596573] border-[#C8D0C0]/60' 
+                            : 'bg-[#1E3A34] text-[#FAF7F2] border-transparent' 
                         }`}
                       >
                         {inst.price > 0 ? `৳ ${inst.price}` : "Free"}
                       </span>
                       
-                      {/* Interactive Leaf Button (Original Green color preserved inside) */}
-                      <span className="w-10 h-10 border border-[#C8D0C0] bg-white flex items-center justify-center group-hover:border-[#5DBB4D] group-hover:bg-[#5DBB4D]/10 transition-all duration-300">
-                        <svg 
-                          className="w-5 h-5 text-[#A0AAB2] group-hover:text-[#5DBB4D] group-hover:rotate-12 transition-all duration-300" 
-                          fill="none" 
-                          viewBox="0 0 24 24" 
-                          stroke="currentColor"
-                        >
-                          <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
-                        </svg>
-                      </span>
-                      
+                      {/* Interactive Button */}
+                      <div className="flex items-center gap-2 text-xs font-semibold text-[#A38771] group-hover:text-[#2C3338] transition-colors">
+                        <span className="tracking-wider uppercase text-[11px] font-bold">Start Assessment</span>
+                        <span className="w-8 h-8 rounded-full border border-[#D4BCA6]/60 bg-[#FAF7F2] flex items-center justify-center group-hover:border-[#1E3A34] group-hover:bg-[#1E3A34] group-hover:text-white transition-all duration-300">
+                          <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5 duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </Link>
               );
             })}
+          </div>
+
+          {/* =========================================
+              EXPLORE OTHER ASSESSMENT CATEGORIES (CTA)
+              ========================================= */}
+          <div className="mt-20 pt-14 border-t border-[#C8D0C0]/50">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <span className="text-[#A38771] playfair-semibold text-xs tracking-widest font-bold uppercase">
+                Explore More Solutions
+              </span>
+              <h2 className="text-2xl sm:text-3xl text-[#2C3338] font-serif font-medium mt-2">
+                Specialized Assessment Tracks
+              </h2>
+              <p className="text-[#596573] text-sm mt-2 lato-regular">
+                Discover our specialized organizational batteries and cognitive visual intelligence evaluations.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {/* Card 1: Selection & Recruitment */}
+              <Link
+                to="/selection"
+                className="group relative bg-white border border-[#E8E4DC] hover:border-[#A38771] p-8 rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-[#D4BCA6]/20 to-transparent rounded-bl-full pointer-events-none" />
+                <div>
+                  <div className="w-12 h-12 rounded-lg bg-[#FAF7F2] border border-[#E8E4DC] flex items-center justify-center text-[#1A6BBA] mb-5 group-hover:scale-105 transition-transform">
+                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#A38771] block mb-1">
+                    Organizational & HR Batteries
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2C3338] mb-3 group-hover:text-[#A38771] transition-colors">
+                    Selection & Recruitment
+                  </h3>
+                  <p className="text-sm text-[#596573] leading-relaxed mb-6">
+                    Multi trait personality and competency assessments tailored for corporate hiring, promotion, and leadership evaluation across all managerial tiers.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#2C3338] group-hover:text-[#A38771] transition-colors pt-4 border-t border-[#F0ECE6]">
+                  <span>Explore Recruitment Batteries</span>
+                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </div>
+              </Link>
+
+              {/* Card 2: Intelligence Assessment */}
+              <Link
+                to="/image-quiz"
+                className="group relative bg-white border border-[#E8E4DC] hover:border-[#A38771] p-8 rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-[#5DBB4D]/15 to-transparent rounded-bl-full pointer-events-none" />
+                <div>
+                  <div className="w-12 h-12 rounded-lg bg-[#FAF7F2] border border-[#E8E4DC] flex items-center justify-center text-[#5DBB4D] mb-5 group-hover:scale-105 transition-transform">
+                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                  </div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#A38771] block mb-1">
+                    Visual Cognitive Matrix
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2C3338] mb-3 group-hover:text-[#A38771] transition-colors">
+                    Intelligence Assessment
+                  </h3>
+                  <p className="text-sm text-[#596573] leading-relaxed mb-6">
+                    Culture fair visual pattern recognition and non verbal logical reasoning instruments calibrated across distinct age bands from childhood to adult stages.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#2C3338] group-hover:text-[#A38771] transition-colors pt-4 border-t border-[#F0ECE6]">
+                  <span>Explore Intelligence Tests</span>
+                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </div>
+              </Link>
+            </div>
           </div>
 
         </div>

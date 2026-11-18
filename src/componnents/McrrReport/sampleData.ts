@@ -240,7 +240,7 @@ export const SAMPLE_MCRR_DATA: McrrReportData = {
     },
   ],
   disclaimer_en:
-    "This report is a structured snapshot of your relationship from your personal perspective. It is not a clinical psychiatric diagnosis or a predictive determinant of marital longevity. Scores are a direct mathematical translation of your self-reported responses.",
+    "This report is a structured snapshot of your relationship from your personal perspective. It is not a clinical psychiatric diagnosis or a predictive determinant of marital longevity. Scores are a direct mathematical translation of your self reported responses.",
   disclaimer_bn:
     "এটি আপনার নিজের দৃষ্টিভঙ্গি থেকে সম্পর্কের একটি সুসংহত চিত্র। এটি কোনো মানসিক রোগ নির্ণয় নয় এবং কোনো বিবাহ টিকবে কিনা তার ভবিষ্যৎবাণী করে না। এই স্কোরগুলো আপনার উত্তরের সরাসরি গাণিতিক রূপান্তর।",
 };

@@ -2,6 +2,7 @@ import React from "react";
 import McrrReportPage from "../McrrReport/McrrReportPage";
 import { McrrReportData, DomainResultItem } from "../McrrReport/types";
 import { SAMPLE_MCRR_DATA } from "../McrrReport/sampleData";
+import ReportCover from "../ReportCover";
 
 interface McrrsReportProps {
   r: any;
@@ -54,11 +55,18 @@ export default function McrrsReportComponent({
   };
 
   return (
-    <McrrReportPage
-      initialData={adaptedData}
-      responseId={responseId}
-      submittedDate={submittedDate}
-      defaultLang="en"
-    />
+    <ReportCover
+      reportType="mcrr"
+      name={adaptedData.metadata?.participantName}
+      date={submittedDate || adaptedData.metadata?.dateCompleted}
+      reportId={adaptedData.metadata?.referenceCode}
+    >
+      <McrrReportPage
+        initialData={adaptedData}
+        responseId={responseId}
+        submittedDate={submittedDate}
+        defaultLang="en"
+      />
+    </ReportCover>
   );
 }

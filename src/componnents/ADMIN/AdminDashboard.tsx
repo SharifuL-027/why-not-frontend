@@ -130,7 +130,7 @@ export default function AdminDashboard() {
             Assessment Submissions & Admin Hub
           </h1>
           <p className="text-xs text-[#7A8691] mt-1">
-            Real-time participant intakes, verified reports, payments, and psychometric configurations
+            Real time participant intakes, verified reports, payments, and psychometric configurations
           </p>
         </div>
 
@@ -326,7 +326,7 @@ export default function AdminDashboard() {
                           day: "numeric",
                           year: "numeric",
                         })
-                      : "—";
+                      : "N/A";
 
                     // Result summary logic
                     let summaryText = "Completed";

@@ -145,7 +145,7 @@ export default function ImageQuizItemManager() {
             ← All Image Quizzes
           </Link>
           <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#222222] tracking-wide mt-3">
-            {quiz.name?.en || quiz.name?.bn} — Manage Questions
+            {quiz.name?.en || quiz.name?.bn}: Manage Questions
           </h1>
           <p className="text-xs text-[#4A4A4A] mt-2 uppercase tracking-widest font-medium">
             Total {items.length} questions added <span className="mx-2 text-[#EFECE5]">|</span> Status: {quiz.status}
@@ -236,7 +236,7 @@ export default function ImageQuizItemManager() {
 
         <div>
           <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
-            Explanation / Note <span className="text-gray-400 normal-case tracking-normal ml-1">(Optional — shown in results)</span>
+            Explanation / Note <span className="text-gray-400 normal-case tracking-normal ml-1">(Optional, shown in results)</span>
           </label>
           <textarea
             value={noteBn}

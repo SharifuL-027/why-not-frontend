@@ -47,7 +47,7 @@ export const RRS_DOMAINS_CONTENT: Record<string, RrsDomainContent> = {
     title_en: "Moral Responsibility",
     title_bn: "নৈতিক দায়িত্বশীলতা",
     definition_en: "Adhering to ethical principles, truthfulness, and honesty, especially when unobserved and when integrity carries a tangible personal cost.",
-    definition_bn: "নৈতিক নীতি, সত্যবাদিতা এবং সততায় অটল থাকা — বিশেষ করে যখন কেউ দেখছে না এবং সততা বজায় রাখতে গিয়ে ব্যক্তিগত ক্ষতির ঝুঁকি থাকে।",
+    definition_bn: "নৈতিক নীতি, সত্যবাদিতা এবং সততায় অটল থাকা, বিশেষ করে যখন কেউ দেখছে না এবং সততা বজায় রাখতে গিয়ে ব্যক্তিগত ক্ষতির ঝুঁকি থাকে।",
     scoreContext_en: "At 3.50, your score sits firmly in the Average band. You uphold honesty under standard conditions, aligning with the expected social baseline.",
     scoreContext_bn: "৩.৫০ স্কোরে এটি 'গড় / প্রত্যাশিত' ব্যান্ডে অবস্থিত। সাধারণ পরিস্থিতিতে আপনি সততা বজায় রাখেন, যা একটি পরিশীলিত সামাজিক মান নির্দেশ করে।",
     dayToDay_en: [
@@ -69,7 +69,7 @@ export const RRS_DOMAINS_CONTENT: Record<string, RrsDomainContent> = {
     ],
     suggestions_bn: [
       "নীতিতে পূর্ব প্রতিশ্রুতিবদ্ধ থাকুন: কঠিন পরিস্থিতিতে পড়ার আগেই নিজের অনড় মূল্যবোধগুলো নির্দিষ্ট করে রাখুন।",
-      "দৈনন্দিন আত্মপক্ষ সমর্থন পরীক্ষা করুন: 'এতে কার কী ক্ষতি' বা 'একবারই তো' — এই ধরনের ভাবনাকে প্রশ্নবিদ্ধ করুন।",
+      "দৈনন্দিন আত্মপক্ষ সমর্থন পরীক্ষা করুন: 'এতে কার কী ক্ষতি' বা 'একবারই তো', এই ধরনের ভাবনাকে প্রশ্নবিদ্ধ করুন।",
       "প্রকাশ্য ও গোপন মান এক রাখুন: লোকচক্ষুর সামনে এবং একা থাকা অবস্থায় একই নৈতিক মানদণ্ড রক্ষা করুন।",
     ],
   },
@@ -119,7 +119,7 @@ export const WHAT_THE_REPORT_GIVES_YOU = [
     title_en: "Three Distinct Areas",
     title_bn: "তিনটি পৃথক ক্ষেত্র",
     desc_en: "Independent evaluations for Personal, Moral, and Social Responsibility to reveal specific dynamics.",
-    desc_bn: "ব্যক্তিগত, নৈতিক ও সামাজিক — এই তিন দিকের আলাদা মূল্যায়ন যা আপনার ব্যক্তিত্বের গভীর রূপ তুলে ধরে।",
+    desc_bn: "ব্যক্তিগত, নৈতিক ও সামাজিক, এই তিন দিকের আলাদা মূল্যায়ন যা আপনার ব্যক্তিত্বের গভীর রূপ তুলে ধরে।",
   },
   {
     num: "3",

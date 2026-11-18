@@ -78,7 +78,7 @@ export default function ImageQuizCreate() {
           <input
             value={nameBn}
             onChange={(e) => setNameBn(e.target.value)}
-            placeholder="GAT-BD Band A — Aptitude Quiz"
+            placeholder="GAT-BD Band A: Aptitude Quiz"
             className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm"
           />
         </div>
@@ -128,7 +128,7 @@ export default function ImageQuizCreate() {
               onChange={(e) => setAgeGroup(e.target.value)}
               className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm cursor-pointer"
             >
-              <option value="">-- বয়স গ্রুপ বেছে নিন --</option>
+              <option value="">বয়স গ্রুপ বেছে নিন</option>
               <option value="5-8">৫–৮ বছর (Age 5–8)</option>
               <option value="9-12">৯–১২ বছর (Age 9–12)</option>
               <option value="11-12">১১–১২ বছর (Band A: Age 11–12)</option>

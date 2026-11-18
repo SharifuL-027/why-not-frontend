@@ -67,7 +67,7 @@ export default function SegmentedScoreBar({ score, band, lang }: SegmentedScoreB
             className="text-xl sm:text-2xl font-bold tracking-tight"
             style={{ color }}
           >
-            — {bandLabel}
+            : {bandLabel}
           </span>
         </div>
       </div>

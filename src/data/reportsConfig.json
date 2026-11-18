@@ -1,0 +1,824 @@
+{
+  "cfi": {
+    "coverPage": {
+      "subtitle": {
+        "en": "PERSONAL CAREER REPORT",
+        "bn": "ব্যক্তিগত ক্যারিয়ার প্রতিবেদন"
+      },
+      "title": {
+        "en": "Career Fit Inventory",
+        "bn": "ক্যারিয়ার ফিট ইনভেন্টরি"
+      },
+      "region": {
+        "en": "Bangladesh",
+        "bn": "বাংলাদেশ"
+      },
+      "tagline": {
+        "en": "Looking for work that fits you",
+        "bn": "আপনি যেমন, তেমন কাজের খোঁজে"
+      },
+      "infoBoxLabels": {
+        "name": {
+          "en": "Name",
+          "bn": "নাম"
+        },
+        "age": {
+          "en": "Age",
+          "bn": "বয়স"
+        },
+        "date": {
+          "en": "Date",
+          "bn": "তারিখ"
+        },
+        "reportId": {
+          "en": "Report ID",
+          "bn": "রিপোর্ট আইডি"
+        },
+        "reference": {
+          "en": "Reference",
+          "bn": "রেফারেন্স"
+        }
+      },
+      "graphSegments": [
+        {
+          "en": "1 Realistic",
+          "bn": "1 বাস্তবধর্মী"
+        },
+        {
+          "en": "2 Investigative",
+          "bn": "2 অনুসন্ধানী"
+        },
+        {
+          "en": "3 Artistic",
+          "bn": "3 শিল্পমনস্ক"
+        },
+        {
+          "en": "4 Social",
+          "bn": "4 সামাজিক"
+        },
+        {
+          "en": "5 Enterprising",
+          "bn": "5 উদ্যোগী"
+        },
+        {
+          "en": "6 Conventional",
+          "bn": "6 সুশৃঙ্খল"
+        }
+      ]
+    },
+    "aboutPage": {
+      "title": {
+        "en": "01 About this assessment",
+        "bn": "01 এই মূল্যায়ন সম্পর্কে"
+      },
+      "quote": {
+        "en": "The decision of choosing a career shapes the next forty years of life, yet this decision is often made based on a relative's advice, seeing a friend, or an exam result.",
+        "bn": "ক্যারিয়ার বেছে নেওয়ার সিদ্ধান্ত পরের চল্লিশ বছরের জীবন গড়ে দেয়, অথচ এই সিদ্ধান্ত প্রায়ই নেওয়া হয় কোনো আত্মীয়ের পরামর্শে, বন্ধুর দেখাদেখি বা একটি পরীক্ষার ফলের ভিত্তিতে।"
+      },
+      "paragraphs": [
+        {
+          "en": "The questionnaire you completed is based on American psychologist John Holland's vocational personality theory. This theory divides human interests into six types and matches each with the same type of work environment. The US Department of Labor's occupational database O*NET describes every profession in its list using these six types.",
+          "bn": "আপনি যে প্রশ্নমালাটি পূরণ করেছেন, তার ভিত্তি মার্কিন মনোবিজ্ঞানী জন হল্যান্ডের বৃত্তিমূলক ব্যক্তিত্ব তত্ত্ব। এই তত্ত্ব মানুষের আগ্রহকে ছয়টি ধরনে ভাগ করে এবং প্রত্যেককে একই ধরনের কর্মপরিবেশের সঙ্গে মেলায়। যুক্তরাষ্ট্রের শ্রম বিভাগের পেশা-তথ্যভাণ্ডার O*NET তার তালিকার প্রতিটি পেশাকে এই ছয় ধরন দিয়েই বর্ণনা করে।"
+        },
+        {
+          "en": "Career Fit Inventory - Bangladesh has adapted this method to our reality. Your profile has been matched with 85 professions in Bangladesh, including the actual entry paths, training institutions, and regulatory authorities for each. The score for each profession comes from three factors: what you enjoy (45%), what you believe you can learn (30%), and what you want from the job (25%).",
+          "bn": "ক্যারিয়ার ফিট ইনভেন্টরি – বাংলাদেশ এই পদ্ধতিকে আমাদের বাস্তবতায় বসিয়েছে। আপনার প্রোফাইল মেলানো হয়েছে বাংলাদেশের ৮৫টি পেশার সঙ্গে, প্রতিটির প্রকৃত প্রবেশপথ, প্রশিক্ষণ প্রতিষ্ঠান ও নিয়ন্ত্রক কর্তৃপক্ষসহ। প্রতিটি পেশার স্কোর তিনটি বিষয় থেকে আসে: আপনি কী উপভোগ করেন (৪৫%), কী শিখতে পারবেন বলে বিশ্বাস করেন (৩০%) এবং কাজ থেকে কী চান (২৫%)।"
+        },
+        {
+          "en": "At this age, the most expensive mistake is usually not the wrong job. The mistake is choosing a path for reasons you have little personal connection with, and realizing it three or four years later. This report, generated from your own 100 answers, will provide a foundation stronger than mere preference for family discussions.",
+          "bn": "এই বয়সে সবচেয়ে ব্যয়বহুল ভুলটি সাধারণত ভুল চাকরি নয়। ভুলটি হলো এমন কারণে একটি পথ বেছে নেওয়া, যার সঙ্গে আপনার নিজের সম্পর্ক কম, এবং তিন-চার বছর পর তা টের পাওয়া। আপনার নিজের ১০০টি উত্তর থেকে তৈরি এই প্রতিবেদন পরিবারের আলোচনায় শুধু পছন্দের চেয়ে মজবুত একটি ভিত্তি দেবে।"
+        }
+      ],
+      "sidebar": {
+        "title": {
+          "en": "AT A GLANCE",
+          "bn": "এক নজরে"
+        },
+        "items": [
+          {
+            "en": "100 questions",
+            "bn": "১০০ প্রশ্ন"
+          },
+          {
+            "en": "6 interest types",
+            "bn": "৬ আগ্রহের ধরন"
+          },
+          {
+            "en": "85 Bangladeshi professions",
+            "bn": "৮৫ বাংলাদেশি পেশা"
+          },
+          {
+            "en": "25–40 minutes",
+            "bn": "২৫–৪০ মিনিট"
+          }
+        ]
+      },
+      "card1": {
+        "title": {
+          "en": "WHAT YOU WILL FIND IN THIS REPORT",
+          "bn": "এই প্রতিবেদনে আপনি যা পাবেন"
+        },
+        "items": [
+          {
+            "en": "01 The most suitable career fields and professions for you",
+            "bn": "01 আপনার জন্য সবচেয়ে উপযুক্ত কর্মক্ষেত্র ও পেশা"
+          },
+          {
+            "en": "02 Paths to enter each profession: institutions and exams",
+            "bn": "02 প্রতিটি পেশায় ঢোকার পথ: প্রতিষ্ঠান ও পরীক্ষা"
+          },
+          {
+            "en": "03 What to study from HSC to Degree level",
+            "bn": "03 এইচএসসি বিভাগ থেকে ডিগ্রি পর্যন্ত কী পড়বেন"
+          },
+          {
+            "en": "04 Required training and skills to become proficient",
+            "bn": "04 দক্ষ হতে কোন প্রশিক্ষণ ও দক্ষতা লাগবে"
+          },
+          {
+            "en": "05 Helpful online courses and YouTube channels",
+            "bn": "05 সহায়ক অনলাইন কোর্স ও ইউটিউব চ্যানেল"
+          },
+          {
+            "en": "06 Co-curricular activities matching your type",
+            "bn": "06 আপনার ধরনের সঙ্গে মানানসই সহশিক্ষা কার্যক্রম"
+          },
+          {
+            "en": "07 Opportunities for studying and working abroad, and ways to verify",
+            "bn": "07 বিদেশে পড়া ও কাজের সুযোগ, এবং যাচাইয়ের উপায়"
+          },
+          {
+            "en": "08 What to do in the next 30 days",
+            "bn": "08 আগামী ৩০ দিনে যা করবেন"
+          }
+        ]
+      },
+      "card2": {
+        "title": {
+          "en": "HOW TO GET THE MOST FROM THIS REPORT",
+          "bn": "প্রতিবেদনটি যেভাবে সবচেয়ে বেশি কাজে লাগাবেন"
+        },
+        "desc": {
+          "en": "Keep the report. Read it with your parents, discuss it with a counselor, and show it to people who are already doing the job you are considering. It describes your interests, does not measure your ability, and does not determine your future. It is the beginning of a more informed discussion.",
+          "bn": "প্রতিবেদনটি রেখে দিন। মা-বাবার সঙ্গে পড়ুন, একজন কাউন্সিলরের সঙ্গে আলোচনা করুন, এবং যে কাজের কথা ভাবছেন তা যাঁরা ইতিমধ্যে করেন তাঁদের দেখান। এটি আপনার আগ্রহ বর্ণনা করে, যোগ্যতা মাপে না, এবং আপনার ভবিষ্যৎ ঠিক করে দেয় না। এটি আরও তথ্যানির্ভর একটি আলোচনার শুরু।"
+        }
+      },
+      "footerPrivacy": {
+        "en": "Your privacy: your answers are used only to prepare this report. Under the Why Not You data protection policy, individual responses are not stored; the report itself is kept for one year so that you can ask for a copy.",
+        "bn": "আপনার গোপনীয়তা: আপনার উত্তর শুধু এই প্রতিবেদন তৈরিতে ব্যবহার করা হয়। হোয়াই নট ইউ-এর তথ্য সুরক্ষা নীতি অনুযায়ী ব্যক্তিগত উত্তর সংরক্ষণ করা হয় না; প্রতিবেদনটি এক বছর রাখা হয়, যাতে প্রয়োজনে আপনি এর একটি কপি চাইতে পারেন।"
+      }
+    }
+  },
+  "fadss": {
+    "coverPage": {
+      "subtitle": {
+        "en": "EMOTIONAL STATE ASSESSMENT REPORT",
+        "bn": "আবেগিক অবস্থা মূল্যায়ন প্রতিবেদন"
+      },
+      "title": {
+        "en": "Frustration, Anxiety, Depression & Stress Scale",
+        "bn": "হতাশা, উদ্বেগ, বিষণ্ণতা ও মানসিক চাপ স্কেল"
+      },
+      "tagline": {
+        "en": "Four strains that are easy to confuse, measured separately",
+        "bn": "চারটি ধরন যা সহজে গুলিয়ে যায়, আলাদাভাবে পরিমাপ করা হয়েছে"
+      },
+      "infoBoxLabels": {
+        "name": {
+          "en": "Name",
+          "bn": "নাম"
+        },
+        "ageSex": {
+          "en": "Age / Sex",
+          "bn": "বয়স / লিঙ্গ"
+        },
+        "date": {
+          "en": "Date",
+          "bn": "তারিখ"
+        },
+        "reportId": {
+          "en": "Report ID",
+          "bn": "রিপোর্ট আইডি"
+        },
+        "reference": {
+          "en": "Reference",
+          "bn": "রেফারেন্স"
+        }
+      },
+      "graphSegments": [
+        {
+          "en": "1 Frustration",
+          "bn": "1 হতাশা"
+        },
+        {
+          "en": "2 Anxiety",
+          "bn": "2 উদ্বেগ"
+        },
+        {
+          "en": "3 Depression",
+          "bn": "3 বিষণ্ণতা"
+        },
+        {
+          "en": "4 Stress",
+          "bn": "4 মানসিক চাপ"
+        }
+      ]
+    },
+    "aboutPage": {
+      "title": {
+        "en": "01 About this assessment",
+        "bn": "01 এই মূল্যায়ন সম্পর্কে"
+      },
+      "quote": {
+        "en": "When life becomes hard, people often say they feel “down” or “under pressure”. Behind those words are four different strains, and each one calls for a different kind of help.",
+        "bn": "জীবন যখন কঠিন হয়ে ওঠে, মানুষ প্রায়ই বলে তারা 'হতাশ' বা 'চাপে' আছে। এই শব্দগুলোর পেছনে চারটি ভিন্ন ধরন রয়েছে, এবং প্রতিটির জন্য ভিন্ন ধরনের সাহায্য প্রয়োজন।"
+      },
+      "paragraphs": [
+        {
+          "en": "Frustration is the reaction to being blocked again and again on the way to a goal: effort that does not pay off. Anxiety is worry about what might happen, often with a racing heart or restlessness. Depression is the loss of interest, pleasure and hope. Stress is the feeling of being overloaded by demands. The FADSS gives each its own score, so you can see which one is weighing on you most.",
+          "bn": "হতাশা হলো কোনো লক্ষ্যের পথে বারবার বাধা পাওয়ার প্রতিক্রিয়া: এমন প্রচেষ্টা যা সফল হয় না। উদ্বেগ হলো কী ঘটতে পারে তা নিয়ে দুশ্চিন্তা, প্রায়শই বুক ধড়ফড় করা বা অস্থিরতার সাথে। বিষণ্ণতা হলো আগ্রহ, আনন্দ এবং আশা হারিয়ে ফেলা। মানসিক চাপ হলো চাহিদার চাপে অতিরিক্ত বোঝায় পরিণত হওয়ার অনুভূতি। FADSS প্রতিটিকে নিজস্ব স্কোর দেয়, যাতে আপনি দেখতে পারেন কোনটি আপনার ওপর সবচেয়ে বেশি প্রভাব ফেলছে।"
+        },
+        {
+          "en": "The scale follows the well-tested model behind the Depression Anxiety Stress Scales (DASS), which separates depression, anxiety and stress, and adds frustration, a reaction studied in psychology since 1939. It was written originally in Bangla. Each area has six questions about the past two weeks, scored from 0 to 18 and placed in one of five bands from normal to extremely severe. The scale also checks whether your answers were consistent.",
+          "bn": "এই স্কেলটি ডিপ্রেশন অ্যাংজাইটি স্ট্রেস স্কেলস (DASS)-এর সুপরীক্ষিত মডেল অনুসরণ করে, যা বিষণ্ণতা, উদ্বেগ এবং মানসিক চাপকে আলাদা করে এবং এর সাথে হতাশা যোগ করে, যা ১৯৩৯ সাল থেকে মনোবিজ্ঞানে অধীত একটি প্রতিক্রিয়া। এটি মূলত বাংলায় লেখা হয়েছিল। প্রতিটি ক্ষেত্রে গত দুই সপ্তাহ সম্পর্কে ছয়টি প্রশ্ন রয়েছে, যা ০ থেকে ১৮ পর্যন্ত স্কোর করা হয় এবং স্বাভাবিক থেকে অত্যন্ত গুরুতর পর্যন্ত পাঁচটি ব্যান্ডের একটিতে রাখা হয়। স্কেলটি আপনার উত্তরগুলো সামঞ্জস্যপূর্ণ ছিল কিনা তাও যাচাই করে।"
+        },
+        {
+          "en": "In Bangladesh about 17 of every 100 adults have a mental health condition, and more than 92 of every 100 of them receive no treatment. A short, private check like this one is often the first step toward help.",
+          "bn": "বাংলাদেশে প্রতি ১০০ জন প্রাপ্তবয়স্কের মধ্যে প্রায় ১৭ জনের কোনো না কোনো মানসিক স্বাস্থ্যের অবস্থা রয়েছে এবং তাদের মধ্যে প্রতি ১০০ জনের ৯২ জনেরও বেশি কোনো চিকিৎসা পান না। এ ধরনের একটি সংক্ষিপ্ত, ব্যক্তিগত যাচাই প্রায়শই সাহায্য পাওয়ার পথে প্রথম পদক্ষেপ।"
+        }
+      ],
+      "sidebar": {
+        "title": {
+          "en": "AT A GLANCE",
+          "bn": "এক নজরে"
+        },
+        "items": [
+          {
+            "en": "24 questions",
+            "bn": "২৪টি প্রশ্ন"
+          },
+          {
+            "en": "4 areas, six questions each",
+            "bn": "৪টি ক্ষেত্র, প্রতিটিতে ছয়টি প্রশ্ন"
+          },
+          {
+            "en": "2 weeks recall period",
+            "bn": "২ সপ্তাহের স্মরণকাল"
+          },
+          {
+            "en": "7–10 minutes",
+            "bn": "৭–১০ মিনিট"
+          }
+        ]
+      },
+      "card1": {
+        "title": {
+          "en": "WHAT YOU WILL FIND IN THIS REPORT",
+          "bn": "এই প্রতিবেদনে আপনি যা পাবেন"
+        },
+        "items": [
+          {
+            "en": "01 Your overall emotional state in one colour-coded line",
+            "bn": "01 এক নজরে আপনার সামগ্রিক আবেগিক অবস্থা"
+          },
+          {
+            "en": "02 Your four area scores side by side",
+            "bn": "02 আপনার চারটি ক্ষেত্রের স্কোর পাশাপাশি"
+          },
+          {
+            "en": "03 The area affecting you most",
+            "bn": "03 যে ক্ষেত্রটি আপনাকে সবচেয়ে বেশি প্রভাবিত করছে"
+          },
+          {
+            "en": "04 What each score means, in plain words",
+            "bn": "04 সহজ ভাষায় প্রতিটি স্কোরের অর্থ কী"
+          },
+          {
+            "en": "05 Practical steps for each area at your level",
+            "bn": "05 আপনার স্তরের প্রতিটি ক্ষেত্রের জন্য ব্যবহারিক পদক্ষেপ"
+          },
+          {
+            "en": "06 When to see a counsellor or psychiatrist",
+            "bn": "06 কখন একজন কাউন্সিলর বা সাইকিয়াট্রিস্টের সাথে দেখা করবেন"
+          },
+          {
+            "en": "07 Helplines and places to get help in Bangladesh",
+            "bn": "07 হেল্পলাইন এবং বাংলাদেশে সাহায্য পাওয়ার জায়গা"
+          }
+        ]
+      },
+      "card2": {
+        "title": {
+          "en": "HOW TO GET THE MOST FROM THIS REPORT",
+          "bn": "প্রতিবেদনটি যেভাবে সবচেয়ে বেশি কাজে লাগাবেন"
+        },
+        "desc": {
+          "en": "Read the four areas separately; the total is only for tracking change over time. Take the scale again after a few weeks to see whether things are moving. This is a screening report, not a diagnosis, and its cut-off points are provisional until Bangladeshi norms are complete. If any area is severe, please contact a professional soon.",
+          "bn": "চারটি ক্ষেত্র আলাদাভাবে পড়ুন; মোট স্কোর শুধুমাত্র সময়ের সাথে পরিবর্তন ট্র্যাক করার জন্য। জিনিসগুলো পরিবর্তন হচ্ছে কিনা তা দেখতে কয়েক সপ্তাহ পর আবার স্কেলটি নিন। এটি একটি স্ক্রিনিং রিপোর্ট, কোনো রোগনির্ণয় নয়, এবং বাংলাদেশের মানদণ্ড সম্পূর্ণ না হওয়া পর্যন্ত এর কাট-অফ পয়েন্টগুলো অস্থায়ী। যদি কোনো ক্ষেত্র গুরুতর হয়, অনুগ্রহ করে শীঘ্রই একজন পেশাদারের সাথে যোগাযোগ করুন।"
+        }
+      },
+      "footerPrivacy": {
+        "en": "Your privacy: your answers are used only to prepare this report. Under the Why Not You data protection policy, individual responses are not stored; the report itself is kept for one year so that you can ask for a copy.",
+        "bn": "আপনার গোপনীয়তা: আপনার উত্তর শুধু এই প্রতিবেদন তৈরিতে ব্যবহার করা হয়। হোয়াই নট ইউ-এর তথ্য সুরক্ষা নীতি অনুযায়ী ব্যক্তিগত উত্তর সংরক্ষণ করা হয় না; প্রতিবেদনটি এক বছর রাখা হয়, যাতে প্রয়োজনে আপনি এর একটি কপি চাইতে পারেন।"
+      }
+    }
+  },
+  "mcrrs": {
+    "coverPage": {
+      "subtitle": {
+        "en": "YOUR RELATIONSHIP REPORT",
+        "bn": "আপনার সম্পর্ক প্রতিবেদন"
+      },
+      "title": {
+        "en": "Marital Compatibility and Relationship Readiness Scale",
+        "bn": "বৈবাহিক সামঞ্জস্য ও সম্পর্ক-প্রস্তুতি স্কেল"
+      },
+      "region": {
+        "en": "BANGLADESH",
+        "bn": "বাংলাদেশ"
+      },
+      "tagline": {
+        "en": "Six areas, read together",
+        "bn": "ছয়টি ক্ষেত্র, একসঙ্গে পড়া"
+      },
+      "infoBoxLabels": {
+        "reference": {
+          "en": "REFERENCE",
+          "bn": "রেফারেন্স"
+        },
+        "form": {
+          "en": "FORM",
+          "bn": "ফর্ম"
+        },
+        "duration": {
+          "en": "MARRIAGE DURATION",
+          "bn": "বিয়ের সময়কাল"
+        },
+        "ageBand": {
+          "en": "AGE BAND",
+          "bn": "বয়সসীমা"
+        },
+        "date": {
+          "en": "DATE",
+          "bn": "তারিখ"
+        }
+      },
+      "graphSegments": [
+        {
+          "en": "1 Communication & Conflict Resolution",
+          "bn": "1 যোগাযোগ ও দ্বন্দ্ব নিরসন"
+        },
+        {
+          "en": "2 Emotional Connection & Trust",
+          "bn": "2 আবেগীয় সংযোগ ও আস্থা"
+        },
+        {
+          "en": "3 Values & Life Goals",
+          "bn": "3 মূল্যবোধ ও জীবনলক্ষ্য"
+        },
+        {
+          "en": "4 Family Integration & Boundaries",
+          "bn": "4 পরিবার-সংযুক্তি ও সীমারেখা"
+        },
+        {
+          "en": "5 Coping with Social Pressure",
+          "bn": "5 সামাজিক চাপ মোকাবিলা"
+        },
+        {
+          "en": "6 Personal Readiness & Self-Regulation",
+          "bn": "6 ব্যক্তিগত প্রস্তুতি ও আত্মনিয়ন্ত্রণ"
+        }
+      ]
+    },
+    "aboutPage": {
+      "title": {
+        "en": "01 About this assessment",
+        "bn": "01 এই মূল্যায়ন সম্পর্কে"
+      },
+      "quote": {
+        "en": "Most traditional marital questionnaires are created in societies where couples build separate households after marriage and the role of elders is limited. In Bangladesh, the family exists within the relationship.",
+        "bn": "প্রচলিত দাম্পত্য প্রশ্নমালাগুলোর বেশিরভাগ তৈরি হয়েছে এমন সমাজে, যেখানে বিয়ের পর দম্পতি আলাদা সংসার গড়েন এবং বড়দের ভূমিকা সীমিত। বাংলাদেশে পরিবার থাকে সম্পর্কের ভেতরেই।"
+      },
+      "paragraphs": [
+        {
+          "en": "This scale is built for that reality. It looks at your relationship in six areas: how the two of you communicate and resolve conflicts, how much emotional intimacy and trust there is, how well values and life goals match, boundaries with the extended family, how you handle outside pressure, and how prepared you are personally. A relationship cannot be understood in a single number, so you will receive six separate readings. The shape these six create together usually speaks the loudest.",
+          "bn": "এই স্কেল সেই বাস্তবতার জন্যই তৈরি। এটি ছয়টি ক্ষেত্রে আপনার সম্পর্ক দেখে: আপনারা দুজন কীভাবে কথা বলেন ও মতবিরোধ মেটান, কতটা আবেগীয় ঘনিষ্ঠতা ও আস্থা আছে, মূল্যবোধ ও জীবনের লক্ষ্য কতটা মেলে, বৃহত্তর পরিবারের সঙ্গে সীমারেখা কেমন, বাইরের চাপ কীভাবে সামলান, এবং আপনি নিজে কতটা প্রস্তুত। একটি সংখ্যায় সম্পর্ক বোঝা যায় না, তাই আপনি ছয়টি আলাদা পাঠ পাবেন। এই ছয়টি মিলে যে আকার তৈরি করে, সাধারণত সেটিই সবচেয়ে বেশি কথা বলে।"
+        },
+        {
+          "en": "Studies that have followed couples for many years show: how two people behave during a disagreement can predict whether the marriage will break down, and how quickly. Premarital research says the same thing: communication, shared values, and the support of both families predict the future quality of the marriage. These are habits, and habits can be changed. Therefore, this report ends in a plan, not a verdict.",
+          "bn": "যেসব গবেষণা বহু বছর ধরে দম্পতিদের অনুসরণ করেছে, সেগুলো দেখায়: মতবিরোধের সময় দুজন কেমন আচরণ করেন, তা থেকেই আগাম বোঝা যায় দাম্পত্য ভাঙবে কি না, এবং কত দ্রুত। বিয়ের আগের গবেষণাও একই কথা বলে: যোগাযোগ, মূল্যবোধের মিল এবং দুই পরিবারের সমর্থন পরবর্তী দাম্পত্যের মান আগাম বলে দেয়। এগুলো অভ্যাস, আর অভ্যাস বদলানো যায়। তাই এই প্রতিবেদন শেষ হয় একটি পরিকল্পনায়, কোনো রায়ে নয়।"
+        },
+        {
+          "en": "This is not a diagnosis. It does not say whether your marriage will survive; it does not grade your partner; and it does not determine who is right.",
+          "bn": "এটি কোনো রোগনির্ণয় নয়। আপনার বিয়ে টিকবে কি না, তা এটি বলে না; আপনার সঙ্গীকে নম্বর দেয় না; কে ঠিক, তাও নির্ধারণ করে না।"
+        }
+      ],
+      "sidebar": {
+        "title": {
+          "en": "AT A GLANCE",
+          "bn": "এক নজরে"
+        },
+        "items": [
+          {
+            "en": "24 core pair questions",
+            "bn": "২৪ কোরযুগ্ম প্রশ্ন"
+          },
+          {
+            "en": "6 relationship areas",
+            "bn": "৬ সম্পর্কের ক্ষেত্র"
+          },
+          {
+            "en": "3 forms: Married, Engaged, Unmarried",
+            "bn": "৩ ফর্ম: বিবাহিত, বাগদত্ত, অবিবাহিত"
+          },
+          {
+            "en": "8 minutes, approx",
+            "bn": "৮ মিনিট, প্রায়"
+          }
+        ]
+      },
+      "card1": {
+        "title": {
+          "en": "WHAT YOU WILL FIND IN THIS REPORT",
+          "bn": "এই প্রতিবেদনে আপনি যা পাবেন"
+        },
+        "items": [
+          {
+            "en": "01 Where your relationship stands now",
+            "bn": "01 আপনার সম্পর্ক এখন কোথায় দাঁড়িয়ে"
+          },
+          {
+            "en": "02 Strengths and gaps across six areas",
+            "bn": "02 ছয়টি ক্ষেত্রে শক্তি ও ঘাটতি"
+          },
+          {
+            "en": "03 The impact of gaps on you, your partner, and children",
+            "bn": "03 ঘাটতিগুলো আপনার, সঙ্গীর ও সন্তানদের ওপর কী প্রভাব ফেলছে"
+          },
+          {
+            "en": "04 What usually happens if the pattern continues",
+            "bn": "04 ধারা অপরিবর্তিত থাকলে সাধারণত কী ঘটে"
+          },
+          {
+            "en": "05 A four-week step-by-step plan",
+            "bn": "05 চার সপ্তাহের ধাপে ধাপে পরিকল্পনা"
+          },
+          {
+            "en": "06 How other family members can help",
+            "bn": "06 পরিবারের অন্যরা কীভাবে সাহায্য করতে পারেন"
+          },
+          {
+            "en": "07 The psychology behind it, in plain language",
+            "bn": "07 এর পেছনের মনোবিজ্ঞান, সহজ ভাষায়"
+          },
+          {
+            "en": "08 Where to find help if needed",
+            "bn": "08 প্রয়োজনে কোথায় সাহায্য পাবেন"
+          }
+        ]
+      },
+      "card2": {
+        "title": {
+          "en": "HOW TO GET THE MOST FROM THIS REPORT",
+          "bn": "প্রতিবেদনটি যেভাবে সবচেয়ে বেশি কাজে লাগাবেন"
+        },
+        "desc": {
+          "en": "Read the whole report once, then put it away for a day or two. Come back to it and read only the four-week plan. Relationships change in small habits, not big decisions; so the most actionable pages are towards the end, not the numbers at the beginning.",
+          "bn": "পুরো প্রতিবেদনটি একবার পড়ুন, তারপর এক-দুই দিন রেখে দিন। এরপর ফিরে এসে শুধু চার সপ্তাহের পরিকল্পনাটি পড়ুন। সম্পর্ক বদলায় ছোট ছোট অভ্যাসে, বড় সিদ্ধান্তে নয়; তাই সবচেয়ে কাজের পৃষ্ঠাগুলো শেষের দিকে, শুরুর সংখ্যাগুলোতে নয়।"
+        }
+      },
+      "footerPrivacy": {
+        "en": "Your privacy: your answers are used only to prepare this report. Under the Why Not You data protection policy, individual responses are not stored; the report itself is kept for one year so that you can ask for a copy.",
+        "bn": "আপনার গোপনীয়তা: আপনার উত্তর শুধু এই প্রতিবেদন তৈরিতে ব্যবহার করা হয়। হোয়াই নট ইউ-এর তথ্য সুরক্ষা নীতি অনুযায়ী ব্যক্তিগত উত্তর সংরক্ষণ করা হয় না; প্রতিবেদনটি এক বছর রাখা হয়, যাতে প্রয়োজনে আপনি এর একটি কপি চাইতে পারেন।"
+      }
+    }
+  },
+  "pcs": {
+    "coverPage": {
+      "subtitle": {
+        "en": "PERSONAL FEEDBACK REPORT",
+        "bn": "ব্যক্তিগত ফিডব্যাক প্রতিবেদন"
+      },
+      "title": {
+        "en": "Parenting Capability Scale",
+        "bn": "প্যারেন্টিং সক্ষমতা স্কেল"
+      },
+      "region": {
+        "en": "Bangladesh",
+        "bn": "বাংলাদেশ"
+      },
+      "tagline": {
+        "en": "What actually happens at home, area by area",
+        "bn": "ঘরে আসলে কী ঘটে, ক্ষেত্র অনুযায়ী"
+      },
+      "infoBoxLabels": {
+        "name": {
+          "en": "Name",
+          "bn": "নাম"
+        },
+        "parentRole": {
+          "en": "Parent role",
+          "bn": "অভিভাবকের ভূমিকা"
+        },
+        "children": {
+          "en": "Children",
+          "bn": "সন্তান"
+        },
+        "reportId": {
+          "en": "Report ID",
+          "bn": "রিপোর্ট আইডি"
+        },
+        "date": {
+          "en": "Date",
+          "bn": "তারিখ"
+        }
+      },
+      "graphSegments": [
+        {
+          "en": "1 Time & Presence",
+          "bn": "1 সময় ও উপস্থিতি"
+        },
+        {
+          "en": "2 Modelling & Self-Regulation",
+          "bn": "2 আচরণ প্রদর্শন ও আত্মনিয়ন্ত্রণ"
+        },
+        {
+          "en": "3 Moral & Character Guidance",
+          "bn": "3 নৈতিকতা ও চরিত্র গঠন"
+        },
+        {
+          "en": "4 Academic & Developmental Support",
+          "bn": "4 পড়াশোনা ও বিকাশে সহায়তা"
+        },
+        {
+          "en": "5 Knowing the Child",
+          "bn": "5 সন্তানকে বোঝা"
+        },
+        {
+          "en": "6 Communication & Emotional Openness",
+          "bn": "6 যোগাযোগ ও মানসিক উন্মুক্ততা"
+        },
+        {
+          "en": "7 Supervision, Safety & Digital Awareness",
+          "bn": "7 তদারকি, নিরাপত্তা ও ডিজিটাল সচেতনতা"
+        }
+      ]
+    },
+    "aboutPage": {
+      "title": {
+        "en": "01 About this assessment",
+        "bn": "01 এই মূল্যায়ন সম্পর্কে"
+      },
+      "quote": {
+        "en": "Most parents never get an honest, structured look at their own parenting. They get advice from relatives, neighbours and the internet, but advice assumes someone already knows what your home is like.",
+        "bn": "বেশিরভাগ অভিভাবক কখনোই তাদের নিজেদের প্যারেন্টিং সম্পর্কে একটি সৎ, কাঠামোগত ধারণা পান না। তারা আত্মীয়স্বজন, প্রতিবেশী এবং ইন্টারনেট থেকে পরামর্শ পান, কিন্তু পরামর্শ ধরে নেয় যে কেউ আগে থেকেই জানে আপনার বাড়ির পরিবেশ কেমন।"
+      },
+      "paragraphs": [
+        {
+          "en": "The Parenting Capability Scale asks about behaviour, not opinions: how often specific things have happened between you and your child over roughly the last three months. Behaviour is measured because behaviour can change. Nobody can decide to love a child more; anybody can decide to put the phone in another room for twenty minutes.",
+          "bn": "প্যারেন্টিং সক্ষমতা স্কেল আচরণ সম্পর্কে প্রশ্ন করে, মতামত সম্পর্কে নয়: গত প্রায় তিন মাসে আপনার এবং আপনার সন্তানের মধ্যে নির্দিষ্ট ঘটনাগুলো কতবার ঘটেছে। আচরণ পরিমাপ করা হয় কারণ আচরণ পরিবর্তন করা যায়। কেউ একজন সন্তানকে আরও বেশি ভালোবাসার সিদ্ধান্ত নিতে পারে না; কিন্তু যে কেউ চাইলে কুড়ি মিনিটের জন্য ফোনটা অন্য ঘরে রেখে দেওয়ার সিদ্ধান্ত নিতে পারে।"
+        },
+        {
+          "en": "The seven areas come from six decades of developmental research: attachment and shared time, what children learn by watching adults, how values are passed on, support for learning, how well a parent knows the child, whether the child can talk to the parent, and supervision and safety, including the online world. Research on monitoring shows that what parents know about a child's life comes mostly from the child choosing to tell them, which is why communication carries as much weight as rules.",
+          "bn": "সাতটি ক্ষেত্র ছয় দশকের উন্নয়নমূলক গবেষণা থেকে এসেছে: সংযুক্তি এবং একসাথে কাটানো সময়, প্রাপ্তবয়স্কদের দেখে শিশুরা কী শেখে, মূল্যবোধ কীভাবে সঞ্চারিত হয়, শেখার ক্ষেত্রে সহায়তা, একজন অভিভাবক সন্তানকে কতটা ভালো চেনেন, সন্তান অভিভাবকের সাথে কথা বলতে পারে কিনা, এবং অনলাইন জগত সহ তদারকি ও নিরাপত্তা। পর্যবেক্ষণের উপর গবেষণা দেখায় যে সন্তানের জীবন সম্পর্কে অভিভাবকরা যা জানেন, তা মূলত সন্তান নিজে থেকে বলার সিদ্ধান্ত নেওয়ার কারণেই জানেন, যে কারণে নিয়মের মতোই যোগাযোগও সমান গুরুত্ব বহন করে।"
+        },
+        {
+          "en": "This report will not call you a good parent or a bad one. It shows which things are steady in your home, which happen but not reliably, and which are mostly missing, and then what to do about the two that matter most.",
+          "bn": "এই প্রতিবেদন আপনাকে ভালো বা খারাপ অভিভাবক বলবে না। এটি দেখায় আপনার বাড়িতে কোন জিনিসগুলো নিয়মিত ঘটে, কোনগুলো ঘটে কিন্তু নির্ভরযোগ্য নয়, এবং কোনগুলো প্রায় অনুপস্থিত, এবং তারপর সবচেয়ে গুরুত্বপূর্ণ দুটি বিষয়ে কী করা উচিত তা বলে।"
+        }
+      ],
+      "sidebar": {
+        "title": {
+          "en": "AT A GLANCE",
+          "bn": "এক নজরে"
+        },
+        "items": [
+          {
+            "en": "39 questions",
+            "bn": "৩৯টি প্রশ্ন"
+          },
+          {
+            "en": "7 areas of parenting",
+            "bn": "প্যারেন্টিংয়ের ৭টি ক্ষেত্র"
+          },
+          {
+            "en": "3 months recall period",
+            "bn": "৩ মাসের স্মরণকাল"
+          },
+          {
+            "en": "0–100 score for each area",
+            "bn": "প্রতিটি ক্ষেত্রের জন্য ০–১০০ স্কোর"
+          }
+        ]
+      },
+      "card1": {
+        "title": {
+          "en": "WHAT YOU WILL FIND IN THIS REPORT",
+          "bn": "এই প্রতিবেদনে আপনি যা পাবেন"
+        },
+        "items": [
+          {
+            "en": "01 Your overall score, explained in plain words",
+            "bn": "01 সহজ ভাষায় আপনার সামগ্রিক স্কোর"
+          },
+          {
+            "en": "02 A profile across the seven areas",
+            "bn": "02 সাতটি ক্ষেত্রের একটি প্রোফাইল"
+          },
+          {
+            "en": "03 What each area is telling you",
+            "bn": "03 প্রতিটি ক্ষেত্র আপনাকে কী বলছে"
+          },
+          {
+            "en": "04 Your gaps, and what tends to follow",
+            "bn": "04 আপনার ঘাটতিগুলো, এবং এর ফলে সাধারণত কী হয়"
+          },
+          {
+            "en": "05 A 30-day plan built from two changes",
+            "bn": "05 দুটি পরিবর্তনের ওপর ভিত্তি করে একটি ৩০ দিনের পরিকল্পনা"
+          },
+          {
+            "en": "06 What each family member can do",
+            "bn": "06 পরিবারের প্রতিটি সদস্য কী করতে পারেন"
+          },
+          {
+            "en": "07 Guidance on social media and screens",
+            "bn": "07 সোশ্যাল মিডিয়া এবং স্ক্রিন ব্যবহারের নির্দেশনা"
+          },
+          {
+            "en": "08 The science behind each area",
+            "bn": "08 প্রতিটি ক্ষেত্রের পেছনের বিজ্ঞান"
+          },
+          {
+            "en": "09 Where to find trustworthy help",
+            "bn": "09 নির্ভরযোগ্য সাহায্য কোথায় পাবেন"
+          }
+        ]
+      },
+      "card2": {
+        "title": {
+          "en": "HOW TO GET THE MOST FROM THIS REPORT",
+          "bn": "প্রতিবেদনটি যেভাবে সবচেয়ে বেশি কাজে লাগাবেন"
+        },
+        "desc": {
+          "en": "Read it once through, then read the 30-day plan again in a week, when the first reaction has settled. Please do not share the score with your child or use it in an argument with your spouse. The report was written for one reader and works best that way.",
+          "bn": "একবার পুরোটা পড়ুন, তারপর এক সপ্তাহ পর যখন প্রাথমিক প্রতিক্রিয়া শান্ত হবে, তখন ৩০ দিনের পরিকল্পনাটি আবার পড়ুন। অনুগ্রহ করে স্কোরটি আপনার সন্তানের সাথে শেয়ার করবেন না বা আপনার স্ত্রীর/স্বামীর সাথে তর্কে এটি ব্যবহার করবেন না। প্রতিবেদনটি একজন পাঠকের জন্যই লেখা হয়েছে এবং সেভাবেই সবচেয়ে ভালো কাজ করে।"
+        }
+      },
+      "footerPrivacy": {
+        "en": "Your privacy: your answers are used only to prepare this report. Under the Why Not You data protection policy, individual responses are not stored; the report itself is kept for one year so that you can ask for a copy.",
+        "bn": "আপনার গোপনীয়তা: আপনার উত্তর শুধু এই প্রতিবেদন তৈরিতে ব্যবহার করা হয়। হোয়াই নট ইউ-এর তথ্য সুরক্ষা নীতি অনুযায়ী ব্যক্তিগত উত্তর সংরক্ষণ করা হয় না; প্রতিবেদনটি এক বছর রাখা হয়, যাতে প্রয়োজনে আপনি এর একটি কপি চাইতে পারেন।"
+      }
+    }
+  },
+  "rrs": {
+    "coverPage": {
+      "subtitle": {
+        "en": "RESPONSIBILITY AND RELIABILITY ASSESSMENT REPORT",
+        "bn": "দায়িত্ববোধ ও নির্ভরযোগ্যতা মূল্যায়ন প্রতিবেদন"
+      },
+      "title": {
+        "en": "Responsibility and Reliability Scale (RRS-24)",
+        "bn": "দায়িত্ববোধ ও নির্ভরযোগ্যতা স্কেল (RRS-24)"
+      },
+      "tagline": {
+        "en": "Keeping your word, to yourself and to others",
+        "bn": "নিজের এবং অন্যদের কাছে দেওয়া কথা রাখা"
+      },
+      "infoBoxLabels": {
+        "name": {
+          "en": "Name",
+          "bn": "নাম"
+        },
+        "reportId": {
+          "en": "Report ID",
+          "bn": "রিপোর্ট আইডি"
+        },
+        "reference": {
+          "en": "Reference",
+          "bn": "রেফারেন্স"
+        },
+        "date": {
+          "en": "Date",
+          "bn": "তারিখ"
+        },
+        "language": {
+          "en": "Language",
+          "bn": "ভাষা"
+        }
+      },
+      "graphSegments": [
+        {
+          "en": "Personal",
+          "bn": "ব্যক্তিগত"
+        },
+        {
+          "en": "Moral",
+          "bn": "নৈতিক"
+        },
+        {
+          "en": "Social",
+          "bn": "সামাজিক"
+        }
+      ]
+    },
+    "aboutPage": {
+      "title": {
+        "en": "01 About this assessment",
+        "bn": "01 এই মূল্যায়ন সম্পর্কে"
+      },
+      "quote": {
+        "en": "We measure intelligence, skill and even personality. Whether a person keeps their word, stays honest under pressure and carries a fair share for family and community is usually left to guesswork.",
+        "bn": "আমরা বুদ্ধিমত্তা, দক্ষতা এবং এমনকি ব্যক্তিত্বও পরিমাপ করি। কিন্তু একজন মানুষ কথা রাখে কি না, চাপের মুখে সৎ থাকে কি না এবং পরিবার ও সমাজের প্রতি তার ন্যায্য দায়িত্ব পালন করে কি না, তা সাধারণত অনুমানের ওপরই ছেড়ে দেওয়া হয়।"
+      },
+      "paragraphs": [
+        {
+          "en": "Yet the evidence on this quality is strong. Conscientiousness, the personality trait closest to responsibility, is the most consistent personality predictor of job performance across occupations. A review of long-term studies found that it predicts length of life, divorce and occupational attainment about as strongly as IQ and family socioeconomic status do.",
+          "bn": "অথচ এই গুণটির প্রভাব সম্পর্কে জোরালো প্রমাণ রয়েছে। বিবেকবোধ, যা দায়িত্ববোধের সবচেয়ে কাছের ব্যক্তিত্বের বৈশিষ্ট্য, তা সব পেশাতেই কাজের পারফরম্যান্সের সবচেয়ে ধারাবাহিক নির্দেশক। দীর্ঘমেয়াদী গবেষণার একটি পর্যালোচনায় দেখা গেছে যে, মানুষের আয়ু, বিবাহবিচ্ছেদ এবং পেশাগত সাফল্য কেমন হবে, তা আইকিউ (IQ) এবং পারিবারিক আর্থ-সামাজিক অবস্থার মতোই জোরালোভাবে পূর্বাভাস দেয় এই গুণটি।"
+        },
+        {
+          "en": "The RRS-24 looks at responsibility in three areas. Personal responsibility is keeping commitments to yourself and to your work. Moral responsibility is honesty and fairness when no one is checking. Social responsibility is the share you carry for family, colleagues and community. A person can be dependable at work and still bend rules, so the three are read separately, and the balance between them carries most of the information.",
+          "bn": "RRS-24 তিনটি ক্ষেত্রে দায়িত্ববোধ দেখে। ব্যক্তিগত দায়িত্ববোধ হলো নিজের এবং নিজের কাজের প্রতি দেওয়া কথা রাখা। নৈতিক দায়িত্ববোধ হলো যখন কেউ দেখছে না তখনও সততা ও ন্যায্যতা বজায় রাখা। সামাজিক দায়িত্ববোধ হলো পরিবার, সহকর্মী এবং সমাজের প্রতি আপনার নেওয়া দায়িত্বের অংশ। একজন মানুষ কাজের জায়গায় নির্ভরযোগ্য হয়েও নিয়ম ভাঙতে পারেন, তাই এই তিনটি ক্ষেত্র আলাদাভাবে পড়া হয়, এবং এগুলোর মধ্যে যে ভারসাম্য, তাতেই সবচেয়ে বেশি তথ্য লুকিয়ে থাকে।"
+        },
+        {
+          "en": "Responsibility is not something you are born with. It is a set of habits, and habits can be built deliberately. That is where this report is useful.",
+          "bn": "দায়িত্ববোধ এমন কিছু নয় যা নিয়ে আপনি জন্ম নেন। এটি অভ্যাসের একটি সেট, এবং অভ্যাস সচেতনভাবে গড়ে তোলা যায়। ঠিক এখানেই এই প্রতিবেদনটি আপনার কাজে আসবে।"
+        }
+      ],
+      "sidebar": {
+        "title": {
+          "en": "AT A GLANCE",
+          "bn": "এক নজরে"
+        },
+        "items": [
+          {
+            "en": "24 questions",
+            "bn": "২৪টি প্রশ্ন"
+          },
+          {
+            "en": "3 areas",
+            "bn": "৩টি ক্ষেত্র"
+          },
+          {
+            "en": "8–10 minutes",
+            "bn": "৮–১০ মিনিট"
+          },
+          {
+            "en": "90 days to a retest",
+            "bn": "পুনরায় পরীক্ষার জন্য ৯০ দিন"
+          }
+        ]
+      },
+      "card1": {
+        "title": {
+          "en": "WHAT YOU WILL FIND IN THIS REPORT",
+          "bn": "এই প্রতিবেদনে আপনি যা পাবেন"
+        },
+        "items": [
+          {
+            "en": "01 Your overall level of responsibility",
+            "bn": "01 আপনার দায়িত্ববোধের সামগ্রিক মাত্রা"
+          },
+          {
+            "en": "02 Your standing in personal, moral and social areas",
+            "bn": "02 ব্যক্তিগত, নৈতিক এবং সামাজিক ক্ষেত্রে আপনার অবস্থান"
+          },
+          {
+            "en": "03 Where your strength lies and where the gap is",
+            "bn": "03 আপনার শক্তি কোথায় এবং ঘাটতি কোথায়"
+          },
+          {
+            "en": "04 What that gap could mean in the coming years",
+            "bn": "04 আগামী বছরগুলোতে এই ঘাটতির অর্থ কী হতে পারে"
+          },
+          {
+            "en": "05 A practical 30-day and 90-day plan",
+            "bn": "05 একটি ব্যবহারিক ৩০-দিনের এবং ৯০-দিনের পরিকল্পনা"
+          },
+          {
+            "en": "06 What psychology says about this quality",
+            "bn": "06 এই গুণটি সম্পর্কে মনোবিজ্ঞান কী বলে"
+          },
+          {
+            "en": "07 Reliable sources for going further",
+            "bn": "07 আরও এগিয়ে যাওয়ার জন্য নির্ভরযোগ্য উৎসসমূহ"
+          }
+        ]
+      },
+      "card2": {
+        "title": {
+          "en": "HOW TO GET THE MOST FROM THIS REPORT",
+          "bn": "প্রতিবেদনটি যেভাবে সবচেয়ে বেশি কাজে লাগাবেন"
+        },
+        "desc": {
+          "en": "Do not read it all at once. Look at your scores first, then work slowly through the three areas and choose one suggestion to start. Take the scale again after 90 days and set the two reports side by side. This report is a mirror built from your own answers, not a verdict on who you are.",
+          "bn": "একবারে পুরোটা পড়বেন না। প্রথমে আপনার স্কোরগুলো দেখুন, তারপর ধীরে ধীরে তিনটি ক্ষেত্র নিয়ে কাজ করুন এবং শুরু করার জন্য একটি পরামর্শ বেছে নিন। ৯০ দিন পর আবার স্কেলটি নিন এবং দুটি প্রতিবেদন পাশাপাশি রাখুন। এই প্রতিবেদনটি আপনার নিজের উত্তর থেকে তৈরি একটি আয়না, আপনি মানুষটা কেমন তার কোনো রায় নয়।"
+        }
+      },
+      "footerPrivacy": {
+        "en": "Your privacy: your answers are used only to prepare this report. Under the Why Not You data protection policy, individual responses are not stored; the report itself is kept for one year so that you can ask for a copy.",
+        "bn": "আপনার গোপনীয়তা: আপনার উত্তর শুধু এই প্রতিবেদন তৈরিতে ব্যবহার করা হয়। হোয়াই নট ইউ-এর তথ্য সুরক্ষা নীতি অনুযায়ী ব্যক্তিগত উত্তর সংরক্ষণ করা হয় না; প্রতিবেদনটি এক বছর রাখা হয়, যাতে প্রয়োজনে আপনি এর একটি কপি চাইতে পারেন।"
+      }
+    }
+  }
+}

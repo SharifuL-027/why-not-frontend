@@ -12,6 +12,7 @@ import SegmentedScoreBar from "./components/SegmentedScoreBar";
 import SubIndicatorBars from "./components/SubIndicatorBars";
 import MilestoneTimeline from "./components/MilestoneTimeline";
 import McrrHeader from "./components/McrrHeader";
+import { useReportLanguage } from "../ReportLanguageContext";
 
 interface McrrReportPageProps {
   initialData?: McrrReportData;
@@ -26,7 +27,10 @@ export default function McrrReportPage({
   submittedDate,
   defaultLang = "en",
 }: McrrReportPageProps) {
-  const [lang, setLang] = useState<ReportLang>(defaultLang);
+  const sharedLanguage = useReportLanguage();
+  const [localLang, setLocalLang] = useState<ReportLang>(defaultLang);
+  const lang = sharedLanguage?.language || localLang;
+  const setLang = sharedLanguage?.setLanguage || setLocalLang;
   const reportData: McrrReportData = initialData || SAMPLE_MCRR_DATA;
 
   const toggleLang = () => setLang((prev) => (prev === "en" ? "bn" : "en"));
@@ -273,7 +277,7 @@ export default function McrrReportPage({
               {lang === "en" ? "Confidentiality Notice: " : "গোপনীয়তা তথ্য: "}
             </span>
             {lang === "en"
-              ? "This document contains sensitive psychological self-report data. All identifiers are masked to uphold complete anonymity."
+              ? "This document contains sensitive psychological self report data. All identifiers are masked to uphold complete anonymity."
               : "এই নথিতে সংবেদনশীল মানসিক তথ্য অন্তর্ভুক্ত রয়েছে। পূর্ণ গোপনীয়তা বজায় রাখার স্বার্থে শনাক্তকরণ তথ্য কোডে রূপান্তর করা হয়েছে।"}
           </div>
         </section>
@@ -501,7 +505,7 @@ export default function McrrReportPage({
               {lang === "en" ? "Comprehensive Architecture" : "ছয়টি ক্ষেত্রের চিত্র"}
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#1B4D3E] mt-1 mb-2">
-              {lang === "en" ? "Six-Area Visual Dashboard" : "ছয়টি ক্ষেত্রের ভিজ্যুয়াল ড্যাশবোর্ড"}
+              {lang === "en" ? "Six Area Visual Dashboard" : "ছয়টি ক্ষেত্রের ভিজ্যুয়াল ড্যাশবোর্ড"}
             </h2>
             <div className="w-16 h-1 bg-[#1B4D3E] rounded-full" />
           </div>
@@ -1084,7 +1088,7 @@ export default function McrrReportPage({
               <div className="p-2.5 bg-white border border-stone-200/80 rounded-lg">
                 <div className="font-bold text-stone-900">World Health Organization (WHO)</div>
                 <div className="text-stone-500 mb-1">
-                  {lang === "en" ? "Evidence-based mental health guidance" : "প্রমাণ-ভিত্তিক মানসিক স্বাস্থ্য গাইডলাইন"}
+                  {lang === "en" ? "Evidence based mental health guidance" : "প্রমাণ ভিত্তিক মানসিক স্বাস্থ্য গাইডলাইন"}
                 </div>
                 <a href="https://www.who.int/health-topics/mental-health" target="_blank" rel="noreferrer" className="text-[#1B4D3E] hover:underline font-mono">
                   who.int/mental-health
@@ -1093,16 +1097,10 @@ export default function McrrReportPage({
             </div>
           </div>
 
-          {/* Author / Psychologist Credit */}
+          {/* Author / Copyright Credit */}
           <div className="pt-6 border-t border-stone-200 text-center text-xs text-stone-500">
             <p className="font-semibold text-stone-700">
-              Kazi Fardous Iqbal, MS (Psychology) · Licensed Clinical Psychologist
-            </p>
-            <p className="mt-1">
-              Why Not You Psychometric Services · Dhaka, Bangladesh ·{" "}
-              <a href="https://www.whynotyoupsy.com" target="_blank" rel="noreferrer" className="text-[#1B4D3E] underline">
-                www.whynotyoupsy.com
-              </a>
+              All rights reserved by Why Not You
             </p>
             <p className="mt-2 text-[10px] text-stone-400 font-mono">
               Report Engine: MCRR-BD {version} · Ref: {refCode}

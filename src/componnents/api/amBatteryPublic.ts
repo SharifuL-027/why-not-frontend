@@ -41,7 +41,7 @@ export const submitAmBatteryResponse = async (
   return res.data;
 };
 
-/** পেমেন্ট pending থাকলে 402 আসবে — এটাকে error হিসেবে throw করি না, ফলাফল হিসেবেই রিটার্ন করি */
+/** পেমেন্ট pending থাকলে 402 আসবে: এটাকে error হিসেবে throw করি না, ফলাফল হিসেবেই রিটার্ন করি */
 export const fetchAmBatteryResult = async (responseId: string) => {
   const res = await amPublicAxios.get(`/am-battery/response/${responseId}`);
   if (res.status === 402) {

@@ -3,6 +3,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { QuizInstrument } from "../types/instrument";
 import { fetchQuizConfig, submitAnswers } from "../api/instruments";
+import AssessmentCoverPage from "../AssessmentCoverPage";
+import AssessmentAboutPage from "../AssessmentAboutPage";
 
 interface NormalizedQuestion {
   id: string;
@@ -356,11 +358,55 @@ export default function Quiz() {
   }
 
   // =========================================================================
-  // STEP 1: PRE-ASSESSMENT INTAKE, CONSENT & PAYMENT SCREEN
+  // STEP 1: PRE-ASSESSMENT INTAKE, CONSENT & PAYMENT SCREEN WITH PAGE 1 & 2 PREVIEW
   // =========================================================================
   if (!hasStarted) {
     return (
-      <LayoutWrapper>
+      <div className="relative w-full min-h-screen bg-[#F7F3EB] pt-24 pb-20 px-3 sm:px-6 lg:pl-[50px]">
+        {/* Floating Top Control Bar with Language Toggle & Quick Action */}
+        <div className="max-w-[210mm] mx-auto mb-6 flex flex-col sm:flex-row justify-between items-center gap-4 bg-white border border-[#A68966]/40 p-4 rounded-xs shadow-xs sticky top-20 z-30 backdrop-blur-md bg-white/95">
+          <button
+            type="button"
+            onClick={() => navigate("/tests")}
+            className="text-xs font-bold uppercase tracking-wider text-[#7A8691] hover:text-[#1B365D] transition-colors cursor-pointer"
+          >
+            ← {lang === "en" ? "Assessment Directory" : "অ্যাসেসমেন্ট ডিরেক্টরি"}
+          </button>
+          <div className="flex items-center gap-3">
+            <LanguageToggle lang={lang} onToggle={setLang} />
+            <a
+              href="#intake-form"
+              className="bg-[#1B365D] hover:bg-[#12243e] text-white text-xs font-bold uppercase tracking-wider py-2.5 px-5 rounded-xs transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+            >
+              <span>{lang === "en" ? "Begin Assessment ↓" : "মূল্যায়ন শুরু করুন ↓"}</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Page 1: Assessment Cover Page */}
+        <div className="mb-10">
+          <AssessmentCoverPage
+            scaleKey={slug}
+            language={lang}
+            participantName={participantInfo.name || undefined}
+            age={participantInfo.age || undefined}
+            sex={participantInfo.gender || undefined}
+            role={participantInfo.extra?.role || undefined}
+            childrenInfo={participantInfo.extra?.children || undefined}
+            formType={participantInfo.extra?.form_type || undefined}
+            marriageDuration={participantInfo.extra?.duration_band || undefined}
+            ageRange={participantInfo.extra?.age_range || undefined}
+            isSample={!participantInfo.name}
+          />
+        </div>
+
+        {/* Page 2: About This Assessment (Intro Page) */}
+        <div className="mb-12">
+          <AssessmentAboutPage scaleKey={slug} language={lang} />
+        </div>
+
+        {/* Target of #intake-form: Intake, Consent, & Fee Acknowledgement */}
+        <div id="intake-form" className="max-w-[210mm] mx-auto scroll-mt-28">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -727,7 +773,8 @@ export default function Quiz() {
             </button>
           </div>
         </motion.div>
-      </LayoutWrapper>
+        </div>
+      </div>
     );
   }
 

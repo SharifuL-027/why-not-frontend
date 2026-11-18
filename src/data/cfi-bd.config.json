@@ -1,0 +1,21 @@
+{
+  "id": "cfi-bd",
+  "graph": { "type": "hexagon", "centerText": { "en": "RIASEC", "bn": "RIASEC" }, "segments": [
+    { "en": "1 Realistic", "bn": "1 বাস্তবধর্মী" }, { "en": "2 Investigative", "bn": "2 অনুসন্ধানী" }, { "en": "3 Artistic", "bn": "3 শিল্পমনস্ক" }, { "en": "4 Social", "bn": "4 সামাজিক" }, { "en": "5 Enterprising", "bn": "5 উদ্যোগী" }, { "en": "6 Conventional", "bn": "6 সুশৃঙ্খল" }
+  ], "colors": ["#2563EB", "#0F766E", "#0D9488", "#166534", "#65A30D", "#84CC16"] },
+  "coverPage": {
+    "subtitle": { "en": "PERSONAL CAREER REPORT", "bn": "ব্যক্তিগত ক্যারিয়ার প্রতিবেদন" },
+    "title": { "en": "Career Fit Inventory", "bn": "ক্যারিয়ার ফিট ইনভেন্টরি" },
+    "region": { "en": "BANGLADESH", "bn": "বাংলাদেশ" },
+    "tagline": { "en": "Find work that fits who you are", "bn": "আপনি যেমন, তেমন কাজের খোঁজে" },
+    "infoBox": { "labels": [{ "en": "NAME", "bn": "নাম" }, { "en": "AGE", "bn": "বয়স" }, { "en": "DATE", "bn": "তারিখ" }, { "en": "REPORT ID", "bn": "রিপোর্ট আইডি" }, { "en": "REFERENCE", "bn": "রেফারেন্স" }], "values": ["—", "—", "—", "—", "—"] }
+  },
+  "aboutPage": {
+    "title": { "en": "01 About this assessment", "bn": "01 এই মূল্যায়ন সম্পর্কে" },
+    "quote": { "en": "The decision to choose a career shapes the next forty years of life.", "bn": "ক্যারিয়ার বেছে নেওয়ার সিদ্ধান্ত পরের চল্লিশ বছরের জীবন গড়ে দেয়।" },
+    "paragraphs": [],
+    "sidebar": { "title": { "en": "AT A GLANCE", "bn": "এক নজরে" }, "items": [{ "en": "100 questions", "bn": "১০০ প্রশ্ন" }, { "en": "6 interest types", "bn": "৬ আগ্রহের ধরন" }, { "en": "85 Bangladesh occupations", "bn": "৮৫ বাংলাদেশি পেশা" }, { "en": "25–40 minutes", "bn": "২৫–৪০ মিনিট" }] },
+    "infoCard": { "title": { "en": "WHAT YOU WILL FIND IN THIS REPORT", "bn": "এই প্রতিবেদনে আপনি যা পাবেন" }, "items": [] },
+    "usageCard": { "title": { "en": "HOW TO GET THE MOST FROM THIS REPORT", "bn": "প্রতিবেদনটি যেভাবে সবচেয়ে বেশি কাজে লাগাবেন" }, "description": { "en": "Use this report as a starting point for an informed career conversation.", "bn": "এই প্রতিবেদনটি তথ্যনির্ভর ক্যারিয়ার আলোচনার সূচনা হিসেবে ব্যবহার করুন।" } }
+  }
+}

@@ -108,7 +108,7 @@ const postsData: Post[] = [
   },
   {
     id: 10,
-    category: "WELL-BEING",
+    category: "WELL BEING",
     readTime: "4 MIN READ",
     title: "Mentally Exhausted? Maybe It's Time to Check In With Yourself.",
     excerpt: "You look okay on the outside. But how are things going on inside? Six everyday habits that wear us down, and five small changes to start with.",
@@ -193,7 +193,7 @@ const postsData: Post[] = [
     fullText: (
       <>
         <p className="mb-4">"Because I said so" used to be a complete sentence in parenting. For Gen Alpha, it is merely the opening line of a negotiation.</p>
-        <p className="mb-4">This generation has been raised in an era of unprecedented access to information. They know that answers exist for almost everything. When they are given an instruction without a rationale, their natural instinct—fostered by their environment—is to push back and ask "why?".</p>
+        <p className="mb-4">This generation has been raised in an era of unprecedented access to information. They know that answers exist for almost everything. When they are given an instruction without a rationale, their natural instinct, fostered by their environment, is to push back and ask "why?".</p>
         <p>While exhausting for parents who expect traditional obedience, this is actually a sign of advanced critical thinking. Redirecting this energy from argument to collaborative problem solving is the key to modern parenting.</p>
       </>
     )
@@ -335,7 +335,7 @@ export default function YoungGeneration() {
             <span className="italic font-light text-[#A38771]">is not a generation raised badly</span>
           </h1>
           <p className="text-[#4A4A4A] text-base sm:text-lg max-w-3xl leading-relaxed lato-regular border-l-2 border-[#A38771] pl-5">
-            Gen Z and Gen A think, decide and relate differently from the generation teaching them — faster access to information, thinner tolerance for boredom, a wider vocabulary for feelings and a narrower one for conflict. This page collects what the research actually shows, what we see in our own practice, and things you can try.
+            Gen Z and Gen A think, decide and relate differently from the generation teaching them: faster access to information, thinner tolerance for boredom, a wider vocabulary for feelings and a narrower one for conflict. This page collects what the research actually shows, what we see in our own practice, and things you can try.
           </p>
         </motion.div>
 
@@ -447,7 +447,7 @@ export default function YoungGeneration() {
 
           <div className="flex-1 relative z-10">
             <h2 className="text-xl sm:text-2xl font-serif text-[#222222] mb-2">
-              Reading about your generation is one thing — <span className="text-[#A38771]">knowing where you stand is another</span>
+              Reading about your generation is one thing, <span className="text-[#A38771]">knowing where you stand is another</span>
             </h2>
             <p className="text-sm text-[#4A4A4A] lato-regular">
               Career Fit, General Aptitude, Responsibility Rating and the wellbeing screen all live on the Online Assessment page.

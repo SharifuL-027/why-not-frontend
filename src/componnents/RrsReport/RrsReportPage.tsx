@@ -13,12 +13,16 @@ import {
 import DistributionRangeChart from "./components/DistributionRangeChart";
 import HorizontalScoreBar from "./components/HorizontalScoreBar";
 import RrsHeader from "./components/RrsHeader";
+import { useReportLanguage } from "../ReportLanguageContext";
+import RRS24CoverPage from "../RRS24CoverPage";
+import RRS24IntroPage from "../RRS24IntroPage";
 
 interface RrsReportPageProps {
   initialData?: RrsReportData;
   responseId?: string;
   submittedDate?: string;
   defaultLang?: RrsLang;
+  hideCover?: boolean;
 }
 
 export default function RrsReportPage({
@@ -26,8 +30,12 @@ export default function RrsReportPage({
   responseId,
   submittedDate,
   defaultLang = "en",
+  hideCover = false,
 }: RrsReportPageProps) {
-  const [lang, setLang] = useState<RrsLang>(defaultLang);
+  const sharedLanguage = useReportLanguage();
+  const [localLang, setLocalLang] = useState<RrsLang>(defaultLang);
+  const lang = sharedLanguage?.language || localLang;
+  const setLang = sharedLanguage?.setLanguage || setLocalLang;
   const reportData: RrsReportData = initialData || SAMPLE_RRS_DATA;
 
   const toggleLang = () => setLang((prev) => (prev === "en" ? "bn" : "en"));
@@ -85,221 +93,21 @@ export default function RrsReportPage({
           onPrint={handlePrint}
         />
         {/* =========================================================================
-            PAGE 1: COVER & METADATA PAGE
+            PAGE 1 & PAGE 2: OFFICIAL RRS-24 COVER & INTRO PAGES
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] overflow-hidden p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
-          <PageHeader pageNumber={1} />
-
-          {/* Warm Bronze / Terracotta Top Cover Banner */}
-          <div className="bg-gradient-to-br from-[#8C3C1E] via-[#A0522D] to-[#B45309] text-white rounded-xl p-8 sm:p-12 mb-10 relative overflow-hidden shadow-sm">
-            <div className="absolute -right-10 -bottom-12 w-52 h-52 rounded-full bg-white/5 pointer-events-none" />
-
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <span className="text-xs uppercase tracking-[0.25em] font-extrabold text-amber-200 bg-black/25 px-3 py-1 rounded">
-                whynotyoupsy.com
-              </span>
-
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono bg-rose-600/90 text-white font-bold px-3 py-1 rounded shadow-xs">
-                  {lang === "en" ? "CONFIDENTIAL" : "গোপনীয়"}
-                </span>
-
-                {/* Quick Toggle in Banner */}
-                <button
-                  onClick={toggleLang}
-                  className="print:hidden flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-bold transition-all cursor-pointer"
-                >
-                  <span className={lang === "bn" ? "text-amber-300 font-black underline underline-offset-2" : "text-white/80"}>বাংলা</span>
-                  <span className="text-white/40">|</span>
-                  <span className={lang === "en" ? "text-amber-300 font-black underline underline-offset-2" : "text-white/80"}>English</span>
-                </button>
-              </div>
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-white mb-3 leading-tight">
-              {lang === "en"
-                ? "Responsibility and Reliability Assessment Report"
-                : "দায়িত্বশীলতা ও নির্ভরযোগ্যতা মূল্যায়ন প্রতিবেদন"}
-            </h1>
-
-            <p className="text-sm sm:text-base text-amber-100 font-sans font-light max-w-2xl leading-relaxed">
-              {lang === "en"
-                ? "Responsibility and Reliability Scale — RRS-24"
-                : "দায়িত্বশীলতা ও নির্ভরযোগ্যতা স্কেল — RRS-24"}
-            </p>
-          </div>
-
-          {/* Centered Metadata Table */}
-          <div className="bg-stone-50 border border-stone-200/90 rounded-xl p-6 sm:p-8 mb-10 shadow-xs">
-            <div className="flex items-center gap-2 mb-5 pb-3 border-b border-stone-200">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#B45309]" />
-              <h2 className="text-xs font-bold uppercase tracking-wider text-stone-700">
-                {lang === "en" ? "Participant Record & Metadata" : "অংশগ্রহণকারী রেকর্ড ও মেটাডাটা"}
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm">
-              <div className="flex justify-between py-2 border-b border-stone-200/60">
-                <span className="text-stone-500 font-medium">
-                  {lang === "en" ? "Name" : "নাম"}
-                </span>
-                <span className="font-bold text-stone-900">{candidateName}</span>
-              </div>
-
-              <div className="flex justify-between py-2 border-b border-stone-200/60">
-                <span className="text-stone-500 font-medium">
-                  {lang === "en" ? "Report Number" : "প্রতিবেদন নম্বর"}
-                </span>
-                <span className="font-mono font-bold text-[#B45309]">
-                  {reportNumber}
-                </span>
-              </div>
-
-              <div className="flex justify-between py-2 border-b border-stone-200/60">
-                <span className="text-stone-500 font-medium">
-                  {lang === "en" ? "Date Completed" : "সম্পন্নের তারিখ"}
-                </span>
-                <span className="font-bold text-stone-900">{dateStr}</span>
-              </div>
-
-              <div className="flex justify-between py-2 border-b border-stone-200/60">
-                <span className="text-stone-500 font-medium">
-                  {lang === "en" ? "Reference Source" : "উৎস মাধ্যম"}
-                </span>
-                <span className="font-bold text-stone-900">{reference}</span>
-              </div>
-
-              <div className="flex justify-between py-2 sm:border-b border-stone-200/60">
-                <span className="text-stone-500 font-medium">
-                  {lang === "en" ? "Report Language" : "প্রতিবেদনের ভাষা"}
-                </span>
-                <span className="font-bold text-[#1B4D3E]">
-                  {lang === "en" ? "English (Official)" : "বাংলা (প্রমিত)"}
-                </span>
-              </div>
-
-              <div className="flex justify-between py-2 sm:border-b border-stone-200/60">
-                <span className="text-stone-500 font-medium">
-                  {lang === "en" ? "Validation Scale" : "মূল্যায়ন স্কেল"}
-                </span>
-                <span className="font-bold text-stone-800">RRS-24 (Edition 1.0)</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Footer Credit Note */}
-          <div className="p-5 rounded-xl bg-amber-50/70 border border-amber-200/90 text-stone-800 text-xs sm:text-sm leading-relaxed text-center font-serif">
-            <p className="font-bold text-[#B45309] mb-1">
-              {lang === "en"
-                ? "Scale Author & Report Preparer"
-                : "স্কেল প্রণেতা ও মূল্যায়ন সমন্বয়কারী"}
-            </p>
-            <p className="text-stone-700">
-              {reportData.metadata.authorCredit}, {reportData.metadata.authorTitle} ·{" "}
-              {reportData.metadata.affiliation}
-            </p>
-          </div>
-        </section>
-
-        {/* =========================================================================
-            PAGE 2: INTRODUCTION & OVERVIEW ("1 Before You Begin")
-            ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
-          <PageHeader pageNumber={2} />
-
-          <div className="mb-6">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
-              {lang === "en" ? "1 Orientation" : "১ প্রেক্ষাপট"}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-1 mb-2">
-              {lang === "en" ? "1 Before You Begin" : "১ শুরু করার আগে"}
-            </h2>
-            <div className="w-16 h-1 bg-[#B45309] rounded-full" />
-          </div>
-
-          <div className="space-y-4 text-sm sm:text-base text-stone-700 font-serif leading-relaxed mb-8">
-            <p>
-              {lang === "en"
-                ? "Responsibility and reliability are not abstract virtues; they are the practical structural framework that determines whether your commitments can be trusted in work, personal relationships, and social life. Being dependable allows individuals to build enduring social capital, quiet anxiety, and create safe environments for those around them."
-                : "দায়িত্বশীলতা ও নির্ভরযোগ্যতা কেবল কোনো বিমূর্ত নৈতিক গুণ নয়; এগুলো হলো সেই ব্যবহারিক কাঠামো যা নির্ধারণ করে কর্মক্ষেত্রে, ব্যক্তিগত সম্পর্কে এবং সমাজে আপনার প্রতিশ্রুতি কতটা বিশ্বাসযোগ্য। নির্ভরযোগ্য মানুষ আশপাশে নিরাপত্তা তৈরি করেন এবং দীর্ঘমেয়াদী আস্থা অর্জন করেন।"}
-            </p>
-            <p>
-              {lang === "en"
-                ? "This 24-item assessment (RRS-24) maps your accountability across three interdependent dimensions: Personal Responsibility (your internal discipline and task follow-through), Moral Responsibility (your ethical consistency under private pressure), and Social Responsibility (your dependability toward the broader collective)."
-                : "এই ২৪-আইটেম বিশিষ্ট স্কেলটি (RRS-24) আপনার দায়বদ্ধতাকে তিনটি পরস্পর নির্ভরশীল ক্ষেত্রে পরিমাপ করে: ব্যক্তিগত দায়িত্বশীলতা (স্ব-শৃঙ্খলা ও কাজ সম্পন্ন করা), নৈতিক দায়িত্বশীলতা (চাপের মুখে সততা রক্ষা), এবং সামাজিক দায়িত্বশীলতা (পরিবার ও সমাজের কল্যাণে ভূমিকা)।"}
-            </p>
-          </div>
-
-          {/* Content Table Mapping: 7 Numbered Points */}
-          <div className="mb-8">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-3 pb-2 border-b border-stone-200">
-              {lang === "en"
-                ? "What this report gives you (7 Core Sections)"
-                : "এই প্রতিবেদনে আপনি যা পাবেন (৭টি প্রধান অংশ)"}
-            </h3>
-
-            <div className="overflow-x-auto border border-stone-200 rounded-xl shadow-xs">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead>
-                  <tr className="bg-[#B45309] text-white">
-                    <th className="py-2.5 px-3 w-12 text-center font-bold">#</th>
-                    <th className="py-2.5 px-4 font-bold">
-                      {lang === "en" ? "Analytical Section" : "অংশের নাম"}
-                    </th>
-                    <th className="py-2.5 px-4 font-bold">
-                      {lang === "en" ? "Practical Insight" : "ব্যবহারিক অন্তর্দৃষ্টি"}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 bg-white">
-                  {WHAT_THE_REPORT_GIVES_YOU.map((item, idx) => (
-                    <tr
-                      key={item.num}
-                      className={idx % 2 === 0 ? "bg-white" : "bg-stone-50/60"}
-                    >
-                      <td className="py-2.5 px-3 font-mono font-bold text-center text-[#B45309]">
-                        {item.num}
-                      </td>
-                      <td className="py-2.5 px-4 font-bold text-stone-900 whitespace-nowrap">
-                        {lang === "en" ? item.title_en : item.title_bn}
-                      </td>
-                      <td className="py-2.5 px-4 text-stone-600 font-serif leading-relaxed">
-                        {lang === "en" ? item.desc_en : item.desc_bn}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Two Styled Info / Disclaimer Boxes */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* "How to read this" (amber border) */}
-            <div className="p-5 rounded-xl bg-amber-50/60 border-l-4 border-amber-600 text-stone-800 text-xs sm:text-sm leading-relaxed shadow-xs">
-              <span className="font-bold text-amber-900 block mb-1">
-                {lang === "en" ? "How to read this" : "কীভাবে পড়বেন"}
-              </span>
-              <p className="font-serif italic text-stone-700">
-                {lang === "en"
-                  ? "Read this profile without defensiveness. No score defines you permanently. A lower number indicates an area where habits have not yet caught up with good intentions — nothing more."
-                  : "কোনো আত্মপক্ষ সমর্থন ছাড়া এই রিপোর্টটি পড়ুন। কোনো স্কোর আপনার চিরন্তন পরিচয় নয়। নিম্ন স্কোর কেবল নির্দেশ করে যেখানে শুভ ইচ্ছার সাথে এখনো সঠিক অভ্যাসের মেলবন্ধন ঘটেনি।"}
-              </p>
-            </div>
-
-            {/* "One honest word" (mirror metaphor, teal border) */}
-            <div className="p-5 rounded-xl bg-teal-50/60 border-l-4 border-teal-600 text-stone-800 text-xs sm:text-sm leading-relaxed shadow-xs">
-              <span className="font-bold text-teal-900 block mb-1">
-                {lang === "en" ? "One honest word (The Mirror)" : "একটি অকপট কথা (আয়নার উপমা)"}
-              </span>
-              <p className="font-serif italic text-stone-700">
-                {lang === "en"
-                  ? "This report functions like an honest mirror: it reflects where you stand today. It does not judge; it simply provides a calibrated baseline so you can choose where to step next."
-                  : "এই রিপোর্টটি একটি স্বচ্ছ আয়নার মতো: এটি দেখায় আজ আপনি কোথায় দাঁড়িয়ে আছেন। এটি কোনো রায় দেয় না, কেবল একটি পরিচ্ছন্ন ভিত্তি দেয় যাতে পরবর্তী পদক্ষেপ সচেতনভাবে নেওয়া যায়।"}
-              </p>
-            </div>
-          </div>
-        </section>
+        {!hideCover && (
+          <>
+            <RRS24CoverPage
+              language={lang}
+              participantName={candidateName}
+              reportId={reportNumber}
+              date={dateStr}
+              reference={reference}
+              isSample={!initialData}
+            />
+            <RRS24IntroPage language={lang} reportId={reportNumber} />
+          </>
+        )}
 
         {/* =========================================================================
             PAGE 3: VISUAL DASHBOARD ("2 Your Results at a Glance")
@@ -361,7 +169,7 @@ export default function RrsReportPage({
               level={lang === "en" ? PR.band.label_en : PR.band.label_bn}
               color="#1B4D3E"
               lang={lang}
-              subLabel={lang === "en" ? "Internal follow-through" : "ব্যক্তিগত কাজ সম্পন্ন করা"}
+              subLabel={lang === "en" ? "Internal follow through" : "ব্যক্তিগত কাজ সম্পন্ন করা"}
             />
 
             <HorizontalScoreBar
@@ -422,7 +230,7 @@ export default function RrsReportPage({
 
           <div className="mb-6">
             <span className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
-              {lang === "en" ? "3 In-Depth Analysis" : "৩ বিস্তারিত পর্যালোচনা"}
+              {lang === "en" ? "3 In Depth Analysis" : "৩ বিস্তারিত পর্যালোচনা"}
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-1 mb-2">
               {lang === "en"
@@ -563,7 +371,7 @@ export default function RrsReportPage({
 
           <div className="mb-6">
             <span className="text-xs font-bold uppercase tracking-widest text-[#B45309]">
-              {lang === "en" ? "3 In-Depth Analysis (Cont.)" : "৩ বিস্তারিত পর্যালোচনা (চলমান)"}
+              {lang === "en" ? "3 In Depth Analysis (Cont.)" : "৩ বিস্তারিত পর্যালোচনা (চলমান)"}
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-1 mb-2">
               {lang === "en"
@@ -809,7 +617,7 @@ export default function RrsReportPage({
               {lang === "en" ? "The Positive Reading:" : "ইতিবাচক দিক:"}
             </span>
             {lang === "en"
-              ? "Your profile reveals exceptional discipline and internal drive. Because you already possess high self-regulation (PR: 4.25), directing a fraction of that discipline outward toward social commitments is entirely within your existing capability."
+              ? "Your profile reveals exceptional discipline and internal drive. Because you already possess high self regulation (PR: 4.25), directing a fraction of that discipline outward toward social commitments is entirely within your existing capability."
               : "আপনার প্রোফাইল প্রমাণ করে যে আপনার তীব্র আত্ম-শৃঙ্খলা ও সংকল্প রয়েছে। যেহেতু ব্যক্তিগত কার্যক্ষমতা ইতোমধ্যে অত্যন্ত সুদৃঢ়, তাই এই সক্ষমতার একটি সামান্য অংশ সামাজিক কল্যাণে পরিচালিত করা আপনার সম্পূর্ণ নিয়ন্ত্রণে রয়েছে।"}
           </div>
         </section>
@@ -989,8 +797,8 @@ export default function RrsReportPage({
               </h3>
               <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
                 {lang === "en"
-                  ? "Contemporary behavioral science confirms that dependability is built upon executive self-regulation rather than innate genetics. The capacity to delay immediate impulses, tolerate cognitive friction, and fulfill commitments behaves like a muscular faculty: it strengthens with deliberate, repeated micro-practice."
-                  : "মনোবিজ্ঞান প্রমাণ করে যে দায়িত্বশীলতা কোনো জিনগত বৈশিষ্ট্য নয়, বরং মস্তিষ্কের আত্মনিয়ন্ত্রণ ক্ষমতার ফল। তাৎক্ষণিক তৃপ্তি ত্যাগ করে প্রতিশ্রুতি পূরণ করার সক্ষমতা একটি পেশির মতো — নিয়মিত ক্ষুদ্র অনুশীলনের মাধ্যমে এটি দিন দিন শক্তিশালী হয়।"}
+                  ? "Contemporary behavioral science confirms that dependability is built upon executive self regulation rather than innate genetics. The capacity to delay immediate impulses, tolerate cognitive friction, and fulfill commitments behaves like a muscular faculty: it strengthens with deliberate, repeated micro-practice."
+                  : "মনোবিজ্ঞান প্রমাণ করে যে দায়িত্বশীলতা কোনো জিনগত বৈশিষ্ট্য নয়, বরং মস্তিষ্কের আত্মনিয়ন্ত্রণ ক্ষমতার ফল। তাৎক্ষণিক তৃপ্তি ত্যাগ করে প্রতিশ্রুতি পূরণ করার সক্ষমতা একটি পেশির মতো, নিয়মিত ক্ষুদ্র অনুশীলনের মাধ্যমে এটি দিন দিন শক্তিশালী হয়।"}
               </p>
             </div>
 
@@ -1226,7 +1034,7 @@ export default function RrsReportPage({
             </strong>
             {lang === "en"
               ? "If you persistently feel that fulfilling basic personal or social expectations requires overwhelming emotional effort, this can reflect chronic fatigue or subtle burnout rather than a deficit in responsibility. Professional psychological consultation can help uncouple internal standards from exhaustion."
-              : "নিয়মিত দায়িত্ব পালন করতে গিয়ে যদি অতিরিক্ত মানসিক ক্লান্তি বা শূন্যতা অনুভূত হয়, তবে তা অবহেলার লক্ষণ নয় — বরং দীর্ঘস্থায়ী মানসিক চাপের ইঙ্গিত হতে পারে। একজন পেশাদার মনোবিজ্ঞানীর সাথে কথা বললে চাপমুক্তভাবে দায়িত্ব পালনের সুস্থ ভারসাম্য ফিরে পাওয়া সম্ভব।"}
+              : "নিয়মিত দায়িত্ব পালন করতে গিয়ে যদি অতিরিক্ত মানসিক ক্লান্তি বা শূন্যতা অনুভূত হয়, তবে তা অবহেলার লক্ষণ নয়, বরং দীর্ঘস্থায়ী মানসিক চাপের ইঙ্গিত হতে পারে। একজন পেশাদার মনোবিজ্ঞানীর সাথে কথা বললে চাপমুক্তভাবে দায়িত্ব পালনের সুস্থ ভারসাম্য ফিরে পাওয়া সম্ভব।"}
           </div>
 
           {/* Legal / Clinical Disclaimer & Author Copyright Credit */}

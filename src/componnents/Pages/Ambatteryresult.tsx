@@ -139,19 +139,19 @@ export default function AmBatteryResult() {
               Selection Report
             </h1>
             <span className="text-xs font-bold tracking-[0.2em] bg-[#EAEFF0] border border-[#C8D0C0] text-[#596573] px-4 py-2 uppercase rounded-sm">
-              PROVISIONAL — SAMPLE NORMING
+              PROVISIONAL: SAMPLE NORMING
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm md:text-base">
             <div className="text-[#596573] uppercase tracking-widest text-xs font-bold">Candidate: <br/>
-              <span className="text-black font-serif text-lg normal-case font-normal">{data.candidateInfo?.name || "—"}</span>
+              <span className="text-black font-serif text-lg normal-case font-normal">{data.candidateInfo?.name || "N/A"}</span>
             </div>
             <div className="text-[#596573] uppercase tracking-widest text-xs font-bold">Position: <br/>
-              <span className="text-black font-serif text-lg normal-case font-normal">{data.candidateInfo?.position || "—"}</span>
+              <span className="text-black font-serif text-lg normal-case font-normal">{data.candidateInfo?.position || "N/A"}</span>
             </div>
             <div className="text-[#596573] uppercase tracking-widest text-xs font-bold">Organisation: <br/>
-              <span className="text-black font-serif text-lg normal-case font-normal">{data.candidateInfo?.organisation || "—"}</span>
+              <span className="text-black font-serif text-lg normal-case font-normal">{data.candidateInfo?.organisation || "N/A"}</span>
             </div>
             <div className="text-[#596573] uppercase tracking-widest text-xs font-bold">Form: <br/>
               <span className="text-black font-serif text-lg normal-case font-normal">{data.assignedForm}</span>
@@ -162,14 +162,14 @@ export default function AmBatteryResult() {
           {r.needsManualReview && (
             <div className="mt-8 bg-red-50 border border-red-200 text-red-700 p-5 text-sm leading-relaxed flex items-start gap-3 rounded-sm">
               <span className="text-lg font-bold">⚠</span>
-              <span>Multiple validity checks failed — this report requires manual review before distribution to the hiring panel.</span>
+              <span>Multiple validity checks failed: this report requires manual review before distribution to the hiring panel.</span>
             </div>
           )}
 
           {r.convergenceFlag === "inconsistent" && (
             <div className="mt-4 bg-amber-50 border border-amber-200 text-amber-800 p-5 text-sm leading-relaxed flex items-start gap-3 rounded-sm">
               <span className="text-lg font-bold">⚠</span>
-              <span>Convergence check: Inconsistencies detected between honesty and conscientiousness scores — a structured interview is highly recommended.</span>
+              <span>Convergence check: Inconsistencies detected between honesty and conscientiousness scores: a structured interview is highly recommended.</span>
             </div>
           )}
 
@@ -250,8 +250,8 @@ export default function AmBatteryResult() {
             DISCLAIMER / FOOTER NOTE
             ========================================= */}
         <div className="bg-[#FAF7F2] border border-[#C8D0C0] p-6 text-sm text-[#596573] leading-relaxed tracking-wide rounded-sm">
-          <strong className="text-black">Disclaimer:</strong> This report is based on self-reported, situational-judgment, and reasoning data. 
-          It is a decision-support tool, not a sole determinant for hiring — and should be used alongside interviews and reference checks. 
+          <strong className="text-black">Disclaimer:</strong> This report is based on self reported, situational judgment, and reasoning data. 
+          It is a decision support tool, not a sole determinant for hiring, and should be used alongside interviews and reference checks. 
           Percentile bands are provisional (norm sample validation pending).
         </div>
 

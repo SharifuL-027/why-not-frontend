@@ -4,6 +4,7 @@ import RrsReportPage from "../RrsReport/RrsReportPage";
 import { fetchResult } from "../api/instruments";
 import { SAMPLE_RRS_DATA } from "../RrsReport/sampleData";
 import { RrsReportData } from "../RrsReport/types";
+import ReportCover from "../ReportCover";
 
 export default function StandaloneRrsReport() {
   const { responseId } = useParams<{ responseId?: string }>();
@@ -78,7 +79,8 @@ export default function StandaloneRrsReport() {
   }
 
   return (
-    <div className="w-full min-h-screen bg-[#F7F6F2]">
+    <ReportCover reportType="rrs" name={data?.metadata?.name} date={submittedDate || data?.metadata?.date} reportId={data?.metadata?.reportNumber} reference={data?.metadata?.reference}>
+      <div className="w-full min-h-screen bg-[#F7F6F2]">
       {/* Top breadcrumb for standalone navigation */}
       <div className="max-w-4xl mx-auto pt-4 px-4 sm:px-6 flex justify-between items-center text-xs print:hidden">
         <Link
@@ -98,6 +100,7 @@ export default function StandaloneRrsReport() {
         submittedDate={submittedDate}
         defaultLang="en"
       />
-    </div>
+      </div>
+    </ReportCover>
   );
 }
