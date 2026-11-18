@@ -13,7 +13,7 @@ const contactDetails = {
 const teamMembers = [
   {
     initials: "RS",
-    name: "Roksana Sultana, PhD",
+    name: "Roksana Sultana, PhD Researcher",
     title: "Founder & Lead Psychologist",
     expertise: "Psychologist · Art Therapist · Trainer . Artist",
     bio: "Pioneering a holistic approach to mental health, Dr. Sultana integrates rigorous clinical methodology with profound empathy, establishing a sanctuary where cognitive restructuring meets human dignity.",

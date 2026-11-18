@@ -278,10 +278,18 @@ export default function ImageQuizListPublic() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-slate-800 font-sans antialiased pb-28 pt-10 sm:pt-14 lg:pt-16">
-      {/* Background Ambience */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/40 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-40 left-0 w-[450px] h-[450px] bg-emerald-100/30 rounded-full blur-[140px] pointer-events-none" />
+    <div className="relative w-full min-h-screen flex flex-col bg-[#FAF7F2] overflow-hidden">
+      {/* Background */}
+      <div
+        className="absolute inset-0 z-0 opacity-15 pointer-events-none"
+        style={{
+          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752896/WhatsApp_Image_2026-09-28_at_11.03.35_AM_ca5ep5.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed",
+        }}
+      />
+      <div className="absolute inset-0 z-0 bg-linear-to-b from-[#FAF7F2]/95 via-[#FAF7F2]/85 to-[#FAF7F2] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Navigation Breadcrumb */}
