@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PolicyCheckbox, PolicyLink, TestDataNotice } from "../Legal/PolicyNotices";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { fetchAmBatteryQuiz, submitAmBatteryResponse } from "../api/amBatteryPublic";
@@ -118,7 +119,7 @@ export default function AmBatteryQuiz() {
   /* ---------- Consent + Candidate-info screen ---------- */
   if (stage === "consent") {
     const canStart =
-      (!config.consent?.required || consentAck) &&
+      consentAck && // Terms §7: consent before every assessment, always required
       candidateInfo.name.trim() &&
       candidateInfo.position.trim();
 
@@ -186,22 +187,17 @@ export default function AmBatteryQuiz() {
             </div>
           </div>
 
-          {config.consent?.required && (
-            <label className="flex items-start gap-3 text-sm text-[#596573] mb-8 cursor-pointer group">
-              <div className="relative flex items-center justify-center shrink-0 mt-0.5">
-                <input
-                  type="checkbox"
-                  checked={consentAck}
-                  onChange={(e) => setConsentAck(e.target.checked)}
-                  className="peer appearance-none w-5 h-5 border border-[#C8D0C0] bg-white checked:bg-[#C8D0C0] checked:border-[#C8D0C0] transition-colors cursor-pointer rounded-sm"
-                />
-                <svg className="absolute w-3 h-3 text-[#2C3338] opacity-0 peer-checked:opacity-100 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={3} d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
-              <span className="group-hover:text-[#2C3338] transition-colors font-light">I have read and understood the information above, and I voluntarily consent to participate.</span>
-            </label>
-          )}
+          <div className="mb-4">
+            <TestDataNotice kind="selection" />
+          </div>
+          <div className="mb-8">
+            <PolicyCheckbox id="am-consent" checked={consentAck} onChange={setConsentAck} required>
+              I am 18 or older, I know which organisation requested this assessment and why, I have read the information
+              above, and I voluntarily consent to take part under the <PolicyLink to="/terms#selection-recruitment">Terms of Service</PolicyLink>{" "}
+              and <PolicyLink to="/privacy#selection-recruitment">Privacy Policy</PolicyLink>. I understand I may decline.{" "}
+              <span className="text-red-500">*</span>
+            </PolicyCheckbox>
+          </div>
 
           <button
             disabled={!canStart}
@@ -245,6 +241,7 @@ export default function AmBatteryQuiz() {
         answers,
         candidateInfo,
         consentAck,
+        consentVersion: config.consent?.version,
       });
       navigate(`/selection/${slug}/result/${res.responseId}`);
     } catch (err: any) {

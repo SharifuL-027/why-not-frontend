@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ReportRetentionNote } from "../Legal/PolicyNotices";
 import { useParams } from "react-router-dom";
 import { fetchImageQuizResult } from "../api/imageQuizPublic";
 
@@ -430,6 +431,7 @@ export default function ImageQuizResult() {
                 * এই IQ স্কোর শুধুমাত্র এই পরীক্ষার উপর ভিত্তি করে একটি আনুমানিক মান। 
                 সম্পূর্ণ IQ নির্ধারণের জন্য একজন পেশাদার মনোবিজ্ঞানীর সাথে পরামর্শ করুন।
               </p>
+              <ReportRetentionNote lang="bn" className="mt-4" />
             </div>
 
           </div>

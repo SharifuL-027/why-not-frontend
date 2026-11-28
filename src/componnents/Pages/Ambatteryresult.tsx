@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ReportRetentionNote } from "../Legal/PolicyNotices";
 import { useParams } from "react-router-dom";
 import { fetchAmBatteryResult } from "../api/amBatteryPublic";
 import { AM_NARRATIVE_TEMPLATES } from "../ADMIN/AmBattery/Aminstrumentmeta";
@@ -254,6 +255,8 @@ export default function AmBatteryResult() {
           It is a decision support tool, not a sole determinant for hiring, and should be used alongside interviews and reference checks. 
           Percentile bands are provisional (norm sample validation pending).
         </div>
+
+        <ReportRetentionNote />
 
       </div>
     </div>

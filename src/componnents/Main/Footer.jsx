@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { BUSINESS } from '../../config/legal';
 
 const Footer = () => {
   return (
@@ -181,6 +182,29 @@ const Footer = () => {
             </div>
             
           </div>
+        </div>
+
+        {/* =========================================
+            BUSINESS DETAILS & EMERGENCY NOTICE
+            ========================================= */}
+        <div className="border-t border-[#EFECE5] py-6 relative z-10 space-y-3 text-xs sm:text-[13px] text-[#4A4A4A] leading-relaxed">
+          <p className="flex flex-wrap justify-center md:justify-start gap-x-2 gap-y-1 text-center md:text-left">
+            <span className="font-semibold text-[#222222]">{BUSINESS.name}</span>
+            <span className="text-[#D9CBBE]" aria-hidden>|</span>
+            <span>e-Trade Licence No. {BUSINESS.licence} ({BUSINESS.licenceIssuerShort})</span>
+            <span className="text-[#D9CBBE]" aria-hidden>|</span>
+            <span>{BUSINESS.addressShort}</span>
+            <span className="text-[#D9CBBE]" aria-hidden>|</span>
+            <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#A38771] transition-colors">{BUSINESS.email}</a>
+            <span className="text-[#D9CBBE]" aria-hidden>|</span>
+            <a href={BUSINESS.phoneHref} className="hover:text-[#A38771] transition-colors whitespace-nowrap">{BUSINESS.phone}</a>
+          </p>
+          <p
+            role="note"
+            className="text-center md:text-left text-[#7A3B1F] bg-[#FBF1EA] border border-[#F0DCCD] rounded-sm px-3 py-2 md:inline-block"
+          >
+            <strong>Not an emergency service.</strong> In immediate danger, call <strong>999</strong> (Child Helpline: <strong>1098</strong> | National Helpline: <strong>109</strong>).
+          </p>
         </div>
 
         {/* =========================================

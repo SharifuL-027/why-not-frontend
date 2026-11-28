@@ -35,6 +35,7 @@ export const submitAmBatteryResponse = async (
     answers: Record<string, string | number>;
     candidateInfo?: Record<string, any>;
     consentAck: boolean;
+    consentVersion?: string;
   }
 ) => {
   const res = unwrap(await amPublicAxios.post(`/am-battery/${slug}/submit`, payload));

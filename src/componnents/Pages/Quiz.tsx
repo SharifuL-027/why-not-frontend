@@ -3,6 +3,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { QuizInstrument } from "../types/instrument";
 import { fetchQuizConfig, submitAnswers } from "../api/instruments";
+import { PolicyCheckbox, PolicyLink, ResearchConsentLabel, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
+import { CONSENT_STATEMENT_VERSION, isResearchEligible } from "../../config/legal";
 import AssessmentCoverPage from "../AssessmentCoverPage";
 import AssessmentAboutPage from "../AssessmentAboutPage";
 
@@ -206,6 +208,8 @@ export default function Quiz() {
   // Intake / Consent / Payment States
   const [hasStarted, setHasStarted] = useState(false);
   const [consentChecked, setConsentChecked] = useState(false);
+  // Privacy Policy §10: separate, optional, never pre-ticked
+  const [researchConsent, setResearchConsent] = useState(false);
   const [paymentAcknowledged, setPaymentAcknowledged] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("bKash");
 
@@ -242,17 +246,183 @@ export default function Quiz() {
   const testFee = instrument?.price ?? 0;
 
   const isMcrrs = instrument?.scoringType === "mcrrs_triage";
+  const isCfi  = slug === "cfi-bd";
+  const isPcs  = slug === "pcs-bd";
+  const researchEligible = isResearchEligible(slug, instrument?.data);
   const careItems = isMcrrs ? instrument?.data?.careModule?.items || [] : [];
   const careAllAnswered = careItems.every((c: any) => careAnswers[c.id] !== undefined);
 
-  // Validation
+  // Validation — per-instrument
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(participantInfo.email.trim());
-  const isDemographicInfoValid =
-    participantInfo.age !== "" &&
-    participantInfo.gender !== "" &&
-    participantInfo.studyStatus !== "";
+  const isDemographicInfoValid = isCfi
+    ? participantInfo.name !== "" && participantInfo.age !== "" && participantInfo.gender !== "" && participantInfo.studyStatus !== ""
+    : isPcs
+    ? participantInfo.name !== "" &&
+      (participantInfo.extra?.parental_role || "") !== "" &&
+      (participantInfo.extra?.edu_qual || "") !== "" &&
+      (participantInfo.extra?.num_children || "") !== "" &&
+      (participantInfo.extra?.age_range_children || "") !== ""
+    : isMcrrs
+    ? participantInfo.name !== "" &&
+      (participantInfo.extra?.family_role || "") !== "" &&
+      (participantInfo.extra?.edu_qual || "") !== "" &&
+      (participantInfo.extra?.duration_band || "") !== ""
+    : participantInfo.age !== "" && participantInfo.gender !== "" && participantInfo.studyStatus !== "";
   const canStartAssessment =
     consentChecked && isEmailValid && isDemographicInfoValid && paymentAcknowledged;
+
+  // ---------------------------------------------------------------------
+  // Intake fields, in the order required for each instrument
+  // ---------------------------------------------------------------------
+  type Opt = { value: string; en: string; bn: string };
+  type IntakeField = {
+    key: string;
+    extra?: boolean; // stored under participantInfo.extra
+    label: { en: string; bn: string };
+    required?: boolean;
+    kind: "text" | "email" | "select";
+    options?: Opt[];
+    placeholder?: { en: string; bn: string };
+    help?: { en: string; bn: string };
+    wide?: boolean;
+    mirror?: string; // also copy the value to extra[mirror] (used by the cover page)
+  };
+
+  const yrs = (v: string, bnLabel: string): Opt => ({ value: v, en: `${v.replace("-", "–")} years`, bn: `${bnLabel} বছর` });
+  const AGE_OPTS: Opt[] = [
+    yrs("18-24", "১৮–২৪"), yrs("25-29", "২৫–২৯"), yrs("30-34", "৩০–৩৪"),
+    yrs("35-39", "৩৫–৩৯"), yrs("40-49", "৪০–৪৯"), { value: "50+", en: "50+ years", bn: "৫০+ বছর" },
+  ];
+  const GENDER_OPTS: Opt[] = [
+    { value: "Female", en: "Female", bn: "নারী" },
+    { value: "Male", en: "Male", bn: "পুরুষ" },
+    { value: "Non-binary / Other", en: "Other", bn: "অন্যান্য" },
+    { value: "Prefer not to say", en: "Prefer not to say", bn: "বলতে অনিচ্ছুক" },
+  ];
+  const STUDY_OPTS: Opt[] = [
+    { value: "HSC or A Level completed", en: "HSC or A Level completed", bn: "এইচএসসি বা এ লেভেল শেষ করেছি" },
+    { value: "Currently studying at university", en: "Currently studying at university", bn: "বর্তমানে বিশ্ববিদ্যালয়ে অধ্যয়নরত" },
+    { value: "Bachelor's degree completed", en: "Bachelor's degree completed", bn: "স্নাতক শেষ করেছি" },
+    { value: "Master's degree completed", en: "Master's degree completed", bn: "স্নাতকোত্তর শেষ করেছি" },
+  ];
+  const EDU_OPTS: Opt[] = [
+    { value: "SSC or below", en: "SSC or below", bn: "এসএসসি বা তার নিচে" },
+    { value: "HSC", en: "HSC or equivalent", bn: "এইচএসসি বা সমমান" },
+    { value: "Diploma", en: "Diploma", bn: "ডিপ্লোমা" },
+    { value: "Bachelor's degree", en: "Bachelor's degree", bn: "স্নাতক" },
+    { value: "Master's degree or above", en: "Master's degree or above", bn: "স্নাতকোত্তর বা তদূর্ধ্ব" },
+  ];
+  const kids = (from: number): Opt[] =>
+    ["0", "1", "2", "3", "4", "5 or more"].slice(from).map((v) => ({
+      value: v,
+      en: v,
+      bn: v === "5 or more" ? "৫ বা তার বেশি" : "০১২৩৪"[Number(v)],
+    }));
+  const DURATION_OPTS: Opt[] = [
+    { value: "Under 1 year", en: "Under 1 year", bn: "১ বছরের কম" },
+    { value: "1-3 years", en: "1–3 years", bn: "১–৩ বছর" },
+    { value: "3-5 years", en: "3–5 years", bn: "৩–৫ বছর" },
+    { value: "5-10 years", en: "5–10 years", bn: "৫–১০ বছর" },
+    { value: "10+ years", en: "10+ years", bn: "১০+ বছর" },
+  ];
+
+  const F = {
+    name: { key: "name", label: { en: "Full Name", bn: "পুরো নাম" }, required: true, kind: "text",
+      placeholder: { en: "Enter your name...", bn: "আপনার নাম লিখুন..." } } as IntakeField,
+    age: { key: "age", label: { en: "Age Range", bn: "বয়সসীমা" }, required: true, kind: "select", options: AGE_OPTS } as IntakeField,
+    gender: (required: boolean) => ({ key: "gender", label: { en: "Gender", bn: "লিঙ্গ" }, required, kind: "select", options: GENDER_OPTS }) as IntakeField,
+    email: { key: "email", label: { en: "Email Address", bn: "ইমেইল ঠিকানা" }, required: true, kind: "email", wide: true,
+      placeholder: { en: "e.g. participant@example.com", bn: "যেমন: example@gmail.com" },
+      help: { en: "Your assessment report will be delivered securely to this email.", bn: "আপনার মূল্যায়নের পূর্ণাঙ্গ রিপোর্ট এই ঠিকানায় পাঠানো হবে।" } } as IntakeField,
+    study: { key: "studyStatus", label: { en: "Current study status", bn: "বর্তমান পড়াশোনার অবস্থা" }, required: true, kind: "select", options: STUDY_OPTS, wide: true } as IntakeField,
+    institution: { key: "institution", label: { en: "Institution / College (Optional)", bn: "প্রতিষ্ঠান / কলেজ (ঐচ্ছিক)" }, kind: "text",
+      placeholder: { en: "Optional", bn: "ঐচ্ছিক" } } as IntakeField,
+    referenceOne: { key: "referralOrganisation", label: { en: "Reference Name / Organisation (Optional)", bn: "রেফারেন্সের নাম / প্রতিষ্ঠান (ঐচ্ছিক)" }, kind: "text",
+      placeholder: { en: "If applicable", bn: "প্রযোজ্য হলে লিখুন" } } as IntakeField,
+    referralSource: { key: "referral", label: { en: "Reference", bn: "রেফারেন্স" }, kind: "select", options: [
+      { value: "Friend or family", en: "Friend or family", bn: "বন্ধু বা পরিবার" },
+      { value: "Educational institution", en: "Educational institution", bn: "শিক্ষা প্রতিষ্ঠান" },
+      { value: "Organisation", en: "Organisation", bn: "প্রতিষ্ঠান" },
+      { value: "Social media", en: "Social media", bn: "সামাজিক যোগাযোগমাধ্যম" },
+      { value: "Other", en: "Other", bn: "অন্যান্য" },
+    ] } as IntakeField,
+    referralOrg: { key: "referralOrganisation", label: { en: "Referring organisation", bn: "রেফার করা প্রতিষ্ঠান" }, kind: "text",
+      placeholder: { en: "If applicable", bn: "প্রযোজ্য হলে লিখুন" } } as IntakeField,
+  };
+
+  const intakeFields: IntakeField[] = isCfi
+    ? [F.name, F.age, F.gender(true), F.email, F.study, F.institution, F.referenceOne]
+    : isPcs
+    ? [
+        F.name,
+        { key: "parental_role", extra: true, mirror: "role", label: { en: "Parental role", bn: "অভিভাবকের ভূমিকা" }, required: true, kind: "select",
+          options: [{ value: "Father", en: "Father", bn: "বাবা" }, { value: "Mother", en: "Mother", bn: "মা" }] },
+        { key: "edu_qual", extra: true, label: { en: "Parent's Educational Qualification", bn: "অভিভাবকের শিক্ষাগত যোগ্যতা" }, required: true, kind: "select", options: EDU_OPTS },
+        { key: "num_children", extra: true, mirror: "children", label: { en: "Number of children", bn: "সন্তান সংখ্যা" }, required: true, kind: "select", options: kids(1) },
+        { key: "age_range_children", extra: true, label: { en: "Age Range of children", bn: "সন্তানদের বয়সসীমা" }, required: true, kind: "text",
+          placeholder: { en: "e.g. 7, 12, 15", bn: "যেমন: ৭, ১২, ১৫" } },
+        F.email,
+        F.referenceOne,
+      ]
+    : isMcrrs
+    ? [
+        F.name,
+        { key: "family_role", extra: true, mirror: "role", label: { en: "Family role", bn: "পারিবারিক ভূমিকা" }, required: true, kind: "select",
+          options: [{ value: "Husband", en: "Husband", bn: "স্বামী" }, { value: "Wife", en: "Wife", bn: "স্ত্রী" }] },
+        { key: "edu_qual", extra: true, label: { en: "Educational Qualification", bn: "শিক্ষাগত যোগ্যতা" }, required: true, kind: "select", options: EDU_OPTS },
+        { key: "num_children", extra: true, mirror: "children", label: { en: "Number of children (Optional)", bn: "সন্তান সংখ্যা (ঐচ্ছিক)" }, kind: "select", options: kids(0) },
+        { key: "duration_band", extra: true, label: { en: "Relationship Duration", bn: "সম্পর্কের স্থিতিকাল" }, required: true, kind: "select", options: DURATION_OPTS },
+        F.email,
+        F.referenceOne,
+      ]
+    : // Frustration (FADSS) and Responsibility (RRS-24): no Institution/College field
+      [F.email, F.name, F.age, F.gender(false), F.study, F.referralSource, F.referralOrg];
+
+  const getFieldValue = (f: IntakeField): string =>
+    (f.extra ? participantInfo.extra?.[f.key] : (participantInfo as any)[f.key]) ?? "";
+
+  const setFieldValue = (f: IntakeField, val: string) =>
+    setParticipantInfo((prev) =>
+      f.extra
+        ? { ...prev, extra: { ...prev.extra, [f.key]: val, ...(f.mirror ? { [f.mirror]: val } : {}) } }
+        : { ...prev, [f.key]: val }
+    );
+
+  const inputCls =
+    "w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors";
+
+  const renderIntakeField = (f: IntakeField, index: number) => {
+    const id = `p_${f.key}`;
+    const value = getFieldValue(f);
+    return (
+      <div key={`${f.key}-${index}`} className={f.wide ? "sm:col-span-2" : undefined}>
+        <label htmlFor={id} className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
+          {index + 1}. {f.label[lang]} {f.required && <span className="text-red-500">*</span>}
+        </label>
+        {f.kind === "select" ? (
+          <select id={id} value={value} required={f.required} onChange={(e) => setFieldValue(f, e.target.value)} className={`${inputCls} cursor-pointer`}>
+            <option value="">{lang === "en" ? "Select one" : "একটি নির্বাচন করুন"}</option>
+            {f.options!.map((o) => (
+              <option key={o.value} value={o.value}>{o[lang]}</option>
+            ))}
+          </select>
+        ) : (
+          <input
+            id={id}
+            name={f.key}
+            type={f.kind}
+            autoComplete={f.key === "email" ? "email" : f.key === "name" ? "name" : undefined}
+            required={f.required}
+            value={value}
+            onChange={(e) => setFieldValue(f, e.target.value)}
+            placeholder={f.placeholder?.[lang]}
+            className={inputCls}
+          />
+        )}
+        {f.help && <p className="text-[11px] text-[#7A8691] mt-1">{f.help[lang]}</p>}
+      </div>
+    );
+  };
 
   const selectAnswer = (value: any) => {
     const q = questions[cursor];
@@ -284,8 +454,9 @@ export default function Quiz() {
         slug!,
         finalAnswers,
         consentChecked,
-        instrument?.data?.consent?.version || "v1",
-        payloadPersonalInfo
+        instrument?.data?.consent?.version || CONSENT_STATEMENT_VERSION,
+        payloadPersonalInfo,
+        { researchConsent: researchEligible && researchConsent }
       );
 
       setSubmitting(false);
@@ -447,6 +618,9 @@ export default function Quiz() {
               <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#A38771] mb-3 flex items-center gap-2">
                 <span>01</span> {lang === "en" ? "CONSENT OF THE PARTICIPANT" : "অংশগ্রহণকারীর সম্মতি (CONSENT)"}
               </h2>
+              <div className="mb-4">
+                <TestDataNotice lang={lang} />
+              </div>
               <div className="max-h-80 overflow-y-auto rounded-xl border border-[#EAEFF0] bg-white p-4 text-xs sm:text-sm text-[#596573] leading-7 mb-5 space-y-3">
                 {lang === "en" ? (
                   <>
@@ -469,21 +643,19 @@ export default function Quiz() {
                 )}
               </div>
 
-              {/* Mandatory Consent Checkbox */}
-              <label className="flex items-start gap-3.5 cursor-pointer select-none group bg-white border border-[#EAEFF0] p-4 rounded-sm hover:border-[#A38771] transition-colors">
-                <input
-                  type="checkbox"
-                  id="consentCheckbox"
-                  checked={consentChecked}
-                  onChange={(e) => setConsentChecked(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 text-[#A38771] rounded border-gray-300 focus:ring-[#A38771] cursor-pointer"
-                />
-                <span className="text-xs sm:text-sm text-[#2C3338] font-medium leading-snug">
-                  {lang === "en"
-                    ? "I am 18 or older (or the participant’s parent/guardian), and I have read and agree to the above."
-                    : "আমি নিশ্চিত করছি যে আমার বয়স ১৮ বছর বা তার বেশি (অথবা অভিভাবকের সম্মতিসহ অংশগ্রহণ করছি), এবং আমি উপরের শর্তাবলীর সাথে একমত।"}
-                </span>
-              </label>
+              {/* Mandatory Consent Checkbox (never pre-ticked) */}
+              <PolicyCheckbox id="consentCheckbox" checked={consentChecked} onChange={setConsentChecked} required>
+                <TestConsentLabel lang={lang} />
+              </PolicyCheckbox>
+
+              {/* Optional anonymous research consent (separate, unticked) */}
+              {researchEligible && (
+                <div className="mt-3">
+                  <PolicyCheckbox id="researchConsentCheckbox" checked={researchConsent} onChange={setResearchConsent}>
+                    <ResearchConsentLabel lang={lang} />
+                  </PolicyCheckbox>
+                </div>
+              )}
             </div>
 
             {/* 2. INFORMATION OF THE PARTICIPANT */}
@@ -498,193 +670,7 @@ export default function Quiz() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* Institution Field */}
-                <div>
-                  <label htmlFor="p_institution" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                    {lang === "en" ? "Institution / College" : "প্রতিষ্ঠান / কলেজ"}
-                  </label>
-                  <input
-                    id="p_institution"
-                    type="text"
-                    value={participantInfo.institution}
-                    onChange={(e) => setParticipantInfo((prev) => ({ ...prev, institution: e.target.value }))}
-                    placeholder={lang === "en" ? "Optional" : "ঐচ্ছিক"}
-                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors"
-                  />
-                </div>
-
-                {/* Email Field */}
-                <div className="sm:col-span-2">
-                  <label htmlFor="p_email" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                    1. {lang === "en" ? "Email Address" : "ইমেইল ঠিকানা"} <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    id="p_email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={participantInfo.email}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setParticipantInfo((prev) => ({ ...prev, email: val }));
-                    }}
-                    placeholder={lang === "en" ? "e.g. participant@example.com" : "যেমন: example@gmail.com"}
-                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors"
-                  />
-                  <p className="text-[11px] text-[#7A8691] mt-1">
-                    {lang === "en"
-                      ? "Your assessment report will be delivered securely to this email."
-                      : "আপনার মূল্যায়নের পূর্ণাঙ্গ রিপোর্ট এই ঠিকানায় পাঠানো হবে।"}
-                  </p>
-                </div>
-
-                {/* Full Name Field */}
-                <div>
-                  <label htmlFor="p_name" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                    2. {lang === "en" ? "Full Name" : "পুরো নাম"} <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    id="p_name"
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    value={participantInfo.name}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setParticipantInfo((prev) => ({ ...prev, name: val }));
-                    }}
-                    placeholder={lang === "en" ? "Enter your name..." : "আপনার নাম লিখুন..."}
-                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors"
-                  />
-                </div>
-
-                {/* Age Range */}
-                <div>
-                  <label htmlFor="p_age" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                    3. {lang === "en" ? "Age Range" : "বয়সসীমা"} <span className="text-red-500">*</span>
-                  </label>
-                  <select
-                    id="p_age"
-                    name="age"
-                    value={participantInfo.age}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setParticipantInfo((prev) => ({ ...prev, age: val }));
-                    }}
-                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors cursor-pointer"
-                  >
-                    <option value="">{lang === "en" ? "Select your age" : "বয়স নির্বাচন করুন"}</option>
-                    <option value="18-24">18–24 {lang === "en" ? "years" : "বছর"}</option>
-                    <option value="25-29">25–29 {lang === "en" ? "years" : "বছর"}</option>
-                    <option value="30-34">30–34 {lang === "en" ? "years" : "বছর"}</option>
-                    <option value="35-39">35–39 {lang === "en" ? "years" : "বছর"}</option>
-                    <option value="40-49">40–49 {lang === "en" ? "years" : "বছর"}</option>
-                    <option value="50+">50+ {lang === "en" ? "years" : "বছর"}</option>
-                  </select>
-                </div>
-
-                {/* Gender */}
-                <div>
-                  <label htmlFor="p_gender" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                    4. {lang === "en" ? "Gender" : "লিঙ্গ"}
-                  </label>
-                  <select
-                    id="p_gender"
-                    name="gender"
-                    value={participantInfo.gender}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setParticipantInfo((prev) => ({ ...prev, gender: val }));
-                    }}
-                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors cursor-pointer"
-                  >
-                    <option value="">{lang === "en" ? "Select your gender" : "লিঙ্গ নির্বাচন করুন"}</option>
-                    <option value="Female">{lang === "en" ? "Female" : "নারী"}</option>
-                    <option value="Male">{lang === "en" ? "Male" : "পুরুষ"}</option>
-                    <option value="Non-binary / Other">{lang === "en" ? "Other" : "অন্যান্য"}</option>
-                    <option value="Prefer not to say">{lang === "en" ? "Prefer not to say" : "বলতে অনিচ্ছুক"}</option>
-                  </select>
-                </div>
-
-                {/* Study status */}
-                <div className="sm:col-span-2">
-                  <label htmlFor="p_study" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                    5. {lang === "en" ? "Current study status" : "বর্তমান পড়াশোনার অবস্থা"} <span className="text-red-500">*</span>
-                  </label>
-                  <select
-                    id="p_study"
-                    value={participantInfo.studyStatus}
-                    onChange={(e) => setParticipantInfo((prev) => ({ ...prev, studyStatus: e.target.value }))}
-                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors cursor-pointer"
-                  >
-                    <option value="">{lang === "en" ? "Select one" : "একটি নির্বাচন করুন"}</option>
-                    <option value="HSC or A Level completed">{lang === "en" ? "HSC or A Level completed" : "এইচএসসি বা এ লেভেল শেষ করেছি"}</option>
-                    <option value="Currently studying at university">{lang === "en" ? "Currently studying at university" : "বর্তমানে বিশ্ববিদ্যালয়ে অধ্যয়নরত"}</option>
-                    <option value="Bachelor's degree completed">{lang === "en" ? "Bachelor's degree completed" : "স্নাতক শেষ করেছি"}</option>
-                    <option value="Master's degree completed">{lang === "en" ? "Master's degree completed" : "স্নাতকোত্তর শেষ করেছি"}</option>
-                  </select>
-                </div>
-
-                {/* Referral */}
-                <div>
-                  <label htmlFor="p_referral" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                    {lang === "en" ? "Reference" : "রেফারেন্স"}
-                  </label>
-                  <select
-                    id="p_referral"
-                    value={participantInfo.referral}
-                    onChange={(e) => setParticipantInfo((prev) => ({ ...prev, referral: e.target.value }))}
-                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors cursor-pointer"
-                  >
-                    <option value="">{lang === "en" ? "Select an option" : "একটি নির্বাচন করুন"}</option>
-                    <option value="Friend or family">{lang === "en" ? "Friend or family" : "বন্ধু বা পরিবার"}</option>
-                    <option value="Educational institution">{lang === "en" ? "Educational institution" : "শিক্ষা প্রতিষ্ঠান"}</option>
-                    <option value="Organisation">{lang === "en" ? "Organisation" : "প্রতিষ্ঠান"}</option>
-                    <option value="Social media">{lang === "en" ? "Social media" : "সামাজিক যোগাযোগমাধ্যম"}</option>
-                    <option value="Other">{lang === "en" ? "Other" : "অন্যান্য"}</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="p_referral_org" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                    {lang === "en" ? "Referring organisation" : "রেফার করা প্রতিষ্ঠান"}
-                  </label>
-                  <input
-                    id="p_referral_org"
-                    type="text"
-                    value={participantInfo.referralOrganisation}
-                    onChange={(e) => setParticipantInfo((prev) => ({ ...prev, referralOrganisation: e.target.value }))}
-                    placeholder={lang === "en" ? "If applicable" : "প্রযোজ্য হলে লিখুন"}
-                    className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors"
-                  />
-                </div>
-
-                {/* Test-specific Demographic Helper if present */}
-                {isMcrrs && (
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                      5. {lang === "en" ? "Relationship Duration" : "সম্পর্কের স্থিতিকাল"}
-                    </label>
-                    <select
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setParticipantInfo((prev) => ({
-                          ...prev,
-                          extra: { ...prev.extra, duration_band: val },
-                        }));
-                      }}
-                      defaultValue="1-3 years"
-                      className="w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors cursor-pointer"
-                    >
-                      <option value="Under 1 year">{lang === "en" ? "Under 1 year" : "১ বছরের কম"}</option>
-                      <option value="1-3 years">{lang === "en" ? "1–3 years" : "১–৩ বছর"}</option>
-                      <option value="3-5 years">{lang === "en" ? "3–5 years" : "৩–৫ বছর"}</option>
-                      <option value="5-10 years">{lang === "en" ? "5–10 years" : "৫–১০ বছর"}</option>
-                      <option value="10+ years">{lang === "en" ? "10+ years" : "১০+ বছর"}</option>
-                    </select>
-                  </div>
-                )}
+                {intakeFields.map(renderIntakeField)}
               </div>
             </div>
 
@@ -706,8 +692,15 @@ export default function Quiz() {
               {/* Exact user requested notice in English and Bengali */}
               <p className="text-xs sm:text-sm text-[#596573] leading-relaxed mb-5 bg-white p-4 border border-[#EAEFF0] rounded-sm border-l-3 border-l-[#A38771]">
                 {lang === "en"
-                  ? `Fee: ৳${testFee}. Refundable only if the assessment has not been started. Payment records are kept separately as required by law. See Refund Policy.`
-                  : `ফি: ৳${testFee}। মূল্যায়ন শুরু না হওয়া পর্যন্ত রিফান্ডযোগ্য। আইন অনুযায়ী পেমেন্ট রেকর্ড আলাদাভাবে সংরক্ষিত থাকে। রিফান্ড নীতিমালা দেখুন।`}
+                  ? <>Fee: ৳{testFee}. Refundable only if the assessment has not been started. Payment records are kept separately as required by law. See <PolicyLink to="/refunds">Refund Policy</PolicyLink>.</>
+                  : <>ফি: ৳{testFee}। মূল্যায়ন শুরু না হওয়া পর্যন্ত রিফান্ডযোগ্য। আইন অনুযায়ী পেমেন্ট রেকর্ড আলাদাভাবে সংরক্ষিত থাকে। <PolicyLink to="/refunds">রিফান্ড নীতিমালা</PolicyLink> দেখুন।</>}
+                {testFee > 0 && (
+                  <span className="block mt-2 text-xs text-[#7A8691]">
+                    {lang === "en"
+                      ? "Price in BDT, VAT included unless stated otherwise. Online payments are processed securely by SSLCOMMERZ; we never see or store your card number, PIN, OTP or wallet password."
+                      : "মূল্য বাংলাদেশি টাকায় (BDT), অন্যথা উল্লেখ না থাকলে ভ্যাটসহ। অনলাইন পেমেন্ট SSLCOMMERZ এর মাধ্যমে নিরাপদে সম্পন্ন হয়; আমরা কখনো আপনার কার্ড নম্বর, PIN, OTP বা ওয়ালেট পাসওয়ার্ড দেখি বা সংরক্ষণ করি না।"}
+                  </span>
+                )}
               </p>
 
               {testFee > 0 && (
@@ -755,8 +748,8 @@ export default function Quiz() {
             {!canStartAssessment && (
               <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-sm">
                 {lang === "en"
-                  ? "Please check consent, enter a valid email, select your age, gender and study status, and acknowledge the fee terms to begin."
-                  : "অনুগ্রহ করে সম্মতি দিন, সঠিক ইমেইল দিন, বয়স, লিঙ্গ ও পড়াশোনার অবস্থা নির্বাচন করুন এবং ফি-এর শর্তাবলীতে সম্মতি দিন।"}
+                  ? "Please give consent, complete every field marked *, enter a valid email, and acknowledge the fee terms to begin."
+                  : "অনুগ্রহ করে সম্মতি দিন, * চিহ্নিত সব ঘর পূরণ করুন, সঠিক ইমেইল দিন এবং ফি-এর শর্তাবলীতে সম্মতি দিন।"}
               </p>
             )}
 
@@ -898,7 +891,7 @@ export default function Quiz() {
 
             {/* Likert 5 Scales */}
             {q?.scale === "likert5" && (
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2">
                 <div className="flex gap-2 sm:gap-3">
                   {[1, 2, 3, 4, 5].map((v) => (
                     <button
@@ -915,9 +908,13 @@ export default function Quiz() {
                     </button>
                   ))}
                 </div>
-                <div className="flex justify-between text-[11px] uppercase tracking-wider text-[#7A8691] font-semibold px-1">
-                  <span>{SCALE_LABELS.likert5[lang][0]}</span>
-                  <span>{SCALE_LABELS.likert5[lang][4]}</span>
+                {/* Labels under every button */}
+                <div className="flex gap-2 sm:gap-3">
+                  {SCALE_LABELS.likert5[lang].map((label, i) => (
+                    <div key={i} className="flex-1 text-center text-[10px] sm:text-[11px] text-[#7A8691] font-medium leading-tight px-0.5">
+                      {label}
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -945,7 +942,7 @@ export default function Quiz() {
 
             {/* Likert 5 Zero (PCS-BD: 0 to 4) */}
             {q?.scale === "likert5zero" && (
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2">
                 <div className="flex gap-2 sm:gap-3">
                   {[0, 1, 2, 3, 4].map((v) => (
                     <button
@@ -962,9 +959,13 @@ export default function Quiz() {
                     </button>
                   ))}
                 </div>
-                <div className="flex justify-between text-[11px] uppercase tracking-wider text-[#7A8691] font-semibold px-1">
-                  <span>{SCALE_LABELS.likert5zero[lang][0]}</span>
-                  <span>{SCALE_LABELS.likert5zero[lang][4]}</span>
+                {/* Labels under every button */}
+                <div className="flex gap-2 sm:gap-3">
+                  {SCALE_LABELS.likert5zero[lang].map((label, i) => (
+                    <div key={i} className="flex-1 text-center text-[10px] sm:text-[11px] text-[#7A8691] font-medium leading-tight px-0.5">
+                      {label}
+                    </div>
+                  ))}
                 </div>
               </div>
             )}

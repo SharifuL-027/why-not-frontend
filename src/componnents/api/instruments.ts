@@ -30,13 +30,16 @@ export async function submitAnswers(
   answers: Record<string, any>,
   consentAck?: boolean,
   consentVersion?: string,
-  personalInfo?: Record<string, any>
+  personalInfo?: Record<string, any>,
+  extra?: { researchConsent?: boolean; parentGuardianName?: string }
 ): Promise<SubmitResponseResult> {
   const res = await api.post(`/instruments/${slug}/submit`, {
     answers,
     consentAck,
     consentVersion,
     personalInfo,
+    researchConsent: !!extra?.researchConsent,
+    parentGuardianName: extra?.parentGuardianName,
   });
   return res.data;
 }

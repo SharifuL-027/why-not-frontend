@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { BookingConsentLabel, BookingSummary, PolicyCheckbox } from "../Legal/PolicyNotices";
+import { createBooking } from "../api/bookings";
 import { motion } from "framer-motion";
 
 export default function OnlineCounselling() {
@@ -13,6 +15,7 @@ export default function OnlineCounselling() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [bookingConsent, setBookingConsent] = useState(false);
 
   // Toggle helpers for multi-select arrays
   const toggleArrayItem = (key: "days" | "times" | "language", value: string) => {
@@ -26,15 +29,29 @@ export default function OnlineCounselling() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitError, setSubmitError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!bookingConsent) return;
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError("");
+    try {
+      await createBooking({
+        serviceType: "counselling",
+        ...formData,
+        specialist: formData.specialist || undefined,
+        consentAck: bookingConsent,
+      });
       setSubmitted(true);
       setFormData({ name: "", phone: "", specialist: "", concern: "", days: [], times: [], language: [] });
-      setTimeout(() => setSubmitted(false), 5000);
-    }, 2000);
+      setBookingConsent(false);
+      setTimeout(() => setSubmitted(false), 6000);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : "Could not send your request. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const scrollToForm = (expertName?: string) => {
@@ -106,31 +123,31 @@ export default function OnlineCounselling() {
 
   return (
     <div className="relative w-full min-h-screen bg-[#F9F6F0] overflow-hidden flex flex-col pt-40 md:pt-34 pb-24 px-4 sm:px-6">
-      
+
       {/* =======================================================
           WHOLE PAGE PARALLAX BACKGROUND IMAGE & GRADIENT OVERLAY
           ======================================================= */}
       {/* Fixed zooming issue using backgroundSize: '100% auto' and top alignment. 
           Applied a heavy Ivory overlay (90%) to match the "pale version" instruction. */}
-      <div 
-  className="absolute inset-0 z-5 opacity-30 pointer-events-none"
-  style={{
-    backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752896/WhatsApp_Image_2026-09-28_at_11.47.36_AM_nqgpjn.jpg')",
-    backgroundSize: 'cover', /* '100% auto' এর বদলে 'cover' করা হয়েছে */
-    backgroundPosition: 'center', /* 'top center' এর বদলে 'center' করা হয়েছে */
-    backgroundRepeat: 'no-repeat',
-    backgroundAttachment: 'fixed', 
-  }}
-/>
+      <div
+        className="absolute inset-0 z-5 opacity-30 pointer-events-none"
+        style={{
+          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752896/WhatsApp_Image_2026-09-28_at_11.47.36_AM_nqgpjn.jpg')",
+          backgroundSize: 'cover', /* '100% auto' এর বদলে 'cover' করা হয়েছে */
+          backgroundPosition: 'center', /* 'top center' এর বদলে 'center' করা হয়েছে */
+          backgroundRepeat: 'no-repeat',
+          backgroundAttachment: 'fixed',
+        }}
+      />
       {/* Heavy Ivory Overlay to mute the background image */}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#F9F6F0]/95 via-[#F9F6F0]/90 to-[#F9F6F0] pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-5xl mx-auto flex-1">
-        
+
         {/* =========================================
-            HERO SECTION
+            HERO SECTION op
             ========================================= */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -157,10 +174,10 @@ export default function OnlineCounselling() {
           <div className="flex items-center gap-3 mb-10 border-b border-[#EFECE5] pb-4">
             <h2 className="text-3xl font-serif text-[#222222] tracking-wide">Our experts</h2>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {experts.map((exp, idx) => (
-              <motion.div 
+              <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -178,7 +195,7 @@ export default function OnlineCounselling() {
                       {exp.initials}
                     </span>
                   </div>
-                  
+
                   {/* Name & Title */}
                   <div>
                     <h3 className="text-xl sm:text-2xl font-bold text-[#222222] mb-2 font-serif group-hover:text-[#A38771] transition-colors duration-300">
@@ -196,7 +213,7 @@ export default function OnlineCounselling() {
                 </p>
 
                 {/* Action Button */}
-                <button 
+                <button
                   onClick={() => scrollToForm(exp.name)}
                   className="mt-auto self-start relative z-10 flex items-center gap-4 group/btn outline-none"
                 >
@@ -216,16 +233,16 @@ export default function OnlineCounselling() {
         </div>
 
         {/* =========================================
-            WHAT WE COUNSEL ON SECTION
+            WHAT WE COUNSEL ON SECTION gap-03 yo yo 
             ========================================= */}
         <div className="mb-24">
           <div className="flex items-center gap-3 mb-8 border-b border-[#EFECE5] pb-4">
             <h2 className="text-2xl sm:text-3xl font-serif text-[#222222] tracking-wide">What we counsel on</h2>
           </div>
-          
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {counselTopics.map((topic, idx) => (
-              <motion.div 
+              <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -251,7 +268,7 @@ export default function OnlineCounselling() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {steps.map((step, idx) => (
-              <motion.div 
+              <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -263,12 +280,12 @@ export default function OnlineCounselling() {
                 <div className="text-6xl font-mono font-extrabold text-[#F9F6F0] absolute -right-4 -top-4 pointer-events-none">
                   {step.num}
                 </div>
-                
+
                 {/* Small Box Number */}
                 <div className="w-10 h-10 border border-[#A38771] text-[#222222] flex items-center justify-center font-mono text-sm font-bold mb-6 bg-[#EFECE5] rounded-sm">
                   {step.num}
                 </div>
-                
+
                 <h3 className="text-lg font-bold text-[#222222] mb-3 font-serif relative z-10">{step.title}</h3>
                 <p className="text-sm text-[#4A4A4A] leading-relaxed relative z-10">{step.desc}</p>
               </motion.div>
@@ -279,7 +296,7 @@ export default function OnlineCounselling() {
         {/* =========================================
             BOOKING FORM SECTION
             ========================================= */}
-        <motion.div 
+        <motion.div
           id="booking-form"
           initial={{ opacity: 0, scale: 0.98 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -295,7 +312,7 @@ export default function OnlineCounselling() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-8">
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Name */}
               <div>
@@ -304,7 +321,7 @@ export default function OnlineCounselling() {
                   required
                   type="text"
                   value={formData.name}
-                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-5 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm"
                 />
               </div>
@@ -316,7 +333,7 @@ export default function OnlineCounselling() {
                   required
                   type="text"
                   value={formData.phone}
-                  onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-5 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm"
                 />
               </div>
@@ -328,7 +345,7 @@ export default function OnlineCounselling() {
               <div className="relative">
                 <select
                   value={formData.specialist}
-                  onChange={(e) => setFormData({...formData, specialist: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, specialist: e.target.value })}
                   className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-5 py-4 outline-none focus:border-[#A38771] transition-colors appearance-none cursor-pointer rounded-sm"
                 >
                   <option value="" className="text-[#4A4A4A]">Select a specialist (Optional)</option>
@@ -348,7 +365,7 @@ export default function OnlineCounselling() {
               <textarea
                 rows={4}
                 value={formData.concern}
-                onChange={(e) => setFormData({...formData, concern: e.target.value})}
+                onChange={(e) => setFormData({ ...formData, concern: e.target.value })}
                 className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-5 py-4 outline-none focus:border-[#A38771] transition-colors resize-none rounded-sm"
               ></textarea>
             </div>
@@ -364,11 +381,10 @@ export default function OnlineCounselling() {
                       key={day}
                       type="button"
                       onClick={() => toggleArrayItem("days", day)}
-                      className={`px-5 py-2 text-sm transition-all duration-300 border rounded-sm ${
-                        isSelected
-                          ? "bg-[#EFECE5] text-[#222222] border-[#A38771] font-bold"
-                          : "bg-[#F9F6F0] border-[#EFECE5] text-[#4A4A4A] hover:border-[#A38771] hover:text-[#222222]"
-                      }`}
+                      className={`px-5 py-2 text-sm transition-all duration-300 border rounded-sm ${isSelected
+                        ? "bg-[#EFECE5] text-[#222222] border-[#A38771] font-bold"
+                        : "bg-[#F9F6F0] border-[#EFECE5] text-[#4A4A4A] hover:border-[#A38771] hover:text-[#222222]"
+                        }`}
                     >
                       {day}
                     </button>
@@ -388,11 +404,10 @@ export default function OnlineCounselling() {
                       key={time}
                       type="button"
                       onClick={() => toggleArrayItem("times", time)}
-                      className={`px-5 py-2 text-sm transition-all duration-300 border rounded-sm ${
-                        isSelected
-                          ? "bg-[#EFECE5] text-[#222222] border-[#A38771] font-bold"
-                          : "bg-[#F9F6F0] border-[#EFECE5] text-[#4A4A4A] hover:border-[#A38771] hover:text-[#222222]"
-                      }`}
+                      className={`px-5 py-2 text-sm transition-all duration-300 border rounded-sm ${isSelected
+                        ? "bg-[#EFECE5] text-[#222222] border-[#A38771] font-bold"
+                        : "bg-[#F9F6F0] border-[#EFECE5] text-[#4A4A4A] hover:border-[#A38771] hover:text-[#222222]"
+                        }`}
                     >
                       {time}
                     </button>
@@ -412,11 +427,10 @@ export default function OnlineCounselling() {
                       key={lang}
                       type="button"
                       onClick={() => toggleArrayItem("language", lang)}
-                      className={`px-6 py-2 text-sm transition-all duration-300 border rounded-sm ${
-                        isSelected
-                          ? "bg-[#EFECE5] text-[#222222] border-[#A38771] font-bold"
-                          : "bg-[#F9F6F0] border-[#EFECE5] text-[#4A4A4A] hover:border-[#A38771] hover:text-[#222222]"
-                      }`}
+                      className={`px-6 py-2 text-sm transition-all duration-300 border rounded-sm ${isSelected
+                        ? "bg-[#EFECE5] text-[#222222] border-[#A38771] font-bold"
+                        : "bg-[#F9F6F0] border-[#EFECE5] text-[#4A4A4A] hover:border-[#A38771] hover:text-[#222222]"
+                        }`}
                     >
                       {lang}
                     </button>
@@ -425,9 +439,26 @@ export default function OnlineCounselling() {
               </div>
             </div>
 
+            {/* Booking & cancellation summary + consent (Terms §8, Refund Policy §2) */}
+            <div className="space-y-4">
+              <BookingSummary
+                kind="counselling"
+                note="Nothing is charged until the time is agreed. We then confirm the fee in writing; online payment is made through SSLCOMMERZ, or in person or by agreed transfer, as confirmed with you."
+              />
+              <PolicyCheckbox id="counselling-booking-consent" checked={bookingConsent} onChange={setBookingConsent} required>
+                <BookingConsentLabel kind="counselling" />
+              </PolicyCheckbox>
+            </div>
+
+            {submitError && (
+              <div role="alert" className="bg-red-50 border border-red-200 text-red-700 p-4 text-sm font-medium text-center rounded-sm">
+                {submitError} You can also call or WhatsApp us on +880 1355-470255.
+              </div>
+            )}
+
             {/* Success Message */}
             {submitted && (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="bg-green-50 border border-green-200 text-green-700 p-4 text-sm font-bold text-center flex items-center justify-center gap-2 rounded-sm"
@@ -443,12 +474,12 @@ export default function OnlineCounselling() {
             <div className="pt-6 border-t border-[#EFECE5] text-center">
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !bookingConsent}
                 className="w-full sm:w-auto relative overflow-hidden bg-[#222222] disabled:bg-[#EFECE5] disabled:text-[#4A4A4A] disabled:cursor-not-allowed text-[#F9F6F0] hover:bg-[#4A4A4A] border border-transparent font-bold text-sm uppercase tracking-widest px-12 py-4 transition-all duration-300 flex justify-center items-center gap-3 mx-auto rounded-sm shadow-sm"
               >
                 <span className="relative z-10">{isSubmitting ? "Sending..." : "Request this session"}</span>
               </button>
-              
+
               <p className="text-[#4A4A4A] text-sm mt-4 tracking-wide">
                 You will get a call from WNY within one working day. Nothing is charged until the time is agreed.
               </p>

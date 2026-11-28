@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { BookingConsentLabel, BookingSummary, PolicyCheckbox } from "../Legal/PolicyNotices";
+import { createBooking } from "../api/bookings";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -306,6 +308,7 @@ export default function ArtTherapy() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [bookingConsent, setBookingConsent] = useState(false);
 
   // Toggle helpers for multi-select arrays
   const toggleArrayItem = (key: "days" | "times" | "language", value: string) => {
@@ -319,15 +322,29 @@ export default function ArtTherapy() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitError, setSubmitError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!bookingConsent) return;
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError("");
+    try {
+      await createBooking({
+        serviceType: "art_therapy",
+        ...formData,
+        specialist: formData.specialist || undefined,
+        consentAck: bookingConsent,
+      });
       setSubmitted(true);
       setFormData({ name: "", phone: "", specialist: "", concern: "", days: [], times: [], language: [] });
-      setTimeout(() => setSubmitted(false), 5000);
-    }, 2000);
+      setBookingConsent(false);
+      setTimeout(() => setSubmitted(false), 6000);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : "Could not send your request. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const scrollToForm = () => {
@@ -1047,6 +1064,23 @@ export default function ArtTherapy() {
                 </div>
               </div>
 
+              {/* Booking & cancellation summary + consent (Terms §8, Refund Policy §2) */}
+            <div className="space-y-4">
+              <BookingSummary
+                kind="workshop"
+                note="Nothing is charged until the time is agreed. We then confirm the fee in writing; online payment is made through SSLCOMMERZ, or in person or by agreed transfer, as confirmed with you."
+              />
+              <PolicyCheckbox id="art_therapy-booking-consent" checked={bookingConsent} onChange={setBookingConsent} required>
+                <BookingConsentLabel kind="workshop" />
+              </PolicyCheckbox>
+            </div>
+
+              {submitError && (
+                <div role="alert" className="bg-red-50 border border-red-200 text-red-700 p-4 text-sm font-medium text-center rounded-sm">
+                  {submitError} You can also call or WhatsApp us on +880 1355-470255.
+                </div>
+              )}
+
               {/* Success Message */}
               {submitted && (
                 <motion.div 
@@ -1065,7 +1099,7 @@ export default function ArtTherapy() {
               <div className="pt-6 border-t border-[#EFECE5] text-center">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !bookingConsent}
                   className="w-full sm:w-auto relative overflow-hidden bg-[#222222] disabled:bg-[#EFECE5] disabled:text-[#4A4A4A] disabled:cursor-not-allowed text-[#F9F6F0] hover:bg-[#4A4A4A] border border-transparent font-bold text-sm uppercase tracking-widest px-12 py-4 transition-all duration-300 flex justify-center items-center gap-3 mx-auto rounded-sm shadow-sm"
                 >
                   <span className="relative z-10">{isSubmitting ? "Sending..." : "Request this session"}</span>

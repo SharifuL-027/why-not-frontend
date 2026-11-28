@@ -1,10 +1,11 @@
 import React from "react";
 
 export interface AssessmentDiagramProps {
-  type: "hexagon" | "donut-4" | "donut-6" | "donut-7" | "venn";
+  type: "hexagon" | "donut-4" | "donut-6" | "donut-7" | "venn" | "matrix-3x3";
   labels: string[];
   centerText?: string;
   className?: string;
+  language?: "en" | "bn";
 }
 
 const DIAGRAM_COLORS = [
@@ -37,7 +38,96 @@ export const AssessmentDiagram: React.FC<AssessmentDiagramProps> = ({
   labels,
   centerText = "",
   className = "w-64 h-64 sm:w-72 sm:h-72",
+  language = "en",
 }) => {
+  // ── matrix-3x3 ────────────────────────────────────────────────────────────
+  if (type === "matrix-3x3") {
+    const BLUE = "#5479B2";
+    const GREEN = "#6E9F58";
+    const BRONZE = "#A68966";
+
+    const cells = [
+      // Row 0
+      { shapes: [{ kind: "circle", color: BLUE }] },
+      { shapes: [{ kind: "circle", color: GREEN }, { kind: "circle", color: GREEN }] },
+      { shapes: [{ kind: "circle", color: BLUE }, { kind: "circle", color: BLUE }, { kind: "circle", color: BLUE }] },
+      // Row 1
+      { shapes: [{ kind: "square", color: GREEN }] },
+      { shapes: [{ kind: "square", color: BLUE }, { kind: "square", color: BLUE }] },
+      { shapes: [{ kind: "square", color: GREEN }, { kind: "square", color: GREEN }, { kind: "square", color: GREEN }] },
+      // Row 2
+      { shapes: [{ kind: "triangle", color: BLUE }] },
+      { shapes: [{ kind: "triangle", color: GREEN }, { kind: "triangle", color: GREEN }] },
+      { shapes: [{ kind: "question" }] },
+    ];
+
+    const pillLeft =
+      language === "bn"
+        ? "ছবিভিত্তিক যুক্তি · ২০টি প্রশ্ন"
+        : "Picture reasoning · 20 questions";
+    const pillRight =
+      language === "bn"
+        ? "শব্দ ও সংখ্যাভিত্তিক যুক্তি · ১৮টি প্রশ্ন"
+        : "Word and number reasoning · 18 questions";
+
+    return (
+      <div className="flex flex-col items-center gap-4">
+        <div className="grid grid-cols-3 gap-2.5">
+          {cells.map((cell, idx) => (
+            <div
+              key={idx}
+              className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg bg-white border border-[#D5CFC4] shadow-sm flex items-center justify-center"
+            >
+              <svg viewBox="0 0 60 60" className="w-14 h-14 sm:w-16 sm:h-16">
+                {cell.shapes.map((s, si) => {
+                  const count = cell.shapes.length;
+                  const xs = count === 1 ? [30] : count === 2 ? [18, 42] : [12, 30, 48];
+                  const x = xs[si];
+                  const y = 30;
+                  if (s.kind === "circle") {
+                    return <circle key={si} cx={x} cy={y} r={9} fill={s.color} />;
+                  } else if (s.kind === "square") {
+                    return (
+                      <rect key={si} x={x - 9} y={y - 9} width={18} height={18} fill="none"
+                        stroke={s.color} strokeWidth={2.5} rx={2} />
+                    );
+                  } else if (s.kind === "triangle") {
+                    const pts = `${x},${y - 10} ${x - 9},${y + 7} ${x + 9},${y + 7}`;
+                    return <polygon key={si} points={pts} fill={s.color} />;
+                  } else {
+                    // question mark cell
+                    return (
+                      <g key={si}>
+                        <rect x={6} y={6} width={48} height={48} fill="none"
+                          stroke={BRONZE} strokeWidth={2.5} strokeDasharray="6 3" rx={4} />
+                        <text x={30} y={36} textAnchor="middle"
+                          fill={BRONZE} fontSize={22} fontWeight="bold" fontFamily="serif">
+                          ?
+                        </text>
+                      </g>
+                    );
+                  }
+                })}
+              </svg>
+            </div>
+          ))}
+        </div>
+
+        {/* Pill Badges */}
+        <div className="flex flex-wrap gap-2 justify-center">
+          <span className="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-[#1B365D] leading-snug"
+            style={{ backgroundColor: "#9BB1D4" }}>
+            {pillLeft}
+          </span>
+          <span className="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-[#1B365D] leading-snug"
+            style={{ backgroundColor: "#B7CFA4" }}>
+            {pillRight}
+          </span>
+        </div>
+      </div>
+    );
+  }
+  // ── end matrix-3x3 ────────────────────────────────────────────────────────
   if (type === "venn") {
     return (
       <div className={`relative flex items-center justify-center ${className}`}>

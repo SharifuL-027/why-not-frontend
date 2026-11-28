@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { BookingSummary, PolicyCheckbox, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
+import { CONSENT_STATEMENT_VERSION } from "../../config/legal";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { fetchImageQuizDetails } from "../api/imageQuizPublic";
@@ -38,6 +40,7 @@ export default function ImageQuizDetailsPublic() {
     paymentMethod: "",
   });
   const [formError, setFormError] = useState("");
+  const [consentAck, setConsentAck] = useState(false);
 
   useEffect(() => {
     if (!slug) return;
@@ -63,6 +66,17 @@ export default function ImageQuizDetailsPublic() {
       setFormError("পেমেন্ট অপশন বেছে নিন।");
       return;
     }
+
+    if (!consentAck) {
+      setFormError("পরীক্ষা শুরু করার আগে অনুগ্রহ করে সম্মতির ঘরে টিক দিন।");
+      return;
+    }
+
+    // Consent travels with the session to the quiz page and is recorded on submit
+    sessionStorage.setItem(
+      `consent_${slug}`,
+      JSON.stringify({ consentAck: true, consentVersion: CONSENT_STATEMENT_VERSION })
+    );
 
     // Store candidateInfo in sessionStorage to pass to quiz page
     sessionStorage.setItem(
@@ -365,6 +379,17 @@ export default function ImageQuizDetailsPublic() {
                     </div>
                   </div>
 
+                </div>
+
+                {/* Data notice, booking summary & consent (Privacy §7, §10; Terms §4, §8) */}
+                <div className="mt-8 space-y-4">
+                  <TestDataNotice lang="bn" kind="iq" />
+                  {quiz.price > 0 && (
+                    <BookingSummary kind="test" lang="bn" priceText={`৳ ${quiz.price}`} />
+                  )}
+                  <PolicyCheckbox id="iq-consent" checked={consentAck} onChange={setConsentAck} required>
+                    <TestConsentLabel lang="bn" />
+                  </PolicyCheckbox>
                 </div>
 
                 {/* Error message */}

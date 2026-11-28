@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { ReportRetentionNote } from "../Legal/PolicyNotices";
 import { useParams, Link } from "react-router-dom";
 import { fetchResult } from "../api/instruments";
 import McrrsReportComponent from "./McrrsReport";
@@ -93,6 +94,10 @@ export default function Result() {
       .catch((err) => {
         if (err?.response?.status === 402) {
           setError("Payment is required to view this report.");
+        } else if (err?.response?.status === 410) {
+          setError(
+            "This report was permanently deleted after its one-year retention period, as our Privacy Policy explains."
+          );
         } else {
           setError("Assessment report could not be found.");
         }
@@ -188,6 +193,7 @@ export default function Result() {
           submittedDate={submittedDate}
           defaultLang="en"
         />
+        <ReportRetentionNote className="mb-10" />
       </div>
     );
   }
@@ -219,6 +225,7 @@ export default function Result() {
     return (
       <div className="w-full">
         <MhsReportPage initialData={mhsData} initialLang="bn" />
+        <ReportRetentionNote lang="bn" className="mb-10" />
       </div>
     );
   }

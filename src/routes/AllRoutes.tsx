@@ -38,6 +38,12 @@ import StandaloneMcrrReport from "../componnents/Pages/StandaloneMcrrReport";
 import StandaloneRrsReport from "../componnents/Pages/StandaloneRrsReport";
 import StandaloneMhsReport from "../componnents/Pages/StandaloneMhsReport";
 import CfiBdStandalone from "../componnents/CfiBdReport/CfiBdStandalone";
+import TermsOfService from "../componnents/Legal/TermsOfService";
+import PrivacyPolicy from "../componnents/Legal/PrivacyPolicy";
+import RefundPolicy from "../componnents/Legal/RefundPolicy";
+import SelectionSubmissions from "../componnents/ADMIN/SelectionSubmissions";
+import IntelligenceSubmissions from "../componnents/ADMIN/IntelligenceSubmissions";
+import Bookings from "../componnents/ADMIN/Bookings";
 
 const MainLayout = () => {
   return (
@@ -82,6 +88,11 @@ const AllRoutes = () => {
         <Route path="/awareness" element={<PsychologicalAwareness />} />
         <Route path="/contact" element={<AboutUs />} />
         <Route path="/arttherapy" element={<ArtTherapy/>} />
+
+        {/* Legal & policy pages */}
+        <Route path="/terms" element={<TermsOfService />} />
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/refunds" element={<RefundPolicy />} />
         {/* Sakib Start */}
         <Route path="/tests" element={<InstrumentList />} />
         <Route path="/tests/:slug" element={<InstrumentDetailsPage />} />
@@ -139,6 +150,9 @@ const AllRoutes = () => {
       {/* Admin Routes */}
       <Route path="dashboard/admin/why-not-you" element={<AdminHome />}>
         <Route index element={<AdminDashboard />} />
+        <Route path="bookings" element={<Bookings />} />
+        <Route path="selection-submissions" element={<SelectionSubmissions />} />
+        <Route path="intelligence-submissions" element={<IntelligenceSubmissions />} />
         <Route path="am-battery" element={<AmBatteryList />} />
         <Route path="am-battery/create" element={<AmBatteryCreate />} />
         <Route path="am-battery/:slug/items" element={<AmItemManager />} />

@@ -24,7 +24,12 @@ export const fetchImageQuizForTaking = (slug: string) =>
 
 export const submitImageQuizResponse = (
   slug: string,
-  payload: { answers: Record<string, string>; candidateInfo?: Record<string, any> }
+  payload: {
+    answers: Record<string, string>;
+    candidateInfo?: Record<string, any>;
+    consentAck?: boolean;
+    consentVersion?: string;
+  }
 ) => unwrap<any>(publicAxios.post(`/image-quiz/${slug}/submit`, payload));
 
 export const fetchImageQuizResult = (responseId: string) =>

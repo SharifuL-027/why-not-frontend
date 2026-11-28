@@ -106,10 +106,10 @@ export default function AmBatteryList() {
         </div>
       ) : (
         <div className="bg-white border border-[#EFECE5] rounded-sm shadow-sm overflow-x-auto custom-scrollbar">
-          <table className="w-full text-sm text-left whitespace-nowrap">
+          <table className="w-full text-sm text-left">
             <thead className="bg-[#F9F6F0] text-[#4A4A4A] text-xs uppercase tracking-widest border-b border-[#EFECE5]">
               <tr>
-                <th className="px-6 py-4 font-bold">Name</th>
+                <th className="px-6 py-4 font-bold min-w-[220px] max-w-[340px]">Name</th>
                 <th className="px-6 py-4 font-bold">Slug</th>
                 <th className="px-6 py-4 font-bold">Price (৳)</th>
                 <th className="px-6 py-4 font-bold">Status</th>
@@ -121,7 +121,7 @@ export default function AmBatteryList() {
                 <tr key={b._id} className="hover:bg-[#F9F6F0]/50 transition-colors">
                   
                   {/* Name */}
-                  <td className="px-6 py-4 font-bold text-[#222222]">
+                  <td className="px-6 py-4 font-bold text-[#222222] whitespace-normal break-words leading-snug">
                     {b.name?.en || b.name?.bn}
                   </td>
                   

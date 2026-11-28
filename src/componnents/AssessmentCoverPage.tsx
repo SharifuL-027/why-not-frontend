@@ -22,6 +22,8 @@ export interface AssessmentCoverPageProps {
   marriageDuration?: string;
   ageRange?: string;
   isSample?: boolean;
+  classGrade?: string;
+  groupLabel?: string;
 }
 
 const BRAND_LOGO_URL =
@@ -42,6 +44,8 @@ export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
   marriageDuration,
   ageRange,
   isSample = false,
+  classGrade,
+  groupLabel,
 }) => {
   const resolvedKey = resolveScaleKey(scaleKey);
   const scale = ASSESSMENT_INTRO_CONFIG[resolvedKey] || ASSESSMENT_INTRO_CONFIG.cfi;
@@ -133,7 +137,31 @@ export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
   const isMcrrs = resolvedKey === "mcrrs";
 
   return (
-    <section className="report-cover mx-auto mb-8 flex min-h-[280mm] w-full max-w-[210mm] flex-col border-[3px] border-double border-[#A68966] bg-[#F7F3EB] p-6 sm:p-10 text-[#1B365D] shadow-sm print:mb-0 print:min-h-[287mm] print:max-w-none print:shadow-none">
+    <section className="report-cover relative mx-auto mb-8 flex min-h-[280mm] w-full max-w-[210mm] flex-col border-[3px] border-double border-[#A68966] bg-[#F7F3EB] p-6 sm:p-10 text-[#1B365D] shadow-sm print:mb-0 print:min-h-[287mm] print:max-w-none print:shadow-none overflow-hidden">
+
+      {/* ── SAMPLE REPORT diagonal watermark ── */}
+      {isSample && (
+        <div
+          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center select-none"
+          aria-hidden="true"
+        >
+          <span
+            style={{
+              transform: "rotate(-40deg)",
+              fontSize: "clamp(2.8rem, 10vw, 5.5rem)",
+              fontWeight: 900,
+              fontFamily: "serif",
+              letterSpacing: "0.08em",
+              color: "rgba(163,135,113,0.22)",
+              whiteSpace: "nowrap",
+              userSelect: "none",
+              lineHeight: 1,
+            }}
+          >
+            {language === "bn" ? "নমুনা প্রতিবেদন" : "SAMPLE REPORT"}
+          </span>
+        </div>
+      )}
       
       {/* Top Bar Header */}
       <div className="flex items-center justify-between border-b border-[#A68966]/40 pb-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#A68966]">
@@ -218,13 +246,6 @@ export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
 
       {/* Footer */}
       <div className="mt-6 border-t border-[#A68966]/30 pt-3 text-center text-[10px] sm:text-[11px] leading-relaxed text-stone-500">
-        {isSample && (
-          <p className="italic text-[#A68966] font-medium mb-1">
-            {language === "en"
-              ? "Sample report · fictional participant"
-              : "নমুনা প্রতিবেদন · কাল্পনিক অংশগ্রহণকারী"}
-          </p>
-        )}
         <p>
           {language === "en"
             ? "This report is confidential and is written for the person named above."

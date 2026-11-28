@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import adminAxios from "../api/adminAxios";
+import { PolicyCheckbox, PolicyLink } from "../Legal/PolicyNotices";
+import { CONSENT_STATEMENT_VERSION, POLICY_VERSIONS } from "../../config/legal";
 
 // ১. টাইপ ডিফাইন করা হলো (TypeScript Interfaces)
 interface User {
@@ -25,11 +27,18 @@ interface AuthPayload {
   email: string;
   password: string;
   name?: string; // লগইন এর সময় নাম লাগবে না, তাই অপশনাল (?)
+  // Registration only: Terms §5 (18+ or parent/guardian) and Terms/Privacy acceptance
+  ageConfirmed?: boolean;
+  termsAccepted?: boolean;
+  termsVersion?: string;
+  privacyVersion?: string;
+  consentVersion?: string;
 }
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState<boolean>(true);
   const [formData, setFormData] = useState({ name: "", email: "", password: "" });
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -66,7 +75,16 @@ export default function AuthPage() {
     
     const payload: AuthPayload = isLogin
       ? { email: formData.email, password: formData.password }
-      : { name: formData.name, email: formData.email, password: formData.password };
+      : {
+          name: formData.name,
+          email: formData.email,
+          password: formData.password,
+          ageConfirmed: acceptedTerms,
+          termsAccepted: acceptedTerms,
+          termsVersion: POLICY_VERSIONS.terms,
+          privacyVersion: POLICY_VERSIONS.privacy,
+          consentVersion: CONSENT_STATEMENT_VERSION,
+        };
       
     authMutation.mutate(payload);
   };
@@ -142,10 +160,18 @@ export default function AuthPage() {
             />
           </div>
 
+          {!isLogin && (
+            <PolicyCheckbox id="signup-terms" checked={acceptedTerms} onChange={setAcceptedTerms} required>
+              I confirm I am <strong>18 or older</strong> (or I am a parent/guardian booking for a child under 18), and I
+              agree to the <PolicyLink to="/terms">Terms of Service</PolicyLink> and{" "}
+              <PolicyLink to="/privacy">Privacy Policy</PolicyLink>.
+            </PolicyCheckbox>
+          )}
+
           <div className="pt-2">
             <button 
               type="submit" 
-              disabled={authMutation.isPending} 
+              disabled={authMutation.isPending || (!isLogin && !acceptedTerms)} 
               className="w-full bg-[#222222] text-[#F9F6F0] font-bold text-xs uppercase tracking-widest py-4 rounded-sm hover:bg-[#A38771] transition-colors duration-300 disabled:bg-[#EFECE5] disabled:text-[#4A4A4A] disabled:cursor-not-allowed flex justify-center items-center gap-2 shadow-sm"
             >
               {authMutation.isPending ? (
@@ -170,6 +196,7 @@ export default function AuthPage() {
             type="button" 
             onClick={() => { 
               setIsLogin(!isLogin); 
+              setAcceptedTerms(false);
               authMutation.reset(); 
             }} 
             className="text-[#A38771] font-bold hover:text-[#222222] transition-colors"

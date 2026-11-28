@@ -59,6 +59,20 @@ export default function ImageQuizTake() {
     }
   })();
 
+  // Consent given on the details page (Terms §7). Without it, send the person back.
+  const consent = (() => {
+    try {
+      const raw = sessionStorage.getItem(`consent_${slug}`);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  })();
+
+  useEffect(() => {
+    if (slug && !consent?.consentAck) navigate(`/image-quiz/${slug}`, { replace: true });
+  }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     if (!slug) return;
     fetchImageQuizForTaking(slug)
@@ -137,9 +151,12 @@ export default function ImageQuizTake() {
       const res = await submitImageQuizResponse(slug, {
         answers,
         candidateInfo,
+        consentAck: !!consent?.consentAck,
+        consentVersion: consent?.consentVersion,
       });
       // Clear stored candidateInfo
       sessionStorage.removeItem(`candidateInfo_${slug}`);
+      sessionStorage.removeItem(`consent_${slug}`);
       navigate(`/image-quiz/${slug}/result/${res.responseId}`);
     } catch (err: any) {
       alert(err.message || "Failed to submit. Please try again.");

@@ -1,4 +1,5 @@
 import React, { useState, type ReactNode } from "react";
+import { ReportRetentionNote } from "./Legal/PolicyNotices";
 import { Link } from "react-router-dom";
 import { ReportLanguageContext, type ReportLanguage } from "./ReportLanguageContext";
 import AssessmentCoverPage from "./AssessmentCoverPage";
@@ -161,6 +162,8 @@ export default function ReportCover({
 
         {/* Page 3+: Child Report Content */}
         {children && <div className="report-detail mt-8">{children}</div>}
+
+        <ReportRetentionNote lang={language} />
 
       </div>
     </ReportLanguageContext.Provider>
