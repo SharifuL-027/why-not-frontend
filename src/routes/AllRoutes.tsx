@@ -44,22 +44,29 @@ import RefundPolicy from "../componnents/Legal/RefundPolicy";
 import SelectionSubmissions from "../componnents/ADMIN/SelectionSubmissions";
 import IntelligenceSubmissions from "../componnents/ADMIN/IntelligenceSubmissions";
 import Bookings from "../componnents/ADMIN/Bookings";
+import ComingSoonList from "../componnents/ADMIN/ComingSoon/ComingSoonList";
+import ComingSoonEditor from "../componnents/ADMIN/ComingSoon/ComingSoonEditor";
 
 const MainLayout = () => {
   return (
     // পুরো লেআউটটিকে একটি ফ্লেক্স কন্টেইনারে রাখা হয়েছে এবং নেভি ব্লু ব্যাকগ্রাউন্ড দেওয়া হয়েছে
-    <div className="relative min-h-screen bg-[#F9F6F0] w-full flex flex-col">
+    <div className="relative min-h-screen bg-[#F9F6F0] print:bg-white w-full flex flex-col">
       
-      <Navbar />
+      {/* Navbar/footer are left out of printed and emailed PDF reports */}
+      <div className="print:hidden">
+        <Navbar />
+      </div>
 
-      <div className="flex-1 flex flex-col lg:pl-80 w-full pt-[130px] lg:pt-0">
+      <div className="flex-1 flex flex-col lg:pl-80 w-full pt-[130px] lg:pt-0 print:pl-0 print:pt-0">
         <ScrollToTop/>
         
         <main className="flex-1 w-full min-h-screen relative">
           <Outlet />
         </main>
 
-        <Footer />
+        <div className="print:hidden">
+          <Footer />
+        </div>
         
       </div>
 </div>
@@ -162,6 +169,9 @@ const AllRoutes = () => {
           path="image-quiz/:slug/items"
           element={<ImageQuizItemManager />}
         />
+        <Route path="coming-soon" element={<ComingSoonList />} />
+        <Route path="coming-soon/create" element={<ComingSoonEditor />} />
+        <Route path="coming-soon/:slug" element={<ComingSoonEditor />} />
       </Route>
 
       {/* Sakib end */}

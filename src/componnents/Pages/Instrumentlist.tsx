@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchInstrumentList } from "../api/instruments";
 import type { InstrumentListItem } from "../types/instrument";
+import ComingSoonAssessments from "./ComingSoonAssessments";
 
 export default function InstrumentList() {
   const [instruments, setInstruments] = useState<InstrumentListItem[]>([]);
@@ -194,6 +195,9 @@ export default function InstrumentList() {
               );
             })}
           </div>
+
+          {/* Coming Soon assessments (admin-managed, no report) */}
+          <ComingSoonAssessments />
 
           {/* =========================================
               EXPLORE OTHER ASSESSMENT CATEGORIES (CTA)
