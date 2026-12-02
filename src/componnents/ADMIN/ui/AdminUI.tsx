@@ -256,6 +256,16 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry?: (
   );
 }
 
+/** Client-side paging for lists that are loaded in full (tests, batteries...). */
+export function useClientPage<T>(items: T[], perPage = 10) {
+  const [page, setPage] = useState(1);
+  const total = items.length;
+  const totalPages = Math.max(1, Math.ceil(total / perPage));
+  const current = Math.min(page, totalPages);
+  const pageItems = items.slice((current - 1) * perPage, current * perPage);
+  return { page: current, setPage, totalPages, total, pageItems };
+}
+
 export function Pagination({ page, totalPages, total, onPage }: { page: number; totalPages: number; total: number; onPage: (p: number) => void }) {
   if (total === 0) return null;
   const btn = "px-3 py-1.5 text-sm border border-[#E3DCD0] rounded-sm bg-white hover:border-[#A38771] disabled:opacity-40 disabled:hover:border-[#E3DCD0] disabled:cursor-not-allowed";

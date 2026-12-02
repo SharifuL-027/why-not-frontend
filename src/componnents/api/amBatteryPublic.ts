@@ -1,4 +1,5 @@
 import axios from "axios";
+import { proofHeaders, type PaymentProof } from "./payments";
 
 const amPublicAxios = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -23,8 +24,9 @@ export const fetchAmBatteryDetails = async (slug: string) => {
   return res.data.battery;
 };
 
-export const fetchAmBatteryQuiz = async (slug: string) => {
-  const res = unwrap(await amPublicAxios.get(`/am-battery/${slug}/quiz`));
+/** With a payment proof, a paid battery comes back unlocked (questions included). */
+export const fetchAmBatteryQuiz = async (slug: string, proof?: PaymentProof | null) => {
+  const res = unwrap(await amPublicAxios.get(`/am-battery/${slug}/quiz`, { headers: proofHeaders(proof || null) }));
   return res.data;
 };
 
@@ -36,6 +38,7 @@ export const submitAmBatteryResponse = async (
     candidateInfo?: Record<string, any>;
     consentAck: boolean;
     consentVersion?: string;
+    payment?: PaymentProof | null;
   }
 ) => {
   const res = unwrap(await amPublicAxios.post(`/am-battery/${slug}/submit`, payload));

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Pagination, useClientPage } from "./ui/AdminUI";
 import { Link } from "react-router-dom";
 import { 
   fetchImageQuizzesAdmin, 
@@ -20,6 +21,7 @@ interface QuizRow {
 
 export default function ImageQuizList() {
   const [quizzes, setQuizzes] = useState<QuizRow[]>([]);
+  const paged = useClientPage(quizzes, 10);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({});
@@ -140,7 +142,7 @@ export default function ImageQuizList() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EFECE5]">
-              {quizzes.map((q) => (
+              {paged.pageItems.map((q) => (
                 <tr key={q._id} className="hover:bg-[#F9F6F0]/50 transition-colors">
                   
                   {/* Name */}
@@ -245,6 +247,7 @@ export default function ImageQuizList() {
               ))}
             </tbody>
           </table>
+          <Pagination page={paged.page} totalPages={paged.totalPages} total={paged.total} onPage={paged.setPage} />
         </div>
       )}
     </div>

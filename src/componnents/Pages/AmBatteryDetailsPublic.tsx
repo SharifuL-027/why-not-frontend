@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { fetchAmBatteryDetails } from "../api/amBatteryPublic";
+import AssessmentDetailsCard from "../AssessmentDetailsCard";
 
 interface BatteryDetails {
   slug: string;
@@ -39,7 +40,7 @@ export default function AmBatteryDetailsPublic() {
   // ==========================================
   if (loading) {
     return (
-      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[320px]">
+      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2]">
         <div className="w-16 h-16 relative flex items-center justify-center animate-[spin_4s_linear_infinite]">
           {/* Leaf kept in original green color */}
           <svg className="w-10 h-10 text-[#5DBB4D]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -58,7 +59,7 @@ export default function AmBatteryDetailsPublic() {
   // ==========================================
   if (error || !battery) {
     return (
-      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[320px] px-4">
+      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] px-4">
         <div className="bg-white border border-[#C8D0C0]/80 px-8 py-8 text-center max-w-md shadow-sm">
           <svg className="w-10 h-10 mx-auto mb-4 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -70,8 +71,8 @@ export default function AmBatteryDetailsPublic() {
   }
 
   return (
-    // Main Container with Sidebar Spacing (lg:pl-[320px])
-    <div className="relative w-full min-h-screen flex flex-col bg-[#FAF7F2] overflow-hidden lg:pl-[320px]">
+    // Main Container (sidebar offset comes from MainLayout)
+    <div className="relative w-full min-h-screen flex flex-col bg-[#FAF7F2] overflow-hidden">
       
       {/* SVG Definitions for Global Blue-Green Gradient (Preserved for icons) */}
       <svg width="0" height="0" className="absolute">
@@ -102,128 +103,58 @@ export default function AmBatteryDetailsPublic() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#EAEFF0]/80 rounded-full blur-[150px] pointer-events-none z-0"></div>
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#F0EBE6]/80 rounded-full blur-[150px] pointer-events-none z-0"></div>
 
-      <div className="w-full pt-24 pb-20 px-4 sm:px-6 lg:px-10 max-w-4xl mx-auto relative z-10 flex-1 flex flex-col justify-center">
-        
-        {/* Premium Square Card Wrapper */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+      <div className="w-full min-h-screen pt-[124px] pb-16 px-4 sm:px-6 flex items-center justify-center relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="bg-white/85 backdrop-blur-md border border-[#C8D0C0]/60 shadow-[0_15px_40px_rgba(0,0,0,0.05)] flex flex-col relative"
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="w-full max-w-6xl"
         >
-          
-          {/* ==========================================
-              IMAGE SECTION
-              ========================================== */}
-          <div className="relative w-full aspect-[4/3] max-h-[520px] overflow-hidden bg-[#EDE5DA]">
-            <img
-              src={battery.coverImage || "/placeholder.png"}
-              alt={battery.name?.en || battery.name?.bn}
-              className="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-1000 ease-out"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = "/placeholder.png";
-              }}
-            />
-            
-            {/* Free Badge (Sage Mist) */}
-            {battery.price === 0 && (
-              <div className="absolute top-6 right-6 bg-[#C8D0C0] text-[#2C3338] text-sm font-bold px-6 py-2.5 tracking-[0.2em] uppercase shadow-sm">
-                Free
-              </div>
-            )}
-          </div>
-
-          {/* ==========================================
-              CONTENT SECTION
-              ========================================== */}
-          <div className="p-8 sm:p-12 md:p-16 relative z-10">
-            
-            {/* Title & Version Tag */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#2C3338] mb-6 font-serif tracking-tight leading-tight drop-shadow-sm">
-              {battery.name?.en || battery.name?.bn}
-            </h1>
-
-            <div className="flex items-center gap-3 mb-8">
-              <span className="border border-[#C8D0C0]/80 bg-[#FAF7F2] text-[#596573] text-xs font-bold px-4 py-2 uppercase tracking-widest">
-                Version {battery.version}
-              </span>
-              <span className="border border-[#D4BCA6]/60 bg-white text-[#D4BCA6] text-xs font-bold px-4 py-2 uppercase tracking-widest">
-                Provisional
-              </span>
-            </div>
-
-            {/* Description */}
-            <p className="text-base sm:text-lg text-[#596573] font-light leading-relaxed mb-12 lato-regular">
-              {battery.description?.en || battery.description?.bn}
-            </p>
-
-            {/* Instruments List / What's inside */}
+          <AssessmentDetailsCard
+            layout="split"
+            coverImage={battery.coverImage}
+            eyebrow="Selection & Recruitment"
+            title={battery.name?.en || battery.name?.bn}
+            subtitle={battery.name?.en && battery.name?.bn ? battery.name.bn : undefined}
+            description={battery.description?.en || battery.description?.bn}
+            chips={[
+              { icon: "tag", label: `Version ${battery.version}` },
+              ...(battery.config?.instruments?.length
+                ? [{ icon: "list" as const, label: `${battery.config.instruments.length} instruments` }]
+                : []),
+            ]}
+            badge={battery.price === 0 ? "Free" : undefined}
+            feeLabel="Assessment Fee"
+            feeText={battery.price > 0 ? `৳ ${battery.price}` : "Free"}
+            buttonText={battery.price > 0 ? "Purchase & Start" : "Start Assessment"}
+            onStart={handleStart}
+            backLabel="All Batteries"
+            onBack={() => navigate("/selection")}
+          >
             {battery.config?.instruments?.length > 0 && (
-              <div className="mb-12">
-                <div className="flex items-center gap-3 mb-6 border-b border-[#EAEFF0] pb-4">
-                  {/* Leaf icon utilizing original Blue-Green Gradient */}
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="url(#leafGrad)">
-                    <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                  </svg>
-                  <h3 className="text-sm font-bold text-[#D4BCA6] uppercase tracking-widest">
-                    What this assessment covers
-                  </h3>
-                </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <>
+                <h3 className="text-xs font-bold text-[#A38771] uppercase tracking-[0.2em] mb-4">
+                  What this assessment covers
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
                   {battery.config.instruments.map((inst) => (
                     <div
                       key={inst.key}
-                      className="group flex items-start gap-3 bg-[#FAF7F2]/50 border border-[#EAEFF0] px-5 py-4 hover:border-[#D4BCA6]/50 transition-colors duration-300"
+                      className="flex items-start gap-3 bg-white border border-[#EAEFF0] px-4 py-3 rounded-md"
                     >
-                      {/* Sub-icons keep the original blue/green pop */}
-                      <svg className="w-5 h-5 text-[#1A6BBA] group-hover:text-[#5DBB4D] shrink-0 mt-0.5 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
+                      <svg className="w-4 h-4 text-[#5DBB4D] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.8} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
                       </svg>
-                      <span className="text-[#596573] text-sm font-medium leading-relaxed group-hover:text-[#2C3338] transition-colors duration-300">
+                      <span className="text-[#596573] text-sm font-medium leading-relaxed">
                         {inst.name_en || inst.name_bn}
                       </span>
                     </div>
                   ))}
                 </div>
-              </div>
+              </>
             )}
-
-            {/* ==========================================
-                PRICE & ACTION BUTTON
-                ========================================== */}
-            <div className="flex flex-col sm:flex-row items-center gap-6 justify-between pt-8 border-t border-[#EAEFF0] mt-auto">
-              
-              <div className="text-center sm:text-left w-full sm:w-auto">
-                <p className="text-xs uppercase tracking-[0.2em] font-medium text-[#A0AAB2] mb-2">Assessment Fee</p>
-                <p className="text-4xl font-serif text-[#2C3338] font-bold">
-                  {battery.price > 0 ? `৳ ${battery.price}` : "Free"}
-                </p>
-              </div>
-
-              <button
-                onClick={handleStart}
-                className="w-full sm:w-auto relative overflow-hidden bg-[#C8D0C0] text-[#2C3338] font-bold text-sm sm:text-base py-4 px-10 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:bg-[#b5bead] hover:shadow-[0_12px_25px_rgba(200,208,192,0.5)] transition-all duration-300 flex justify-center items-center gap-3 group uppercase tracking-widest"
-              >
-                <span className="relative z-10">
-                  {battery.price > 0 ? "Purchase & Start" : "Start Assessment"}
-                </span>
-                {/* Premium Leaf Icon */}
-                <svg 
-                  className="w-5 h-5 relative z-10 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-300" 
-                  fill="none" 
-                  viewBox="0 0 24 24" 
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
-                </svg>
-              </button>
-              
-            </div>
-            
-          </div>
+          </AssessmentDetailsCard>
         </motion.div>
-
       </div>
     </div>
   );

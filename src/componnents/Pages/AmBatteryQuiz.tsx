@@ -3,6 +3,7 @@ import { PolicyCheckbox, PolicyLink, TestDataNotice } from "../Legal/PolicyNotic
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { fetchAmBatteryQuiz, submitAmBatteryResponse } from "../api/amBatteryPublic";
+import { clearIntake, clearProof, getProof, readIntake, saveIntake, startCheckout, type PaymentProof } from "../api/payments";
 
 type Stage = "loading" | "error" | "consent" | "quiz" | "submitting";
 
@@ -20,16 +21,36 @@ export default function AmBatteryQuiz() {
     applicantId: "",
     position: "",
     organisation: "",
+    email: "",
+    phone: "",
   });
+  const [paymentProof, setPaymentProof] = useState<PaymentProof | null>(null);
+  const [redirecting, setRedirecting] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
 
   const [instrumentIndex, setInstrumentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string | number>>({});
 
   useEffect(() => {
     if (!slug) return;
-    fetchAmBatteryQuiz(slug)
+    const proof = getProof("selection", slug);
+    fetchAmBatteryQuiz(slug, proof)
       .then((data) => {
         setConfig(data);
+        const paidAndUnlocked = (data.price ?? 0) > 0 && !data.locked && !!proof;
+        if (paidAndUnlocked) {
+          // Back from the gateway: restore the form and open the questions
+          setPaymentProof(proof);
+          const saved = readIntake<any>("selection", slug);
+          if (saved) {
+            setCandidateInfo((c) => ({ ...c, ...saved.candidateInfo }));
+            setConsentAck(!!saved.consentAck);
+            setStage(saved.consentAck ? "quiz" : "consent");
+            return;
+          }
+        } else if (proof) {
+          clearProof("selection", slug);
+        }
         setStage("consent");
       })
       .catch((err) => {
@@ -118,22 +139,56 @@ export default function AmBatteryQuiz() {
 
   /* ---------- Consent + Candidate-info screen ---------- */
   if (stage === "consent") {
+    const price = Number(config.price) || 0;
+    const needsPayment = price > 0 && !!config.locked;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(candidateInfo.email.trim());
+    const phoneOk = /^\+?[0-9][0-9\s-]{6,18}$/.test(candidateInfo.phone.trim());
     const canStart =
       consentAck && // Terms §7: consent before every assessment, always required
       candidateInfo.name.trim() &&
-      candidateInfo.position.trim();
+      candidateInfo.position.trim() &&
+      (!needsPayment || (emailOk && phoneOk));
+
+    const begin = async () => {
+      if (!needsPayment) {
+        setStage("quiz");
+        return;
+      }
+      setCheckoutError("");
+      setRedirecting(true);
+      saveIntake("selection", slug!, { candidateInfo, consentAck });
+      try {
+        await startCheckout({
+          type: "selection",
+          slug: slug!,
+          customer: { name: candidateInfo.name.trim(), email: candidateInfo.email.trim(), phone: candidateInfo.phone.trim() },
+          returnPath: `/selection/${slug}/quiz`,
+          productName: config.name?.en || config.name?.bn,
+        });
+      } catch (e: any) {
+        setCheckoutError(e.message || "Could not start the payment.");
+        setRedirecting(false);
+      }
+    };
 
     return (
       <div className="relative min-h-screen bg-[#FAF7F2] lg:pl-[50px] pt-24 pb-20 px-4 flex flex-col justify-center">
         <SharedBackground />
         
-        <div className="w-full max-w-2xl mx-auto bg-white/85 backdrop-blur-md border border-[#C8D0C0]/60 p-8 sm:p-12 shadow-[0_15px_40px_rgba(0,0,0,0.05)] relative z-10">
+        <div className="w-full max-w-6xl mx-auto bg-white/85 backdrop-blur-md border border-[#C8D0C0]/60 p-8 sm:p-12 shadow-[0_15px_40px_rgba(0,0,0,0.05)] relative z-10">
           
           <h1 className="text-3xl font-bold text-[#2C3338] mb-2 font-serif tracking-tight">{config.name?.en || config.name?.bn}</h1>
           <div className="flex items-center gap-3 mb-8">
-            <span className="bg-[#C8D0C0] text-[#2C3338] text-xs font-bold px-3 py-1 uppercase tracking-widest">
-              Form {config.assignedForm}
-            </span>
+            {config.assignedForm && (
+              <span className="bg-[#C8D0C0] text-[#2C3338] text-xs font-bold px-3 py-1 uppercase tracking-widest">
+                Form {config.assignedForm}
+              </span>
+            )}
+            {price > 0 && (
+              <span className="bg-white border border-[#C8D0C0]/60 text-[#2C3338] text-xs font-bold px-3 py-1 uppercase tracking-widest">
+                Fee ৳ {price}
+              </span>
+            )}
             <span className="bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#596573] text-xs font-bold px-3 py-1 uppercase tracking-widest">
               Version {config.version}
             </span>
@@ -185,6 +240,43 @@ export default function AmBatteryQuiz() {
                 />
               </div>
             </div>
+            {price > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-xs font-bold tracking-widest text-[#596573] mb-2 uppercase">Email {needsPayment && "*"}</label>
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    value={candidateInfo.email}
+                    onChange={(e) => setCandidateInfo((c) => ({ ...c, email: e.target.value }))}
+                    className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
+                    placeholder="you@example.com"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold tracking-widest text-[#596573] mb-2 uppercase">Mobile Number {needsPayment && "*"}</label>
+                  <input
+                    type="tel"
+                    autoComplete="tel"
+                    value={candidateInfo.phone}
+                    onChange={(e) => setCandidateInfo((c) => ({ ...c, phone: e.target.value }))}
+                    className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
+                    placeholder="01XXXXXXXXX"
+                  />
+                </div>
+              </div>
+            )}
+            {needsPayment && (
+              <p className="text-xs text-[#596573] bg-[#FAF7F2] border-l-2 border-[#D4BCA6] px-4 py-3">
+                Fee ৳{price}. You will pay on the secure SSLCOMMERZ page (bKash, Nagad, Rocket, cards and more); the questions
+                open right after payment. We never see your card number, PIN or OTP.
+              </p>
+            )}
+            {price > 0 && paymentProof && (
+              <p className="text-xs font-semibold text-[#1E3A34] bg-[#EEF5EC] border border-[#CFE3CA] px-4 py-2.5">
+                Payment received. You can start the assessment.
+              </p>
+            )}
           </div>
 
           <div className="mb-4">
@@ -199,12 +291,17 @@ export default function AmBatteryQuiz() {
             </PolicyCheckbox>
           </div>
 
+          {checkoutError && (
+            <p className="mb-4 text-xs text-red-700 bg-red-50 border border-red-200 px-4 py-2.5">{checkoutError}</p>
+          )}
           <button
-            disabled={!canStart}
-            onClick={() => setStage("quiz")}
+            disabled={!canStart || redirecting}
+            onClick={begin}
             className="w-full relative overflow-hidden bg-[#C8D0C0] disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-[#2C3338] font-bold text-base py-4 px-10 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:bg-[#b5bead] transition-all duration-300 flex justify-center items-center gap-3 group uppercase tracking-widest rounded-sm border border-transparent"
           >
-            <span className="relative z-10">Start Assessment</span>
+            <span className="relative z-10">
+              {redirecting ? "Opening payment…" : needsPayment ? `Pay ৳${price} & Start` : "Start Assessment"}
+            </span>
             {canStart && (
               <svg className="w-5 h-5 relative z-10 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
@@ -242,7 +339,12 @@ export default function AmBatteryQuiz() {
         candidateInfo,
         consentAck,
         consentVersion: config.consent?.version,
+        payment: paymentProof,
       });
+      if (paymentProof) {
+        clearProof("selection", slug);
+        clearIntake("selection", slug);
+      }
       navigate(`/selection/${slug}/result/${res.responseId}`);
     } catch (err: any) {
       alert(err.message || "Failed to submit. Please try again.");
@@ -254,7 +356,7 @@ export default function AmBatteryQuiz() {
     <div className="relative min-h-screen bg-[#FAF7F2] overflow-x-hidden lg:pl-[50px] pt-24 pb-24 px-4 sm:px-6">
       <SharedBackground />
       
-      <div className="max-w-3xl mx-auto relative z-10">
+      <div className="max-w-6xl mx-auto relative z-10">
         
         {/* Progress Bar */}
         <div className="mb-8 bg-white/80 p-4 border border-[#C8D0C0]/50 backdrop-blur-sm shadow-sm">

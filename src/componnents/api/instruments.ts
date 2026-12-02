@@ -5,6 +5,7 @@ import type {
   QuizInstrument,
   SubmitResponseResult,
 } from "../types/instrument";
+import { proofHeaders, type PaymentProof } from "./payments";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 
@@ -20,9 +21,10 @@ export async function fetchInstrumentDetails(slug: string): Promise<InstrumentDe
   return res.data.instrument;
 }
 
-export async function fetchQuizConfig(slug: string): Promise<QuizInstrument> {
-  const res = await api.get(`/instruments/${slug}/quiz`);
-  return res.data.instrument;
+/** With a payment proof, a paid test comes back unlocked (questions included). */
+export async function fetchQuizConfig(slug: string, proof?: PaymentProof | null): Promise<QuizInstrument> {
+  const res = await api.get(`/instruments/${slug}/quiz`, { headers: proofHeaders(proof || null) });
+  return { ...res.data.instrument, locked: !!res.data.locked };
 }
 
 export async function submitAnswers(
@@ -31,7 +33,7 @@ export async function submitAnswers(
   consentAck?: boolean,
   consentVersion?: string,
   personalInfo?: Record<string, any>,
-  extra?: { researchConsent?: boolean; parentGuardianName?: string }
+  extra?: { researchConsent?: boolean; parentGuardianName?: string; payment?: PaymentProof | null }
 ): Promise<SubmitResponseResult> {
   const res = await api.post(`/instruments/${slug}/submit`, {
     answers,
@@ -40,6 +42,7 @@ export async function submitAnswers(
     personalInfo,
     researchConsent: !!extra?.researchConsent,
     parentGuardianName: extra?.parentGuardianName,
+    payment: extra?.payment || undefined,
   });
   return res.data;
 }

@@ -4,6 +4,9 @@ import { CONSENT_STATEMENT_VERSION } from "../../config/legal";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { fetchImageQuizDetails } from "../api/imageQuizPublic";
+import { saveIntake, startCheckout } from "../api/payments";
+import AssessmentDetailsCard from "../AssessmentDetailsCard";
+import { bandPageByKey, intelligenceBanner, resolveIntelligenceBand } from "../../data/intelligenceBands";
 
 interface QuizDetails {
   slug: string;
@@ -12,6 +15,7 @@ interface QuizDetails {
   coverImage?: string;
   price: number;
   itemCount: number;
+  ageGroup?: string;
 }
 
 // CandidateInfo form state
@@ -20,7 +24,7 @@ interface CandidateInfo {
   name: string;
   institution: string;
   language: "bn" | "en";
-  paymentMethod: string;
+  phone: string;
 }
 
 export default function ImageQuizDetailsPublic() {
@@ -37,8 +41,9 @@ export default function ImageQuizDetailsPublic() {
     name: "",
     institution: "",
     language: "bn",
-    paymentMethod: "",
+    phone: "",
   });
+  const [redirecting, setRedirecting] = useState(false);
   const [formError, setFormError] = useState("");
   const [consentAck, setConsentAck] = useState(false);
 
@@ -54,7 +59,7 @@ export default function ImageQuizDetailsPublic() {
     setShowForm(true);
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError("");
 
@@ -62,8 +67,9 @@ export default function ImageQuizDetailsPublic() {
       setFormError("ইমেইল আবশ্যক।");
       return;
     }
-    if (!formData.paymentMethod) {
-      setFormError("পেমেন্ট অপশন বেছে নিন।");
+    const isPaid = (quiz?.price ?? 0) > 0;
+    if (isPaid && !/^\+?[0-9][0-9\s-]{6,18}$/.test(formData.phone.trim())) {
+      setFormError("পেমেন্টের জন্য সঠিক মোবাইল নম্বর দিন।");
       return;
     }
 
@@ -84,7 +90,26 @@ export default function ImageQuizDetailsPublic() {
       JSON.stringify(formData)
     );
 
-    navigate(`/image-quiz/${slug}/quiz`);
+    if (!isPaid) {
+      navigate(`/image-quiz/${slug}/quiz`);
+      return;
+    }
+
+    // Paid test: pay on SSLCOMMERZ first; the questions open on return.
+    saveIntake("iq", slug!, { candidateInfo: formData, consentVersion: CONSENT_STATEMENT_VERSION });
+    setRedirecting(true);
+    try {
+      await startCheckout({
+        type: "iq",
+        slug: slug!,
+        customer: { name: formData.name.trim() || "Participant", email: formData.email.trim(), phone: formData.phone.trim() },
+        returnPath: `/image-quiz/${slug}/quiz`,
+        productName: quiz?.name?.bn || quiz?.name?.en,
+      });
+    } catch (err: any) {
+      setFormError(err.message || "পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।");
+      setRedirecting(false);
+    }
   };
 
   const handleInputChange = (
@@ -98,20 +123,20 @@ export default function ImageQuizDetailsPublic() {
   // ==========================================
   if (loading) {
     return (
-      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[50px]">
+      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2]">
         <div className="w-16 h-16 relative flex items-center justify-center animate-[spin_4s_linear_infinite]">
           <svg className="w-10 h-10 text-[#5DBB4D]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
           </svg>
         </div>
-        <p className="mt-6 text-black font-bold tracking-[0.2em] uppercase text-sm">লোড হচ্ছে...</p>
+        <p className="mt-6 text-[#A38771] font-bold tracking-[0.2em] uppercase text-xs">লোড হচ্ছে...</p>
       </div>
     );
   }
 
   if (error || !quiz) {
     return (
-      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[50px] px-4">
+      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] px-4">
         <div className="bg-white border border-[#EAEFF0] px-8 py-8 text-center max-w-md shadow-sm rounded-sm">
           <p className="text-black font-serif text-lg tracking-wide">{error || "Details not found"}</p>
         </div>
@@ -119,8 +144,11 @@ export default function ImageQuizDetailsPublic() {
     );
   }
 
+  const band = resolveIntelligenceBand(quiz);
+  const banner = intelligenceBanner(quiz);
+
   return (
-    <div className="relative w-full min-h-screen flex flex-col bg-[#FAF7F2] overflow-hidden lg:pl-[50px]">
+    <div className="relative w-full min-h-screen flex flex-col bg-[#FAF7F2] overflow-hidden">
       <svg width="0" height="0" className="absolute">
         <defs>
           <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -144,7 +172,7 @@ export default function ImageQuizDetailsPublic() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#EAEFF0]/80 rounded-full blur-[150px] pointer-events-none z-0"></div>
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#F0EBE6]/80 rounded-full blur-[150px] pointer-events-none z-0"></div>
 
-      <div className="w-full pt-24 pb-20 px-4 sm:px-6 lg:px-10 max-w-4xl mx-auto relative z-10 flex-1 flex flex-col justify-center">
+      <div className="w-full min-h-screen pt-[124px] pb-16 px-4 sm:px-6 flex items-center justify-center relative z-10">
 
         <AnimatePresence mode="wait">
           {!showForm ? (
@@ -153,76 +181,33 @@ export default function ImageQuizDetailsPublic() {
                ============================== */
             <motion.div
               key="details"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="bg-white/90 backdrop-blur-md border border-[#EAEFF0] shadow-[0_15px_40px_rgba(0,0,0,0.05)] flex flex-col relative rounded-xl"
+              className="w-full max-w-3xl"
             >
-              {/* Image Section */}
-              <div className="relative w-full aspect-[4/3] max-h-[520px] overflow-hidden bg-[#FAF7F2] rounded-t-xl">
-                <img
-                  src={quiz.coverImage || "/placeholder.png"}
-                  alt={quiz.name?.en || quiz.name?.bn}
-                  className="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-1000 ease-out"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = "/placeholder.png";
-                  }}
-                />
-
-                {quiz.price === 0 && (
-                  <div className="absolute top-6 right-6 bg-[#C8D0C0] text-black text-sm font-bold px-6 py-2.5 tracking-[0.2em] uppercase shadow-sm rounded-full">
-                    বিনামূল্যে
-                  </div>
-                )}
-              </div>
-
-              {/* Content Section */}
-              <div className="p-8 sm:p-12 md:p-16 relative z-10">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-6 font-serif tracking-tight leading-tight drop-shadow-sm">
-                  {quiz.name?.bn || quiz.name?.en}
-                </h1>
-
-                <div className="flex items-center gap-3 mb-8 flex-wrap">
-                  <span className="bg-[#FAF7F2] border border-[#C8D0C0]/50 text-gray-500 text-xs font-bold px-4 py-2 uppercase tracking-widest rounded-full">
-                    {quiz.itemCount} টি প্রশ্ন
-                  </span>
-                  <span className="bg-blue-50 border border-blue-100 text-blue-600 text-xs font-bold px-4 py-2 uppercase tracking-widest rounded-full">
-                    Intelligence Assessment
-                  </span>
-                </div>
-
-                {(quiz.description?.bn || quiz.description?.en) && (
-                  <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-12 lato-regular">
-                    {quiz.description?.bn || quiz.description?.en}
-                  </p>
-                )}
-
-                {/* Price & Action */}
-                <div className="flex flex-col sm:flex-row items-center gap-6 justify-between pt-8 border-t border-[#EAEFF0] mt-auto">
-                  <div className="text-center sm:text-left w-full sm:w-auto">
-                    <p className="text-xs uppercase tracking-[0.2em] font-medium text-gray-400 mb-2">পরীক্ষার ফি</p>
-                    <p className="text-4xl font-serif text-black font-bold">
-                      {quiz.price > 0 ? `৳ ${quiz.price}` : "বিনামূল্যে"}
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={handleStartClick}
-                    className="w-full sm:w-auto relative overflow-hidden bg-gradient-to-r from-[#2563EB] to-[#5DBB4D] text-white font-bold text-lg py-4 px-12 shadow-[0_8px_20px_rgba(37,99,235,0.25)] hover:shadow-[0_12px_30px_rgba(37,99,235,0.35)] transition-all duration-300 flex justify-center items-center gap-3 group uppercase tracking-widest rounded-full"
-                  >
-                    <span className="relative z-10">পরীক্ষা শুরু করুন</span>
-                    <svg
-                      className="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform duration-300"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
+              <AssessmentDetailsCard
+                coverImage={intelligenceBanner(quiz)}
+                eyebrow={band ? `Intelligence Assessment · ${band.ageLabel}` : "Intelligence Assessment"}
+                title={quiz.name?.bn || quiz.name?.en}
+                subtitle={quiz.name?.bn && quiz.name?.en ? quiz.name.en : undefined}
+                description={quiz.description?.bn || quiz.description?.en}
+                chips={[
+                  { icon: "list", label: `${quiz.itemCount} টি প্রশ্ন` },
+                  ...(band?.band ? [{ icon: "tag" as const, label: band.band }] : []),
+                ]}
+                badge={quiz.price === 0 ? "বিনামূল্যে" : undefined}
+                feeLabel="পরীক্ষার ফি"
+                feeText={quiz.price > 0 ? `৳ ${quiz.price}` : "বিনামূল্যে"}
+                buttonText="পরীক্ষা শুরু করুন"
+                onStart={handleStartClick}
+                backLabel={band ? band.ageLabel : "সব পরীক্ষা"}
+                onBack={() => {
+                  const bp = band ? bandPageByKey(band.key) : undefined;
+                  navigate(bp ? `/image-quiz/age/${bp.slug}` : "/image-quiz");
+                }}
+              />
             </motion.div>
           ) : (
             /* ==============================
@@ -234,34 +219,34 @@ export default function ImageQuizDetailsPublic() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="bg-white/95 backdrop-blur-md border border-[#EAEFF0] shadow-[0_20px_60px_rgba(0,0,0,0.08)] rounded-2xl overflow-hidden"
+              className="w-full max-w-3xl mx-auto bg-white border border-[#E8E4DC] shadow-[0_24px_60px_rgba(40,30,20,0.08)] rounded-2xl overflow-hidden"
             >
               {/* Form Header */}
-              <div className="bg-gradient-to-r from-[#2563EB] to-[#5DBB4D] px-8 py-8 text-white text-center">
-                <div className="inline-flex items-center justify-center w-14 h-14 bg-white/20 rounded-full mb-4">
-                  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                  </svg>
-                </div>
-                <h2 className="text-2xl font-bold font-serif mb-1">পরীক্ষার্থীর তথ্য</h2>
-                <p className="text-white/80 text-sm">পরীক্ষা শুরু করার আগে নিচের তথ্যটি পূরণ করুন</p>
-                <div className="mt-3 text-white/70 text-xs font-semibold uppercase tracking-widest">
-                  {quiz.name?.bn || quiz.name?.en}
+              <div className="flex items-center gap-5 bg-[#FAF7F2] border-b border-[#E8E4DC] px-6 sm:px-10 py-6">
+                {banner && (
+                  <img src={banner} alt="" className="hidden sm:block w-32 aspect-video object-cover rounded-md border border-[#E8E4DC]" />
+                )}
+                <div className="min-w-0">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A38771]">
+                    {band ? `${band.ageLabel}${band.band ? ` · ${band.band}` : ""}` : "Intelligence Assessment"}
+                  </span>
+                  <h2 className="mt-1 text-2xl font-serif font-bold text-[#2C3338]">পরীক্ষার্থীর তথ্য</h2>
+                  <p className="mt-0.5 text-sm text-[#7A8691] line-clamp-1">{quiz.name?.bn || quiz.name?.en}</p>
                 </div>
               </div>
 
               {/* Form Body */}
-              <form onSubmit={handleFormSubmit} className="p-8 sm:p-12">
+              <form onSubmit={handleFormSubmit} className="p-6 sm:p-10">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
                   {/* Email (Required) */}
                   <div className="sm:col-span-2">
-                    <label className="block text-sm font-bold text-gray-700 mb-2">
-                      ইমেইল <span className="text-red-500">*</span>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">
+                      ইমেইল <span className="text-[#A38771]">*</span>
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-5 h-5 text-[#A0AAB2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                       </div>
@@ -272,17 +257,17 @@ export default function ImageQuizDetailsPublic() {
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder="আপনার ইমেইল লিখুন"
-                        className="w-full pl-12 pr-4 py-3.5 border-2 border-[#EAEFF0] rounded-xl focus:outline-none focus:border-[#2563EB] transition-colors text-gray-800 bg-[#FAFAFA]"
+                        className="w-full pl-12 pr-4 py-3.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-[#2C3338] bg-[#FAF7F2]/60"
                       />
                     </div>
                   </div>
 
                   {/* Name */}
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">নাম</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">নাম</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-5 h-5 text-[#A0AAB2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
                       </div>
@@ -292,17 +277,17 @@ export default function ImageQuizDetailsPublic() {
                         value={formData.name}
                         onChange={handleInputChange}
                         placeholder="আপনার নাম লিখুন"
-                        className="w-full pl-12 pr-4 py-3.5 border-2 border-[#EAEFF0] rounded-xl focus:outline-none focus:border-[#2563EB] transition-colors text-gray-800 bg-[#FAFAFA]"
+                        className="w-full pl-12 pr-4 py-3.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-[#2C3338] bg-[#FAF7F2]/60"
                       />
                     </div>
                   </div>
 
                   {/* Institution */}
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">শিক্ষা প্রতিষ্ঠানের নাম</label>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">শিক্ষা প্রতিষ্ঠানের নাম</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-5 h-5 text-[#A0AAB2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
                         </svg>
                       </div>
@@ -312,19 +297,19 @@ export default function ImageQuizDetailsPublic() {
                         value={formData.institution}
                         onChange={handleInputChange}
                         placeholder="প্রতিষ্ঠানের নাম লিখুন"
-                        className="w-full pl-12 pr-4 py-3.5 border-2 border-[#EAEFF0] rounded-xl focus:outline-none focus:border-[#2563EB] transition-colors text-gray-800 bg-[#FAFAFA]"
+                        className="w-full pl-12 pr-4 py-3.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-[#2C3338] bg-[#FAF7F2]/60"
                       />
                     </div>
                   </div>
 
                   {/* Language */}
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">
-                      ভাষা নির্বাচন <span className="text-red-500">*</span>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">
+                      ভাষা নির্বাচন <span className="text-[#A38771]">*</span>
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg className="w-5 h-5 text-[#A0AAB2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
                         </svg>
                       </div>
@@ -333,7 +318,7 @@ export default function ImageQuizDetailsPublic() {
                         value={formData.language}
                         onChange={handleInputChange}
                         required
-                        className="w-full pl-12 pr-4 py-3.5 border-2 border-[#EAEFF0] rounded-xl focus:outline-none focus:border-[#2563EB] transition-colors text-gray-800 bg-[#FAFAFA] appearance-none cursor-pointer"
+                        className="w-full pl-12 pr-4 py-3.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-[#2C3338] bg-[#FAF7F2]/60 appearance-none cursor-pointer"
                       >
                         <option value="bn">বাংলা</option>
                         <option value="en">English</option>
@@ -346,39 +331,36 @@ export default function ImageQuizDetailsPublic() {
                     </div>
                   </div>
 
-                  {/* Payment */}
-                  <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">
-                      পেমেন্ট অপশন <span className="text-red-500">*</span>
-                    </label>
-                    <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-                        </svg>
-                      </div>
-                      <select
-                        name="paymentMethod"
-                        value={formData.paymentMethod}
-                        onChange={handleInputChange}
-                        required
-                        className="w-full pl-12 pr-4 py-3.5 border-2 border-[#EAEFF0] rounded-xl focus:outline-none focus:border-[#2563EB] transition-colors text-gray-800 bg-[#FAFAFA] appearance-none cursor-pointer"
-                      >
-                        <option value="">পেমেন্ট পদ্ধতি বেছে নিন</option>
-                        <option value="bkash">bKash</option>
-                        <option value="nagad">Nagad</option>
-                        <option value="rocket">Rocket</option>
-                        <option value="card">ক্রেডিট/ডেবিট কার্ড</option>
-                        {quiz.price === 0 && <option value="free">বিনামূল্যে</option>}
-                      </select>
-                      <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
-                        <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                        </svg>
+                  {/* Mobile (paid tests: needed by the payment gateway) */}
+                  {quiz.price > 0 && (
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">
+                        মোবাইল নম্বর <span className="text-[#A38771]">*</span>
+                      </label>
+                      <div className="relative">
+                        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                          <svg className="w-5 h-5 text-[#A0AAB2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                          </svg>
+                        </div>
+                        <input
+                          type="tel"
+                          name="phone"
+                          autoComplete="tel"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          placeholder="01XXXXXXXXX"
+                          className="w-full pl-12 pr-4 py-3.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-[#2C3338] bg-[#FAF7F2]/60"
+                        />
                       </div>
                     </div>
-                  </div>
+                  )}
 
+                  {quiz.price > 0 && (
+                    <p className="sm:col-span-2 text-xs text-[#596573] bg-[#FAF7F2] border-l-2 border-[#D4BCA6] px-4 py-3">
+                      ফি ৳{quiz.price}। নিরাপদ SSLCOMMERZ পেজে পেমেন্ট করবেন (বিকাশ, নগদ, রকেট, কার্ড ইত্যাদি); পেমেন্টের পরপরই প্রশ্ন শুরু হবে। আমরা কখনো আপনার কার্ড নম্বর, PIN বা OTP দেখি না।
+                    </p>
+                  )}
                 </div>
 
                 {/* Data notice, booking summary & consent (Privacy §7, §10; Terms §4, §8) */}
@@ -397,7 +379,7 @@ export default function ImageQuizDetailsPublic() {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm font-medium"
+                    className="mt-4 p-4 bg-red-50 border border-red-200 rounded-md text-red-700 text-sm font-medium"
                   >
                     {formError}
                   </motion.div>
@@ -408,15 +390,16 @@ export default function ImageQuizDetailsPublic() {
                   <button
                     type="button"
                     onClick={() => setShowForm(false)}
-                    className="flex-1 py-4 border-2 border-[#EAEFF0] text-gray-600 font-bold uppercase tracking-widest rounded-full hover:border-gray-300 hover:bg-gray-50 transition-all duration-300"
+                    className="sm:w-48 py-3.5 border border-[#E8E4DC] text-[#596573] text-sm font-bold uppercase tracking-widest rounded-md hover:border-[#A38771] hover:text-[#2C3338] transition-colors duration-300 cursor-pointer"
                   >
                     ← পিছনে যান
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 bg-gradient-to-r from-[#2563EB] to-[#5DBB4D] text-white font-bold uppercase tracking-widest py-4 rounded-full shadow-[0_8px_20px_rgba(37,99,235,0.25)] hover:shadow-[0_12px_30px_rgba(37,99,235,0.35)] transition-all duration-300 flex items-center justify-center gap-3 group"
+                    disabled={redirecting}
+                    className="flex-1 bg-[#2C3338] hover:bg-[#1E3A34] text-white text-sm font-bold uppercase tracking-[0.18em] py-3.5 rounded-md transition-colors duration-300 flex items-center justify-center gap-3 group cursor-pointer"
                   >
-                    <span>পরীক্ষা শুরু করুন</span>
+                    <span>{redirecting ? "পেমেন্ট পেজ খুলছে…" : quiz.price > 0 ? `৳${quiz.price} পরিশোধ করে শুরু করুন` : "পরীক্ষা শুরু করুন"}</span>
                     <svg
                       className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
                       fill="none"
@@ -429,7 +412,7 @@ export default function ImageQuizDetailsPublic() {
                 </div>
 
                 {/* Privacy note */}
-                <p className="text-center text-xs text-gray-400 mt-4">
+                <p className="text-center text-xs text-[#A0AAB2] mt-4">
                   আপনার তথ্য সম্পূর্ণ নিরাপদ এবং কারো সাথে শেয়ার করা হবে না।
                 </p>
               </form>

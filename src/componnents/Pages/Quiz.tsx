@@ -5,8 +5,7 @@ import { QuizInstrument } from "../types/instrument";
 import { fetchQuizConfig, submitAnswers } from "../api/instruments";
 import { PolicyCheckbox, PolicyLink, ResearchConsentLabel, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
 import { CONSENT_STATEMENT_VERSION, isResearchEligible } from "../../config/legal";
-import AssessmentCoverPage from "../AssessmentCoverPage";
-import AssessmentAboutPage from "../AssessmentAboutPage";
+import { clearIntake, clearProof, getProof, readIntake, saveIntake, startCheckout, type PaymentProof } from "../api/payments";
 
 interface NormalizedQuestion {
   id: string;
@@ -30,6 +29,12 @@ function normalizeQuestions(instrument: QuizInstrument): NormalizedQuestion[] {
         scale: "likert5",
       })
     );
+    // Show the first interest item (A1) in the middle of Part A instead of first.
+    // Display order only — answers are keyed by id, so scoring is unaffected.
+    if (list.length > 2) {
+      const [first] = list.splice(0, 1);
+      list.splice(Math.floor(list.length / 2), 0, first);
+    }
     data.items.B.forEach((it: any) =>
       list.push({
         id: it.id,
@@ -123,7 +128,7 @@ function normalizeQuestions(instrument: QuizInstrument): NormalizedQuestion[] {
 function LayoutWrapper({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative w-full min-h-screen flex flex-col bg-[#FAF7F2] lg:pl-[50px] pt-28 pb-20 px-4 sm:px-6">
-      <div className="relative z-10 w-full max-w-3xl mx-auto flex-1 flex flex-col justify-center">
+      <div className="relative z-10 w-full max-w-6xl mx-auto flex-1 flex flex-col justify-center">
         {children}
       </div>
     </div>
@@ -211,13 +216,17 @@ export default function Quiz() {
   // Privacy Policy §10: separate, optional, never pre-ticked
   const [researchConsent, setResearchConsent] = useState(false);
   const [paymentAcknowledged, setPaymentAcknowledged] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState("bKash");
+  // SSLCOMMERZ: proof of a paid, unused payment for this test
+  const [paymentProof, setPaymentProof] = useState<PaymentProof | null>(null);
+  const [redirecting, setRedirecting] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
 
   // Participant Information Form
   const [participantInfo, setParticipantInfo] = useState({
     name: "",
     email: "",
     institution: "",
+    phone: "",
     age: "",
     gender: "",
     studyStatus: "",
@@ -232,9 +241,26 @@ export default function Quiz() {
 
   useEffect(() => {
     if (!slug) return;
-    fetchQuizConfig(slug).then((inst) => {
+    const proof = getProof("test", slug);
+    fetchQuizConfig(slug, proof).then((inst) => {
       setInstrument(inst);
       setQuestions(normalizeQuestions(inst));
+      const paidAndUnlocked = (inst.price ?? 0) > 0 && !inst.locked && !!proof;
+      if (paidAndUnlocked) {
+        // Back from the gateway: restore the form and go straight to the questions
+        setPaymentProof(proof);
+        const saved = readIntake<any>("test", slug);
+        if (saved) {
+          setParticipantInfo((p) => ({ ...p, ...saved.participantInfo }));
+          setConsentChecked(!!saved.consentChecked);
+          setResearchConsent(!!saved.researchConsent);
+          setPaymentAcknowledged(true);
+          if (saved.lang) setLang(saved.lang);
+          setHasStarted(true);
+        }
+      } else if (proof) {
+        clearProof("test", slug); // used or not valid any more
+      }
       setLoading(false);
     });
   }, [slug]);
@@ -268,8 +294,37 @@ export default function Quiz() {
       (participantInfo.extra?.edu_qual || "") !== "" &&
       (participantInfo.extra?.duration_band || "") !== ""
     : participantInfo.age !== "" && participantInfo.gender !== "" && participantInfo.studyStatus !== "";
+  const isPhoneValid = /^\+?[0-9][0-9\s-]{6,18}$/.test(participantInfo.phone.trim());
+  const needsPayment = testFee > 0 && !paymentProof;
   const canStartAssessment =
-    consentChecked && isEmailValid && isDemographicInfoValid && paymentAcknowledged;
+    consentChecked && isEmailValid && isDemographicInfoValid && paymentAcknowledged && (!needsPayment || isPhoneValid);
+
+  // Paid test: save the form, then go to SSLCOMMERZ. Free (or already paid): start now.
+  const handleBegin = async () => {
+    if (!needsPayment) {
+      setHasStarted(true);
+      return;
+    }
+    setCheckoutError("");
+    setRedirecting(true);
+    saveIntake("test", slug!, { participantInfo, consentChecked, researchConsent, lang });
+    try {
+      await startCheckout({
+        type: "test",
+        slug: slug!,
+        customer: {
+          name: participantInfo.name.trim() || "Participant",
+          email: participantInfo.email.trim(),
+          phone: participantInfo.phone.trim(),
+        },
+        returnPath: `/tests/${slug}/quiz`,
+        productName: testName,
+      });
+    } catch (e: any) {
+      setCheckoutError(e.message || "Could not start the payment.");
+      setRedirecting(false);
+    }
+  };
 
   // ---------------------------------------------------------------------
   // Intake fields, in the order required for each instrument
@@ -439,13 +494,15 @@ export default function Quiz() {
       name: participantInfo.name.trim(),
       email: participantInfo.email.trim(),
       institution: participantInfo.institution.trim(),
+      phone: participantInfo.phone.trim() || undefined,
       age: participantInfo.age,
       gender: participantInfo.gender,
       studyStatus: participantInfo.studyStatus,
       referral: participantInfo.referral,
       referralOrganisation: participantInfo.referralOrganisation.trim(),
       ...participantInfo.extra,
-      paymentMethod: testFee > 0 ? paymentMethod : "Free",
+      paymentMethod: testFee > 0 ? "SSLCOMMERZ" : "Free",
+      paymentTranId: paymentProof?.tranId,
       fee: testFee,
     };
 
@@ -456,8 +513,12 @@ export default function Quiz() {
         consentChecked,
         instrument?.data?.consent?.version || CONSENT_STATEMENT_VERSION,
         payloadPersonalInfo,
-        { researchConsent: researchEligible && researchConsent }
+        { researchConsent: researchEligible && researchConsent, payment: paymentProof }
       );
+      if (paymentProof) {
+        clearProof("test", slug!);
+        clearIntake("test", slug!);
+      }
 
       setSubmitting(false);
       if (result.paymentRequired) {
@@ -535,7 +596,7 @@ export default function Quiz() {
     return (
       <div className="relative w-full min-h-screen bg-[#F7F3EB] pt-24 pb-20 px-3 sm:px-6 lg:pl-[50px]">
         {/* Floating Top Control Bar with Language Toggle & Quick Action */}
-        <div className="max-w-[210mm] mx-auto mb-6 flex flex-col sm:flex-row justify-between items-center gap-4 bg-white border border-[#A68966]/40 p-4 rounded-xs shadow-xs sticky top-20 z-30 backdrop-blur-md bg-white/95">
+        <div className="max-w-6xl mx-auto mb-6 flex flex-col sm:flex-row justify-between items-center gap-4 bg-white border border-[#A68966]/40 p-4 rounded-xs shadow-xs sticky top-20 z-30 backdrop-blur-md bg-white/95">
           <button
             type="button"
             onClick={() => navigate("/tests")}
@@ -554,30 +615,8 @@ export default function Quiz() {
           </div>
         </div>
 
-        {/* Page 1: Assessment Cover Page */}
-        <div className="mb-10">
-          <AssessmentCoverPage
-            scaleKey={slug}
-            language={lang}
-            participantName={participantInfo.name || undefined}
-            age={participantInfo.age || undefined}
-            sex={participantInfo.gender || undefined}
-            role={participantInfo.extra?.role || undefined}
-            childrenInfo={participantInfo.extra?.children || undefined}
-            formType={participantInfo.extra?.form_type || undefined}
-            marriageDuration={participantInfo.extra?.duration_band || undefined}
-            ageRange={participantInfo.extra?.age_range || undefined}
-            isSample={!participantInfo.name}
-          />
-        </div>
-
-        {/* Page 2: About This Assessment (Intro Page) */}
-        <div className="mb-12">
-          <AssessmentAboutPage scaleKey={slug} language={lang} />
-        </div>
-
         {/* Target of #intake-form: Intake, Consent, & Fee Acknowledgement */}
-        <div id="intake-form" className="max-w-[210mm] mx-auto scroll-mt-28">
+        <div id="intake-form" className="max-w-6xl mx-auto scroll-mt-28">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -604,7 +643,7 @@ export default function Quiz() {
                 ⏱ {instrument.estimatedMinutes?.[0]}–{instrument.estimatedMinutes?.[1]} {lang === "en" ? "Minutes" : "মিনিট"}
               </span>
               <span className="px-3.5 py-1.5 bg-white border border-[#EAEFF0] rounded-sm">
-                📝 {questions.length} {lang === "en" ? "Items" : "প্রশ্ন"}
+                📝 {instrument.itemCount ?? questions.length} {lang === "en" ? "Items" : "প্রশ্ন"}
               </span>
               <span className="px-3.5 py-1.5 bg-white border border-[#EAEFF0] rounded-sm font-semibold text-[#2C3338]">
                 💳 {lang === "en" ? "Fee:" : "ফি:"} {testFee > 0 ? `৳ ${testFee}` : (lang === "en" ? "Free" : "বিনামূল্যে")}
@@ -703,28 +742,31 @@ export default function Quiz() {
                 )}
               </p>
 
-              {testFee > 0 && (
+              {needsPayment && (
                 <div className="mb-5">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">
-                    {lang === "en" ? "Payment Method" : "পেমেন্ট মাধ্যম"}
+                  <label htmlFor="p_phone" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
+                    {lang === "en" ? "Mobile Number (for payment)" : "মোবাইল নম্বর (পেমেন্টের জন্য)"} <span className="text-red-500">*</span>
                   </label>
-                  <div className="grid grid-cols-3 gap-3">
-                    {["bKash", "Nagad", "Card"].map((method) => (
-                      <button
-                        key={method}
-                        type="button"
-                        onClick={() => setPaymentMethod(method)}
-                        className={`py-3 px-2 border text-xs sm:text-sm font-bold uppercase tracking-wider rounded-sm transition-all ${
-                          paymentMethod === method
-                            ? "bg-[#2C3338] text-white border-[#2C3338] shadow-sm"
-                            : "bg-white text-[#596573] border-[#EAEFF0] hover:border-[#A38771]"
-                        }`}
-                      >
-                        {method}
-                      </button>
-                    ))}
-                  </div>
+                  <input
+                    id="p_phone"
+                    type="tel"
+                    autoComplete="tel"
+                    value={participantInfo.phone}
+                    onChange={(e) => setParticipantInfo((p) => ({ ...p, phone: e.target.value }))}
+                    placeholder="01XXXXXXXXX"
+                    className={inputCls}
+                  />
+                  <p className="text-[11px] text-[#7A8691] mt-1">
+                    {lang === "en"
+                      ? "You will pay on the secure SSLCOMMERZ page (bKash, Nagad, Rocket, cards and more). The questions open right after payment."
+                      : "নিরাপদ SSLCOMMERZ পেজে পেমেন্ট করবেন (বিকাশ, নগদ, রকেট, কার্ড ইত্যাদি)। পেমেন্টের পরপরই প্রশ্ন শুরু হবে।"}
+                  </p>
                 </div>
+              )}
+              {testFee > 0 && paymentProof && (
+                <p className="mb-5 text-xs font-semibold text-[#1E3A34] bg-[#EEF5EC] border border-[#CFE3CA] px-4 py-2.5 rounded-sm">
+                  {lang === "en" ? "Payment received. You can start the questions." : "পেমেন্ট সম্পন্ন হয়েছে। প্রশ্ন শুরু করতে পারেন।"}
+                </p>
               )}
 
               {/* Payment Terms Checkbox */}
@@ -748,18 +790,27 @@ export default function Quiz() {
             {!canStartAssessment && (
               <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-sm">
                 {lang === "en"
-                  ? "Please give consent, complete every field marked *, enter a valid email, and acknowledge the fee terms to begin."
-                  : "অনুগ্রহ করে সম্মতি দিন, * চিহ্নিত সব ঘর পূরণ করুন, সঠিক ইমেইল দিন এবং ফি-এর শর্তাবলীতে সম্মতি দিন।"}
+                  ? `Please give consent, complete every field marked *, enter a valid email${needsPayment ? " and mobile number" : ""}, and acknowledge the fee terms to begin.`
+                  : `অনুগ্রহ করে সম্মতি দিন, * চিহ্নিত সব ঘর পূরণ করুন, সঠিক ইমেইল${needsPayment ? " ও মোবাইল নম্বর" : ""} দিন এবং ফি-এর শর্তাবলীতে সম্মতি দিন।`}
               </p>
             )}
 
             {/* START BUTTON */}
+            {checkoutError && (
+              <p className="text-xs text-red-700 bg-red-50 border border-red-200 px-4 py-2.5 rounded-sm">{checkoutError}</p>
+            )}
             <button
-              disabled={!canStartAssessment}
-              onClick={() => setHasStarted(true)}
+              disabled={!canStartAssessment || redirecting}
+              onClick={handleBegin}
               className="w-full bg-[#2C3338] hover:bg-black disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white font-bold text-sm uppercase tracking-[0.2em] py-4 sm:py-5 transition-all duration-300 flex justify-center items-center gap-3 rounded-sm shadow-md"
             >
-              <span>{lang === "en" ? "Begin Assessment" : "মূল্যায়ন শুরু করুন"}</span>
+              <span>
+                {redirecting
+                  ? lang === "en" ? "Opening payment…" : "পেমেন্ট পেজ খুলছে…"
+                  : needsPayment
+                  ? lang === "en" ? `Pay ৳${testFee} & Begin` : `৳${testFee} পরিশোধ করে শুরু করুন`
+                  : lang === "en" ? "Begin Assessment" : "মূল্যায়ন শুরু করুন"}
+              </span>
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -777,7 +828,7 @@ export default function Quiz() {
   if (isMcrrs && careDone) {
     return (
       <LayoutWrapper>
-        <div className="w-full max-w-2xl mx-auto">
+        <div className="w-full max-w-6xl mx-auto">
           <div className="flex justify-end mb-4">
             <LanguageToggle lang={lang} onToggle={setLang} />
           </div>

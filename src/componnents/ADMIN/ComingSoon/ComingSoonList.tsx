@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Pagination, useClientPage } from "../ui/AdminUI";
 import { Link } from "react-router-dom";
 import {
   fetchComingSoonAdminList,
@@ -11,6 +12,7 @@ const BASE = "/dashboard/admin/why-not-you/coming-soon";
 
 export default function ComingSoonList() {
   const [rows, setRows] = useState<ComingSoonAssessment[]>([]);
+  const paged = useClientPage(rows, 10);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busySlug, setBusySlug] = useState<string | null>(null);
@@ -94,7 +96,7 @@ export default function ComingSoonList() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EFECE5]">
-              {rows.map((r) => (
+              {paged.pageItems.map((r) => (
                 <tr key={r._id} className="hover:bg-[#F9F6F0]/50 transition-colors">
                   <td className="px-6 py-3">
                     {r.coverImage ? (
@@ -143,6 +145,7 @@ export default function ComingSoonList() {
               ))}
             </tbody>
           </table>
+          <Pagination page={paged.page} totalPages={paged.totalPages} total={paged.total} onPage={paged.setPage} />
         </div>
       )}
     </div>

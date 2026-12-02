@@ -122,3 +122,63 @@ export const deleteBooking = (id: string) => unwrap<{ success: true }>(adminAxio
 
 export const fetchAdminOverview = () =>
   unwrap<{ newBookings: number; selectionWeek: number; intelligenceWeek: number }>(adminAxios.get("/admin/overview"));
+
+/* ------------------------------------------------------------------ */
+/* Sales & payments (SSLCOMMERZ)                                        */
+/* ------------------------------------------------------------------ */
+
+export type ProductType = "test" | "selection" | "iq";
+export type GatewayStatus = "initiated" | "paid" | "failed" | "cancelled";
+
+export interface PaymentRow {
+  _id: string;
+  tranId: string;
+  productType: ProductType;
+  productSlug: string;
+  productName: string;
+  amount: number;
+  currency: string;
+  status: GatewayStatus;
+  customer: { name: string; email: string; phone: string };
+  bankTranId?: string;
+  cardType?: string;
+  cardBrand?: string;
+  cardIssuer?: string;
+  storeAmount?: number;
+  riskLevel?: string;
+  riskTitle?: string;
+  failReason?: string;
+  paidAt?: string;
+  usedAt?: string;
+  responseId?: string;
+  createdAt: string;
+}
+
+export interface SalesSummary {
+  range: { from: string; to: string };
+  totals: {
+    revenue: number;
+    net: number;
+    sales: number;
+    buyers: number;
+    average: number;
+    paidNotUsed: number;
+    checkoutsStarted: number;
+    conversion: number;
+    statusCounts: Record<GatewayStatus, number>;
+  };
+  byProduct: { type: ProductType; slug: string; name: string; sales: number; revenue: number }[];
+  byType: { type: ProductType; sales: number; revenue: number }[];
+  daily: { date: string; sales: number; revenue: number }[];
+  topBuyers: { email: string; name: string; phone: string; purchases: number; spent: number; lastAt: string }[];
+}
+
+export const fetchSalesSummary = (p: { from?: string; to?: string }) =>
+  unwrap<SalesSummary>(adminAxios.get("/admin/payments/summary", { params: p }));
+
+export const fetchPayments = (p: { status?: string; type?: string; slug?: string; search?: string; from?: string; to?: string; page?: number; limit?: number }) =>
+  unwrap<{ payments: PaymentRow[]; products: { type: ProductType; slug: string; name: string }[]; pagination: Pagination }>(
+    adminAxios.get("/admin/payments", {
+      params: Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined && v !== "" && v !== "all")),
+    })
+  );

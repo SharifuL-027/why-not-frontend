@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Pagination, useClientPage } from "../ui/AdminUI";
 import { Link } from "react-router-dom";
 import { 
   deleteAmBattery, 
@@ -18,6 +19,7 @@ interface BatteryRow {
 
 export default function AmBatteryList() {
   const [batteries, setBatteries] = useState<BatteryRow[]>([]);
+  const paged = useClientPage(batteries, 10);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({});
@@ -117,7 +119,7 @@ export default function AmBatteryList() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EFECE5]">
-              {batteries.map((b) => (
+              {paged.pageItems.map((b) => (
                 <tr key={b._id} className="hover:bg-[#F9F6F0]/50 transition-colors">
                   
                   {/* Name */}
@@ -188,6 +190,7 @@ export default function AmBatteryList() {
               ))}
             </tbody>
           </table>
+          <Pagination page={paged.page} totalPages={paged.totalPages} total={paged.total} onPage={paged.setPage} />
         </div>
       )}
     </div>

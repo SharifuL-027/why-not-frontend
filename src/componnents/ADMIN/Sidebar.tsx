@@ -19,6 +19,7 @@ const ICONS = {
   image: "M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z",
   plus: "M12 4v16m8-8H4",
   clock: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+  sales: "M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z",
   users: "M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z",
 };
 
@@ -53,7 +54,10 @@ const Sidebar = () => {
   const groups: { label: string; items: Item[] }[] = [
     {
       label: "Overview",
-      items: [{ title: "Dashboard", path: BASE, icon: "dashboard", end: true }],
+      items: [
+        { title: "Dashboard", path: BASE, icon: "dashboard", end: true },
+        { title: "Sales & payments", path: `${BASE}/sales`, icon: "sales" },
+      ],
     },
     {
       label: "Submissions & requests",

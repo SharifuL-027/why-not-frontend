@@ -231,6 +231,20 @@ export default function AdminDashboard() {
             {tab.label}
           </button>
         ))}
+        <div className="ml-auto hidden md:flex items-center gap-2 pb-2">
+          <Link
+            to="/dashboard/admin/why-not-you/selection-submissions"
+            className="text-xs font-semibold px-3.5 py-2 border border-[#E3DCD0] bg-white rounded-sm hover:border-[#A38771] whitespace-nowrap"
+          >
+            Selection submissions →
+          </Link>
+          <Link
+            to="/dashboard/admin/why-not-you/intelligence-submissions"
+            className="text-xs font-semibold px-3.5 py-2 border border-[#E3DCD0] bg-white rounded-sm hover:border-[#A38771] whitespace-nowrap"
+          >
+            Intelligence submissions →
+          </Link>
+        </div>
       </div>
 
       {/* =========================================================================

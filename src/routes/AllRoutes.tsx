@@ -24,6 +24,9 @@ import ImageQuizList from "../componnents/ADMIN/ImageQuizList";
 import ImageQuizCreate from "../componnents/ADMIN/ImageQuizCreate";
 import ImageQuizItemManager from "../componnents/ADMIN/ImageQuizItemManager";
 import ImageQuizListPublic from "../componnents/Pages/ImageQuizListPublic";
+import ImageQuizBandPublic from "../componnents/Pages/ImageQuizBandPublic";
+import PaymentComplete from "../componnents/Pages/PaymentComplete";
+import Sales from "../componnents/ADMIN/Sales";
 import ImageQuizDetailsPublic from "../componnents/Pages/ImageQuizDetailsPublic";
 import ImageQuizTake from "../componnents/Pages/ImageQuizTake";
 import ImageQuizResult from "../componnents/Pages/ImageQuizResult";
@@ -114,6 +117,8 @@ const AllRoutes = () => {
         <Route path="/selection/:slug" element={<AmBatteryDetailsPublic />} />
         <Route path="/selection/:slug/quiz" element={<AmBatteryQuiz />} />
         <Route path="/image-quiz" element={<ImageQuizListPublic />} />
+        <Route path="/image-quiz/age/:band" element={<ImageQuizBandPublic />} />
+        <Route path="/payment/complete" element={<PaymentComplete />} />
         <Route path="/image-quiz/:slug" element={<ImageQuizDetailsPublic />} />
         <Route path="/image-quiz/:slug/quiz" element={<ImageQuizTake />} />
         <Route
@@ -157,6 +162,7 @@ const AllRoutes = () => {
       {/* Admin Routes */}
       <Route path="dashboard/admin/why-not-you" element={<AdminHome />}>
         <Route index element={<AdminDashboard />} />
+        <Route path="sales" element={<Sales />} />
         <Route path="bookings" element={<Bookings />} />
         <Route path="selection-submissions" element={<SelectionSubmissions />} />
         <Route path="intelligence-submissions" element={<IntelligenceSubmissions />} />

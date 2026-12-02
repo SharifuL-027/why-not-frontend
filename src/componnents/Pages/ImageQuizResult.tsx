@@ -151,7 +151,7 @@ export default function ImageQuizResult() {
   // Loading
   if (loading) {
     return (
-      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[50px] overflow-hidden">
+      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] overflow-hidden">
         <SharedBackground />
         <div className="w-16 h-16 relative flex items-center justify-center animate-[spin_4s_linear_infinite] z-10">
           <svg className="w-10 h-10 text-[#5DBB4D]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -165,7 +165,7 @@ export default function ImageQuizResult() {
 
   if (error) {
     return (
-      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[50px] overflow-hidden px-4">
+      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] overflow-hidden px-4">
         <SharedBackground />
         <div className="bg-white border border-[#EAEFF0] px-8 py-8 flex flex-col items-center gap-4 shadow-sm relative z-10 text-center rounded-xl max-w-md mx-auto">
           <span className="text-black font-serif text-lg tracking-wide">{error}</span>
@@ -179,7 +179,7 @@ export default function ImageQuizResult() {
   // Payment Required
   if (data.paymentRequired) {
     return (
-      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[50px] overflow-hidden px-4">
+      <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] overflow-hidden px-4">
         <SharedBackground />
         <div className="bg-white border border-[#EAEFF0] px-10 py-10 flex flex-col items-center text-center shadow-sm relative z-10 rounded-2xl max-w-md">
           <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-5">
@@ -209,10 +209,10 @@ export default function ImageQuizResult() {
   });
 
   return (
-    <div className="relative min-h-screen bg-[#FAF7F2] lg:pl-[50px] pb-24 overflow-hidden flex flex-col">
+    <div className="relative min-h-screen bg-[#FAF7F2] pb-24 overflow-hidden flex flex-col">
       <SharedBackground />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 w-full pt-20 relative z-10 flex-1" ref={printRef}>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 w-full pt-28 relative z-10 flex-1" ref={printRef}>
 
         {/* =====================================================
             PRINT BUTTON
