@@ -203,39 +203,39 @@ export default function AmBatteryQuiz() {
           {/* Form Fields (Square & Sharp) */}
           <div className="space-y-6 mb-8">
             <div>
-              <label className="block text-xs font-bold tracking-widest text-[#596573] mb-2 uppercase">Candidate Name *</label>
+              <label className="block text-base font-bold tracking-widest text-[#596573] mb-2 uppercase">Candidate Name *</label>
               <input
                 value={candidateInfo.name}
                 onChange={(e) => setCandidateInfo((c) => ({ ...c, name: e.target.value }))}
-                className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
+                className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] text-xl px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
                 placeholder="Enter your full name"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold tracking-widest text-[#596573] mb-2 uppercase">Position Applied For *</label>
+              <label className="block text-base font-bold tracking-widest text-[#596573] mb-2 uppercase">Position Applied For *</label>
               <input
                 value={candidateInfo.position}
                 onChange={(e) => setCandidateInfo((c) => ({ ...c, position: e.target.value }))}
-                className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
+                className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] text-xl px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
                 placeholder="Target position"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold tracking-widest text-[#596573] mb-2 uppercase">Applicant ID</label>
+                <label className="block text-base font-bold tracking-widest text-[#596573] mb-2 uppercase">Applicant ID</label>
                 <input
                   value={candidateInfo.applicantId}
                   onChange={(e) => setCandidateInfo((c) => ({ ...c, applicantId: e.target.value }))}
-                  className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
+                  className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] text-xl px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
                   placeholder="If applicable"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold tracking-widest text-[#596573] mb-2 uppercase">Organisation</label>
+                <label className="block text-base font-bold tracking-widest text-[#596573] mb-2 uppercase">Organisation</label>
                 <input
                   value={candidateInfo.organisation}
                   onChange={(e) => setCandidateInfo((c) => ({ ...c, organisation: e.target.value }))}
-                  className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
+                  className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] text-xl px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
                   placeholder="Organisation name"
                 />
               </div>
@@ -243,24 +243,24 @@ export default function AmBatteryQuiz() {
             {price > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs font-bold tracking-widest text-[#596573] mb-2 uppercase">Email {needsPayment && "*"}</label>
+                  <label className="block text-base font-bold tracking-widest text-[#596573] mb-2 uppercase">Email {needsPayment && "*"}</label>
                   <input
                     type="email"
                     autoComplete="email"
                     value={candidateInfo.email}
                     onChange={(e) => setCandidateInfo((c) => ({ ...c, email: e.target.value }))}
-                    className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
+                    className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] text-xl px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
                     placeholder="you@example.com"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold tracking-widest text-[#596573] mb-2 uppercase">Mobile Number {needsPayment && "*"}</label>
+                  <label className="block text-base font-bold tracking-widest text-[#596573] mb-2 uppercase">Mobile Number {needsPayment && "*"}</label>
                   <input
                     type="tel"
                     autoComplete="tel"
                     value={candidateInfo.phone}
                     onChange={(e) => setCandidateInfo((c) => ({ ...c, phone: e.target.value }))}
-                    className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
+                    className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] text-xl px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
                     placeholder="01XXXXXXXXX"
                   />
                 </div>

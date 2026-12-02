@@ -219,29 +219,29 @@ export default function ImageQuizDetailsPublic() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="w-full max-w-3xl mx-auto bg-white border border-[#E8E4DC] shadow-[0_24px_60px_rgba(40,30,20,0.08)] rounded-2xl overflow-hidden"
+              className="w-full max-w-6xl mx-auto bg-white border border-[#E8E4DC] shadow-[0_24px_60px_rgba(40,30,20,0.08)] rounded-2xl overflow-hidden"
             >
               {/* Form Header */}
-              <div className="flex items-center gap-5 bg-[#FAF7F2] border-b border-[#E8E4DC] px-6 sm:px-10 py-6">
+              <div className="flex items-center gap-5 bg-[#FAF7F2] border-b border-[#E8E4DC] px-6 sm:px-10 py-4">
                 {banner && (
-                  <img src={banner} alt="" className="hidden sm:block w-32 aspect-video object-cover rounded-md border border-[#E8E4DC]" />
+                  <img src={banner} alt="" className="hidden sm:block w-24 aspect-video object-cover rounded-md border border-[#E8E4DC]" />
                 )}
                 <div className="min-w-0">
                   <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A38771]">
                     {band ? `${band.ageLabel}${band.band ? ` · ${band.band}` : ""}` : "Intelligence Assessment"}
                   </span>
-                  <h2 className="mt-1 text-2xl font-serif font-bold text-[#2C3338]">পরীক্ষার্থীর তথ্য</h2>
+                  <h2 className="mt-0.5 text-xl font-serif font-bold text-[#2C3338]">পরীক্ষার্থীর তথ্য</h2>
                   <p className="mt-0.5 text-sm text-[#7A8691] line-clamp-1">{quiz.name?.bn || quiz.name?.en}</p>
                 </div>
               </div>
 
               {/* Form Body */}
-              <form onSubmit={handleFormSubmit} className="p-6 sm:p-10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <form onSubmit={handleFormSubmit} className="px-6 sm:px-10 py-6 sm:py-7">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
 
                   {/* Email (Required) */}
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">
+                  <div className="sm:col-span-2 lg:col-span-2">
+                    <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
                       ইমেইল <span className="text-[#A38771]">*</span>
                     </label>
                     <div className="relative">
@@ -257,14 +257,14 @@ export default function ImageQuizDetailsPublic() {
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder="আপনার ইমেইল লিখুন"
-                        className="w-full pl-12 pr-4 py-3.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-[#2C3338] bg-[#FAF7F2]/60"
+                        className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60"
                       />
                     </div>
                   </div>
 
                   {/* Name */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">নাম</label>
+                    <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">নাম</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <svg className="w-5 h-5 text-[#A0AAB2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -277,14 +277,14 @@ export default function ImageQuizDetailsPublic() {
                         value={formData.name}
                         onChange={handleInputChange}
                         placeholder="আপনার নাম লিখুন"
-                        className="w-full pl-12 pr-4 py-3.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-[#2C3338] bg-[#FAF7F2]/60"
+                        className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60"
                       />
                     </div>
                   </div>
 
                   {/* Institution */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">শিক্ষা প্রতিষ্ঠানের নাম</label>
+                    <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">শিক্ষা প্রতিষ্ঠানের নাম</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <svg className="w-5 h-5 text-[#A0AAB2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -297,14 +297,14 @@ export default function ImageQuizDetailsPublic() {
                         value={formData.institution}
                         onChange={handleInputChange}
                         placeholder="প্রতিষ্ঠানের নাম লিখুন"
-                        className="w-full pl-12 pr-4 py-3.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-[#2C3338] bg-[#FAF7F2]/60"
+                        className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60"
                       />
                     </div>
                   </div>
 
                   {/* Language */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">
+                    <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
                       ভাষা নির্বাচন <span className="text-[#A38771]">*</span>
                     </label>
                     <div className="relative">
@@ -318,7 +318,7 @@ export default function ImageQuizDetailsPublic() {
                         value={formData.language}
                         onChange={handleInputChange}
                         required
-                        className="w-full pl-12 pr-4 py-3.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-[#2C3338] bg-[#FAF7F2]/60 appearance-none cursor-pointer"
+                        className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60 appearance-none cursor-pointer"
                       >
                         <option value="bn">বাংলা</option>
                         <option value="en">English</option>
@@ -334,7 +334,7 @@ export default function ImageQuizDetailsPublic() {
                   {/* Mobile (paid tests: needed by the payment gateway) */}
                   {quiz.price > 0 && (
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-2">
+                      <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
                         মোবাইল নম্বর <span className="text-[#A38771]">*</span>
                       </label>
                       <div className="relative">
@@ -350,28 +350,30 @@ export default function ImageQuizDetailsPublic() {
                           value={formData.phone}
                           onChange={handleInputChange}
                           placeholder="01XXXXXXXXX"
-                          className="w-full pl-12 pr-4 py-3.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-[#2C3338] bg-[#FAF7F2]/60"
+                          className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60"
                         />
                       </div>
                     </div>
                   )}
 
                   {quiz.price > 0 && (
-                    <p className="sm:col-span-2 text-xs text-[#596573] bg-[#FAF7F2] border-l-2 border-[#D4BCA6] px-4 py-3">
+                    <p className="sm:col-span-2 lg:col-span-3 text-xs text-[#596573] bg-[#FAF7F2] border-l-2 border-[#D4BCA6] px-4 py-3">
                       ফি ৳{quiz.price}। নিরাপদ SSLCOMMERZ পেজে পেমেন্ট করবেন (বিকাশ, নগদ, রকেট, কার্ড ইত্যাদি); পেমেন্টের পরপরই প্রশ্ন শুরু হবে। আমরা কখনো আপনার কার্ড নম্বর, PIN বা OTP দেখি না।
                     </p>
                   )}
                 </div>
 
                 {/* Data notice, booking summary & consent (Privacy §7, §10; Terms §4, §8) */}
-                <div className="mt-8 space-y-4">
+                <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
                   <TestDataNotice lang="bn" kind="iq" />
-                  {quiz.price > 0 && (
-                    <BookingSummary kind="test" lang="bn" priceText={`৳ ${quiz.price}`} />
-                  )}
-                  <PolicyCheckbox id="iq-consent" checked={consentAck} onChange={setConsentAck} required>
-                    <TestConsentLabel lang="bn" />
-                  </PolicyCheckbox>
+                  <div className="space-y-3">
+                    {quiz.price > 0 && (
+                      <BookingSummary kind="test" lang="bn" priceText={`৳ ${quiz.price}`} />
+                    )}
+                    <PolicyCheckbox id="iq-consent" checked={consentAck} onChange={setConsentAck} required>
+                      <TestConsentLabel lang="bn" />
+                    </PolicyCheckbox>
+                  </div>
                 </div>
 
                 {/* Error message */}
@@ -386,18 +388,18 @@ export default function ImageQuizDetailsPublic() {
                 )}
 
                 {/* Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 mt-8 pt-6 border-t border-[#EAEFF0]">
+                <div className="flex flex-col sm:flex-row gap-4 mt-6 pt-5 border-t border-[#EAEFF0]">
                   <button
                     type="button"
                     onClick={() => setShowForm(false)}
-                    className="sm:w-48 py-3.5 border border-[#E8E4DC] text-[#596573] text-sm font-bold uppercase tracking-widest rounded-md hover:border-[#A38771] hover:text-[#2C3338] transition-colors duration-300 cursor-pointer"
+                    className="sm:w-48 py-3 border border-[#E8E4DC] text-[#596573] text-sm font-bold uppercase tracking-widest rounded-md hover:border-[#A38771] hover:text-[#2C3338] transition-colors duration-300 cursor-pointer"
                   >
                     ← পিছনে যান
                   </button>
                   <button
                     type="submit"
                     disabled={redirecting}
-                    className="flex-1 bg-[#2C3338] hover:bg-[#1E3A34] text-white text-sm font-bold uppercase tracking-[0.18em] py-3.5 rounded-md transition-colors duration-300 flex items-center justify-center gap-3 group cursor-pointer"
+                    className="flex-1 bg-[#2C3338] hover:bg-[#1E3A34] text-white text-sm font-bold uppercase tracking-[0.18em] py-3 rounded-md transition-colors duration-300 flex items-center justify-center gap-3 group cursor-pointer"
                   >
                     <span>{redirecting ? "পেমেন্ট পেজ খুলছে…" : quiz.price > 0 ? `৳${quiz.price} পরিশোধ করে শুরু করুন` : "পরীক্ষা শুরু করুন"}</span>
                     <svg

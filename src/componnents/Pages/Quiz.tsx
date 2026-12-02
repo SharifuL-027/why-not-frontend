@@ -444,14 +444,14 @@ export default function Quiz() {
     );
 
   const inputCls =
-    "w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-sm px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors";
+    "w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-lg px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors";
 
   const renderIntakeField = (f: IntakeField, index: number) => {
     const id = `p_${f.key}`;
     const value = getFieldValue(f);
     return (
       <div key={`${f.key}-${index}`} className={f.wide ? "sm:col-span-2" : undefined}>
-        <label htmlFor={id} className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
+        <label htmlFor={id} className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
           {index + 1}. {f.label[lang]} {f.required && <span className="text-red-500">*</span>}
         </label>
         {f.kind === "select" ? (
@@ -474,7 +474,7 @@ export default function Quiz() {
             className={inputCls}
           />
         )}
-        {f.help && <p className="text-[11px] text-[#7A8691] mt-1">{f.help[lang]}</p>}
+        {f.help && <p className="text-[15px] text-[#7A8691] mt-1">{f.help[lang]}</p>}
       </div>
     );
   };
@@ -699,10 +699,10 @@ export default function Quiz() {
 
             {/* 2. INFORMATION OF THE PARTICIPANT */}
             <div className="border border-[#EAEFF0] rounded-sm p-6 bg-[#FAF7F2]/60">
-              <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#A38771] mb-2 flex items-center gap-2">
+              <h2 className="text-base font-bold uppercase tracking-[0.18em] text-[#A38771] mb-2 flex items-center gap-2">
                 <span>02</span> {lang === "en" ? "INFORMATION OF THE PARTICIPANT" : "অংশগ্রহণকারীর তথ্য (INFORMATION)"}
               </h2>
-              <p className="text-xs text-[#7A8691] mb-5">
+              <p className="text-base text-[#7A8691] mb-5">
                 {lang === "en"
                   ? "(As per the questionnaire’s verification and reporting requirement)"
                   : "(প্রশ্নমালার প্রতিবেদন ও যাচাইকরণের জন্য আবশ্যক তথ্য)"}
@@ -744,7 +744,7 @@ export default function Quiz() {
 
               {needsPayment && (
                 <div className="mb-5">
-                  <label htmlFor="p_phone" className="block text-xs font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
+                  <label htmlFor="p_phone" className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
                     {lang === "en" ? "Mobile Number (for payment)" : "মোবাইল নম্বর (পেমেন্টের জন্য)"} <span className="text-red-500">*</span>
                   </label>
                   <input
