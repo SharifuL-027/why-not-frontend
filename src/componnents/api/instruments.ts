@@ -81,7 +81,7 @@ export async function fetchAdminInstruments() {
   return res.data;
 }
 
-export async function updateInstrumentAdmin(slug: string, data: { price?: number; isActive?: boolean }) {
+export async function updateInstrumentAdmin(slug: string, data: { price?: number; isActive?: boolean; coverImage?: string }) {
   const res = await api.patch(`/admin/dashboard/instruments/${slug}`, data);
   return res.data;
 }

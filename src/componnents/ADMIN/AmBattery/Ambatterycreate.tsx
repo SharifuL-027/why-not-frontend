@@ -1,4 +1,5 @@
 import { useState } from "react";
+import CoverImageField from "../ui/CoverImageField";
 import { useNavigate } from "react-router-dom";
 
 import { createAmBattery } from "../../api/amBatteryAdmin";
@@ -140,15 +141,8 @@ export default function AmBatteryCreate() {
               className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm"
             />
           </div>
-          <div>
-            <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
-              Cover Image URL
-            </label>
-            <input
-              value={coverImage}
-              onChange={(e) => setCoverImage(e.target.value)}
-              className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm"
-            />
+          <div className="sm:col-span-2 md:col-span-full">
+            <CoverImageField value={coverImage} onChange={setCoverImage} />
           </div>
         </div>
 

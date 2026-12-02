@@ -182,3 +182,15 @@ export const fetchPayments = (p: { status?: string; type?: string; slug?: string
       params: Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined && v !== "" && v !== "all")),
     })
   );
+
+/* ------------------------------------------------------------------ */
+/* Cover image upload (Cloudinary)                                      */
+/* ------------------------------------------------------------------ */
+
+/** Uploads an image file and returns its public URL. */
+export const uploadCoverImage = async (file: File): Promise<string> => {
+  const form = new FormData();
+  form.append("image", file);
+  const data = await unwrap<{ url: string }>(adminAxios.post("/admin/uploads/cover", form));
+  return data.url;
+};

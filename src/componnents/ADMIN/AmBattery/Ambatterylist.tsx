@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { Pagination, useClientPage } from "../ui/AdminUI";
+import CoverEditModal from "../ui/CoverEditModal";
+import { CoverThumb } from "../ImageQuizList";
 import { Link } from "react-router-dom";
 import { 
   deleteAmBattery, 
   fetchAmBatteriesAdmin, 
   setAmBatteryPrice, 
-  setAmBatteryStatus 
+  setAmBatteryStatus,
+  updateAmBattery,
 } from "../../api/amBatteryAdmin";
 
 interface BatteryRow {
@@ -15,6 +18,7 @@ interface BatteryRow {
   price: number;
   status: "draft" | "published";
   version: string;
+  coverImage?: string;
 }
 
 export default function AmBatteryList() {
@@ -24,6 +28,7 @@ export default function AmBatteryList() {
   const [error, setError] = useState("");
   const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({});
   const [busySlug, setBusySlug] = useState<string | null>(null);
+  const [coverFor, setCoverFor] = useState<BatteryRow | null>(null);
 
   const load = () => {
     setLoading(true);
@@ -111,6 +116,7 @@ export default function AmBatteryList() {
           <table className="w-full text-sm text-left">
             <thead className="bg-[#F9F6F0] text-[#4A4A4A] text-xs uppercase tracking-widest border-b border-[#EFECE5]">
               <tr>
+                <th className="px-6 py-4 font-bold">Cover</th>
                 <th className="px-6 py-4 font-bold min-w-[220px] max-w-[340px]">Name</th>
                 <th className="px-6 py-4 font-bold">Slug</th>
                 <th className="px-6 py-4 font-bold">Price (৳)</th>
@@ -121,6 +127,9 @@ export default function AmBatteryList() {
             <tbody className="divide-y divide-[#EFECE5]">
               {paged.pageItems.map((b) => (
                 <tr key={b._id} className="hover:bg-[#F9F6F0]/50 transition-colors">
+                  <td className="px-6 py-3">
+                    <CoverThumb src={b.coverImage} onEdit={() => setCoverFor(b)} />
+                  </td>
                   
                   {/* Name */}
                   <td className="px-6 py-4 font-bold text-[#222222] whitespace-normal break-words leading-snug">
@@ -192,6 +201,17 @@ export default function AmBatteryList() {
           </table>
           <Pagination page={paged.page} totalPages={paged.totalPages} total={paged.total} onPage={paged.setPage} />
         </div>
+      )}
+      {coverFor && (
+        <CoverEditModal
+          title={coverFor.name?.en || coverFor.name?.bn}
+          current={coverFor.coverImage}
+          onClose={() => setCoverFor(null)}
+          onSave={async (url) => {
+            await updateAmBattery(coverFor.slug, { coverImage: url });
+            setBatteries((prev) => prev.map((x) => (x.slug === coverFor.slug ? { ...x, coverImage: url } : x)));
+          }}
+        />
       )}
     </div>
   );

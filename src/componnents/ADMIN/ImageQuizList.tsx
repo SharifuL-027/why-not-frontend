@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Pagination, useClientPage } from "./ui/AdminUI";
+import CoverEditModal from "./ui/CoverEditModal";
+import adminAxios from "../api/adminAxios";
 import { Link } from "react-router-dom";
 import { 
   fetchImageQuizzesAdmin, 
@@ -16,6 +18,7 @@ interface QuizRow {
   price: number;
   status: "draft" | "published";
   ageGroup?: string;
+  coverImage?: string;
   items: any[];
 }
 
@@ -27,6 +30,7 @@ export default function ImageQuizList() {
   const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({});
   const [busySlug, setBusySlug] = useState<string | null>(null);
   const [savedSlug, setSavedSlug] = useState<string | null>(null);
+  const [coverFor, setCoverFor] = useState<QuizRow | null>(null);
 
   const load = () => {
     setLoading(true);
@@ -133,6 +137,7 @@ export default function ImageQuizList() {
           <table className="w-full text-sm text-left whitespace-nowrap">
             <thead className="bg-[#F9F6F0] text-[#4A4A4A] text-xs uppercase tracking-widest border-b border-[#EFECE5]">
               <tr>
+                <th className="px-6 py-4 font-bold">Cover</th>
                 <th className="px-6 py-4 font-bold">Name</th>
                 <th className="px-6 py-4 font-bold">Age Group</th>
                 <th className="px-6 py-4 font-bold">Questions</th>
@@ -144,6 +149,9 @@ export default function ImageQuizList() {
             <tbody className="divide-y divide-[#EFECE5]">
               {paged.pageItems.map((q) => (
                 <tr key={q._id} className="hover:bg-[#F9F6F0]/50 transition-colors">
+                  <td className="px-6 py-3">
+                    <CoverThumb src={q.coverImage} onEdit={() => setCoverFor(q)} />
+                  </td>
                   
                   {/* Name */}
                   <td className="px-6 py-4 font-bold text-[#222222]">
@@ -250,6 +258,34 @@ export default function ImageQuizList() {
           <Pagination page={paged.page} totalPages={paged.totalPages} total={paged.total} onPage={paged.setPage} />
         </div>
       )}
+      {coverFor && (
+        <CoverEditModal
+          title={coverFor.name?.en || coverFor.name?.bn}
+          current={coverFor.coverImage}
+          onClose={() => setCoverFor(null)}
+          onSave={async (url) => {
+            const res = await adminAxios.patch(`/image-quiz/admin/${coverFor.slug}`, { coverImage: url });
+            if (res.status >= 400) throw new Error(res.data?.message || "Could not save.");
+            setQuizzes((prev) => prev.map((x) => (x.slug === coverFor.slug ? { ...x, coverImage: url } : x)));
+          }}
+        />
+      )}
     </div>
+  );
+}
+/** Small cover preview with an edit button (admin lists). */
+export function CoverThumb({ src, onEdit }: { src?: string; onEdit: () => void }) {
+  const [broken, setBroken] = useState(false);
+  return (
+    <button type="button" onClick={onEdit} className="group relative block w-24 aspect-video rounded-sm overflow-hidden border border-[#EFECE5] bg-[#F9F6F0]" title="Change cover image">
+      {src && !broken ? (
+        <img src={src} alt="" className="w-full h-full object-cover" onError={() => setBroken(true)} />
+      ) : (
+        <span className="absolute inset-0 flex items-center justify-center text-[10px] text-[#A0A0A0]">{src ? "Broken" : "No image"}</span>
+      )}
+      <span className="absolute inset-0 bg-black/50 text-white text-[10px] font-bold uppercase tracking-wider flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+        Change
+      </span>
+    </button>
   );
 }

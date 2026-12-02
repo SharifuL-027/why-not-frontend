@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import CoverEditModal from "./ui/CoverEditModal";
+import { CoverThumb } from "./ImageQuizList";
 import {
   fetchAdminStats,
   fetchAdminResponses,
@@ -28,6 +30,7 @@ export default function AdminDashboard() {
   // Editing Instrument Price
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [newPrice, setNewPrice] = useState<number>(0);
+  const [coverFor, setCoverFor] = useState<any | null>(null);
 
   const loadAllData = async () => {
     setLoading(true);
@@ -466,6 +469,9 @@ export default function AdminDashboard() {
             return (
               <div key={inst.instrumentSlug} className="bg-white border border-[#EAEFF0] p-6 rounded-sm shadow-sm flex flex-col justify-between">
                 <div>
+                  <div className="mb-4 [&>button]:w-full">
+                    <CoverThumb src={inst.coverImage} onEdit={() => setCoverFor(inst)} />
+                  </div>
                   <div className="flex justify-between items-start mb-3">
                     <span className="px-2 py-0.5 bg-[#FAF7F2] border border-[#EAEFF0] text-[10px] font-mono font-bold uppercase tracking-wider text-[#A38771]">
                       {inst.instrumentSlug}
@@ -665,6 +671,18 @@ export default function AdminDashboard() {
             </div>
           </div>
         </div>
+      )}
+      {coverFor && (
+        <CoverEditModal
+          title={coverFor.instrumentName?.en || coverFor.instrumentName?.bn}
+          current={coverFor.coverImage}
+          onClose={() => setCoverFor(null)}
+          onSave={async (url) => {
+            const r = await updateInstrumentAdmin(coverFor.instrumentSlug, { coverImage: url });
+            if (r?.success === false) throw new Error(r.message || "Could not save.");
+            setInstruments((prev) => prev.map((x) => (x.instrumentSlug === coverFor.instrumentSlug ? { ...x, coverImage: url } : x)));
+          }}
+        />
       )}
     </div>
   );
