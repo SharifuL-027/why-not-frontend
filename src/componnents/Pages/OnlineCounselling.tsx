@@ -61,30 +61,83 @@ export default function OnlineCounselling() {
     document.getElementById("booking-form")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const experts = [
+  const [expandedExpert, setExpandedExpert] = useState<number | null>(null);
+
+  const experts: {
+    initials: string;
+    name: string;
+    credential?: string;
+    title: string;
+    image?: string;
+    focus?: string[];
+    bio: string[];
+  }[] = [
     {
       initials: "RS",
-      name: "Roksana Sultana, PhD Researcher",
-      title: "PSYCHOLOGIST - ART THERAPIST - WELLBEING SPECIALIST",
-      desc: "20+ years of clinical and assessment practice. Works with adults and couples in relationships, life direction and recovery from prolonged stress, and uses art based methods where words are hard."
+      name: "Roksana Sultana",
+      credential: "PhD Researcher",
+      title: "Psychologist · Art Therapist · Wellbeing Specialist",
+      image: "/experts/roksana-sultana.jpg",
+      focus: ["Child and adolescent psychology", "Art therapy", "Mindfulness", "Emotional wellbeing"],
+      bio: [
+        "Roksana Sultana is a psychologist, art therapist and wellbeing specialist with more than 20 years of professional experience in counselling, psychological assessment and training. She supports individuals, couples and vulnerable communities in addressing emotional wellbeing, relationship difficulties, prolonged stress and personal growth.",
+        "Her practice incorporates creative, internationally recognised art therapy approaches that can help people explore and express experiences that may be difficult to put into words. She is the CEO of Career Stride Bangladesh and Director of Why Not You. She previously served as Chief Psychologist in a mental health project at Bangladesh Medical University (BMU) and is currently involved in a collaborative art therapy project between BRAC University and the University of Sussex."
+      ]
     },
     {
       initials: "FZ",
       name: "Farzana Ferdous Zaman",
-      title: "CHILD PSYCHOLOGIST - SPECIAL CHILD EDUCATOR",
-      desc: "For parents worried about a child's development, learning or behaviour at school. Assessment and parent guidance, including children with special educational needs."
+      title: "Child Psychologist · Special Education Specialist",
+      image: "/experts/farzana-ferdous-zaman.jpg",
+      focus: ["Autism spectrum disorder", "Intellectual disabilities", "ADHD", "Child development", "Behavioural and learning needs"],
+      bio: [
+        "Farzana Ferdous Zaman has extensive experience supporting children with developmental, behavioural and learning needs. Her professional work includes supporting children with autism spectrum disorder (ASD), intellectual disabilities, attention-deficit/hyperactivity disorder (ADHD) and other neurodevelopmental challenges.",
+        "She guides parents who have concerns about their children's development, learning, communication or behaviour. Her approach centres on individualised assessment, supportive intervention and practical parental guidance, with the aim of helping each child build essential skills and reach their potential. She has also worked at Proyash Institute of Special Education, supporting children with special educational needs."
+      ]
     },
     {
       initials: "NC",
       name: "Nowsaba Chowdury",
-      title: "PSYCHOLOGIST - SPEECH THERAPIST",
-      desc: "Speech and language difficulties in children and adults, and the confidence and social strain that usually travel with them."
+      title: "Psychologist · Speech and Language Therapist",
+      image: "/experts/nowsaba-chowdury.jpg",
+      focus: ["Speech and language development", "Communication difficulties", "Speech therapy", "Social communication"],
+      bio: [
+        "Nowsaba Chowdury works with children and adults who experience speech, language and communication difficulties. She recognises that communication challenges can affect everyday participation, confidence, emotional wellbeing and social relationships.",
+        "With professional certification from the University of Dhaka and experience in speech and language therapy, she helps clients strengthen their communication abilities and express themselves with greater confidence. Her professional experience includes work in her specialist field at Proyash Institute of Special Education and Ahsania Mission School. Her approach is supportive and individual-centred, focusing on practical communication goals and everyday social interaction."
+      ]
     },
     {
       initials: "SM",
       name: "Sania Mahima",
-      title: "CLINICAL PSYCHOLOGIST - THERAPIST",
-      desc: "Anxiety, low mood and adolescent difficulties. Structured, short-course therapy for students and young professionals."
+      title: "Clinical Psychologist · Psychotherapist",
+      image: "/experts/sania-mahima.jpg",
+      focus: ["Psychotherapy", "Cognitive behavioural therapy (CBT)", "Dialectical behaviour therapy (DBT)", "Psychodrama", "Psychological counselling"],
+      bio: [
+        "Sania Mahima is a certified Clinical Psychologist from the University of Dhaka, with experience in clinical counselling, psychotherapy and psychological interventions. She is currently practising as a psychotherapist in London.",
+        "Her areas of focus include anxiety, low mood, emotional regulation and adolescent psychological difficulties. She draws on structured therapeutic approaches, including CBT, DBT and psychodrama, to help individuals understand their emotional experiences, develop helpful coping strategies and strengthen psychological resilience. She also provides structured therapeutic support for students and young professionals managing academic pressure, career-related stress and personal challenges."
+      ]
+    },
+    {
+      initials: "IA",
+      name: "Iffat Ara",
+      title: "Psychologist · Yoga and Meditation Specialist",
+      image: "/experts/iffat-ara.jpg",
+      focus: ["Yoga", "Meditation", "Stress management", "Relaxation", "Mindfulness", "Emotional wellbeing"],
+      bio: [
+        "Iffat Ara is a certified psychologist from the University of Dhaka, with additional training and professional development in psychology and wellbeing-related practices. She integrates yoga, meditation and relaxation techniques to support emotional balance, mental clarity and psychological wellbeing.",
+        "Through regular training programmes and courses with Quantum Foundation and other organisations, she has developed experience guiding individuals in managing everyday stress and emotional challenges. Her work focuses on relaxation, concentration, self-confidence and a positive outlook. She encourages sustainable mind–body practices that can contribute to a balanced and healthier lifestyle."
+      ]
+    },
+    {
+      initials: "PA",
+      name: "Prokash Chondra Adhikary",
+      title: "Professor of Psychology · Psychologist",
+      image: "/experts/prokash-chondra-adhikary.jpg",
+      focus: ["Cognitive behavioural therapy (CBT)", "Dialectical behaviour therapy (DBT)", "Psychological counselling", "Family and couple therapy", "Social skills development"],
+      bio: [
+        "Prokash Chondra Adhikary is a Professor of Psychology, educationist and trained psychological professional with expertise in psychological counselling and therapeutic interventions. He brings together academic knowledge and practical psychological experience to support individuals and families facing emotional, behavioural and interpersonal challenges.",
+        "His therapeutic interests include depression, anxiety, panic disorder, substance use and addiction, anger management and family-related difficulties. He also has particular expertise in family and couple counselling, with a focus on healthier communication, conflict resolution and stronger relationships. His approach considers each person's circumstances and uses appropriate therapeutic strategies to support emotional stability and personal development."
+      ]
     }
   ];
 
@@ -168,12 +221,64 @@ export default function OnlineCounselling() {
         </motion.div>
 
         {/* =========================================
+            COUNSELLING ANIMATION (converted from GIF to video for speed)
+            ========================================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="mb-14 sm:mb-24 overflow-hidden rounded-sm border border-[#EFECE5] shadow-sm bg-[#0B1030]"
+        >
+          <video
+            className="block w-full h-auto aspect-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/media/counselling-animation-poster.jpg"
+            aria-label="Counselling services at Why Not You: art therapy, family therapy, speech therapy, yoga and meditation, psychotherapy, CBT and DBT, and more"
+          >
+            <source src="/media/counselling-animation.webm" type="video/webm" />
+            <source src="/media/counselling-animation.mp4" type="video/mp4" />
+          </video>
+        </motion.div>
+
+        {/* =========================================
             OUR EXPERTS SECTION
             ========================================= */}
         <div className="mb-14 sm:mb-24">
-          <div className="flex items-center gap-3 mb-10 border-b border-[#EFECE5] pb-4">
-            <h2 className="text-3xl font-serif text-[#222222] tracking-wide">Our experts</h2>
+          <div className="mb-10 border-b border-[#EFECE5] pb-6">
+            <div className="text-[#A38771] text-xs font-bold uppercase tracking-[0.2em] mb-3">Our experts</div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#222222] tracking-wide leading-tight mb-4">
+              Meet our psychologists <span className="italic font-light text-[#A38771]">&amp; wellbeing professionals</span>
+            </h2>
+            <p className="text-[#4A4A4A] text-base sm:text-lg max-w-3xl leading-relaxed">
+              Our multidisciplinary team brings together psychologists, therapists, educators and wellbeing professionals who support individuals and families through compassionate, evidence-informed care.
+            </p>
           </div>
+
+          {/* Team overview image */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="mb-12 overflow-hidden rounded-sm border border-[#EFECE5] shadow-sm bg-[#0B1030]"
+          >
+            <picture>
+              <source srcSet="/experts/meet-our-team.webp" type="image/webp" />
+              <img
+                src="/experts/meet-our-team.jpg"
+                alt="Meet our team: Roksana Sultana, Farzana Ferdous Zaman, Nowsaba Chowdury, Sania Mahima, Iffat Ara and Prokash Chondra Adhikary"
+                loading="lazy"
+                width={2000}
+                height={1354}
+                className="block w-full h-auto"
+              />
+            </picture>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {experts.map((exp, idx) => (
@@ -189,28 +294,67 @@ export default function OnlineCounselling() {
                 <div className="absolute top-0 left-0 w-full h-1 bg-[#A38771] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out z-20"></div>
 
                 <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-8">
-                  {/* Initials Stamp */}
-                  <div className="w-16 h-16 shrink-0 bg-[#EFECE5] flex items-center justify-center relative transition-colors duration-500 rounded-sm">
-                    <span className="text-2xl font-serif font-bold text-[#222222]">
-                      {exp.initials}
-                    </span>
-                  </div>
+                  {/* Photo (or initials when no photo) */}
+                  {exp.image ? (
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-full p-1 border-2 border-[#EFECE5] group-hover:border-[#A38771] transition-colors duration-500">
+                      <img
+                        src={exp.image}
+                        alt={exp.name}
+                        loading="lazy"
+                        className="w-full h-full rounded-full object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-[#EFECE5] flex items-center justify-center rounded-full border-2 border-[#EFECE5] group-hover:border-[#A38771] transition-colors duration-500">
+                      <span className="text-3xl font-serif font-bold text-[#222222]">
+                        {exp.initials}
+                      </span>
+                    </div>
+                  )}
 
                   {/* Name & Title */}
                   <div>
                     <h3 className="text-xl sm:text-2xl font-bold text-[#222222] mb-2 font-serif group-hover:text-[#A38771] transition-colors duration-300">
                       {exp.name}
                     </h3>
+                    {exp.credential && (
+                      <div className="text-sm text-[#4A4A4A] mb-2">{exp.credential}</div>
+                    )}
                     <div className="text-xs text-[#A38771] uppercase tracking-[0.15em] font-bold leading-relaxed">
                       {exp.title}
                     </div>
                   </div>
                 </div>
 
+                {/* Areas of focus */}
+                {exp.focus && (
+                  <div className="relative z-10 mb-6">
+                    <div className="text-[11px] text-[#A38771] uppercase tracking-[0.2em] font-bold mb-3">Areas of focus</div>
+                    <div className="flex flex-wrap gap-2">
+                      {exp.focus.map((f) => (
+                        <span key={f} className="text-xs text-[#222222] bg-[#F9F6F0] border border-[#EFECE5] px-3 py-1.5 rounded-full">
+                          {f}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* Description */}
-                <p className="text-md text-[#4A4A4A] font-serif leading-loose flex-1 mb-10 relative z-10 border-l-2 border-[#EFECE5] pl-5 transition-colors duration-300">
-                  {exp.desc}
-                </p>
+                <div className="text-md text-[#4A4A4A] font-serif leading-loose flex-1 mb-10 relative z-10 border-l-2 border-[#EFECE5] pl-5 space-y-4">
+                  {(expandedExpert === idx ? exp.bio : exp.bio.slice(0, 1)).map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                  {exp.bio.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setExpandedExpert(expandedExpert === idx ? null : idx)}
+                      className="text-sm font-sans font-bold text-[#A38771] hover:text-[#222222] underline underline-offset-4 transition-colors"
+                    >
+                      {expandedExpert === idx ? "Show less" : "Read more"}
+                    </button>
+                  )}
+                </div>
 
                 {/* Action Button */}
                 <button
