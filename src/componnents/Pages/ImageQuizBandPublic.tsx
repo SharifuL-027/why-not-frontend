@@ -30,7 +30,7 @@ export default function ImageQuizBandPublic() {
   if (!page || !band) {
     return (
       <PageShell>
-        <div className="max-w-md mx-auto text-center bg-white border border-[#E8E4DC] rounded-2xl p-10">
+        <div className="max-w-md mx-auto text-center bg-white border border-[#E8E4DC] rounded-2xl p-6 sm:p-10">
           <h1 className="text-xl font-serif font-bold text-[#2C3338]">Age group not found</h1>
           <Link to="/image-quiz" className="mt-5 inline-block text-sm font-semibold text-[#A38771] underline underline-offset-4">
             See all age groups
@@ -85,7 +85,7 @@ export default function ImageQuizBandPublic() {
         </div>
 
         {inBand.length === 0 ? (
-          <div className="bg-white border border-[#E8E4DC] p-12 rounded-2xl text-center max-w-lg mx-auto">
+          <div className="bg-white border border-[#E8E4DC] p-6 sm:p-12 rounded-2xl text-center max-w-lg mx-auto">
             <div className="text-[#5DBB4D] flex justify-center mb-3"><Leaf className="w-8 h-8" /></div>
             <h3 className="text-base font-serif font-bold text-[#2C3338] mb-1">Tests for this age group are coming soon</h3>
             <p className="text-sm text-[#596573]">Please check back shortly, or look at another age group.</p>

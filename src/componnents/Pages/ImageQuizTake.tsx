@@ -130,7 +130,7 @@ export default function ImageQuizTake() {
   if (error) {
     return (
       <LayoutWrapper>
-        <div className="bg-white border border-[#EAEFF0] px-8 py-8 flex flex-col items-center gap-4 shadow-sm text-center max-w-md mx-auto rounded-xl">
+        <div className="bg-white border border-[#EAEFF0] px-5 sm:px-8 py-8 flex flex-col items-center gap-4 shadow-sm text-center max-w-md mx-auto rounded-xl">
           <span className="text-black font-serif text-lg tracking-wide">{error}</span>
         </div>
       </LayoutWrapper>
@@ -140,7 +140,7 @@ export default function ImageQuizTake() {
   if (items.length === 0) {
     return (
       <LayoutWrapper>
-        <div className="bg-yellow-50 border border-yellow-200 p-8 text-center shadow-sm max-w-md mx-auto rounded-xl">
+        <div className="bg-yellow-50 border border-yellow-200 p-5 sm:p-8 text-center shadow-sm max-w-md mx-auto rounded-xl">
           <p className="text-yellow-800 font-serif text-lg tracking-wide">এই পরীক্ষায় এখনো কোনো প্রশ্ন যোগ করা হয়নি।</p>
         </div>
       </LayoutWrapper>

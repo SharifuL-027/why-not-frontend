@@ -137,7 +137,7 @@ export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
   const isMcrrs = resolvedKey === "mcrrs";
 
   return (
-    <section className="report-cover relative mx-auto mb-8 flex min-h-[280mm] w-full max-w-[210mm] flex-col border-[3px] border-double border-[#A68966] bg-[#F7F3EB] p-6 sm:p-10 text-[#1B365D] shadow-sm print:mb-0 print:min-h-[287mm] print:max-w-none print:shadow-none overflow-hidden">
+    <section className="report-cover relative mx-auto mb-8 flex min-h-[280mm] w-full max-w-[210mm] flex-col border-[3px] border-double border-[#A68966] bg-[#F7F3EB] p-4 sm:p-10 text-[#1B365D] shadow-sm print:mb-0 print:min-h-[287mm] print:max-w-none print:shadow-none overflow-hidden">
 
       {/* ── SAMPLE REPORT diagonal watermark ── */}
       {isSample && (

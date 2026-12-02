@@ -37,7 +37,7 @@ const FAQ = () => {
   };
 
   return (
-    <section className="bg-[#FAF7F2] py-32 relative overflow-hidden lg:pl-[50px] w-full flex flex-col -mt-[1px]">
+    <section className="bg-[#FAF7F2] py-10 sm:py-32 relative overflow-hidden lg:pl-[50px] w-full flex flex-col -mt-[1px]">
       
       {/* SVG Definitions for Leaf Gradient (Kept Original Blue-Green) */}
       <svg width="0" height="0" className="absolute">
@@ -75,7 +75,7 @@ const FAQ = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
           {/* Subtitle updated to Gray */}
           <p className="font-bold tracking-[0.2em] text-xs uppercase mb-6 text-gray-700">
@@ -172,4 +172,4 @@ const FAQ = () => {
   );
 };
 
-export default FAQ;
+export default FAQ;

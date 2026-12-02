@@ -137,7 +137,7 @@ export default function ImageQuizDetailsPublic() {
   if (error || !quiz) {
     return (
       <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] px-4">
-        <div className="bg-white border border-[#EAEFF0] px-8 py-8 text-center max-w-md shadow-sm rounded-sm">
+        <div className="bg-white border border-[#EAEFF0] px-5 sm:px-8 py-8 text-center max-w-md shadow-sm rounded-sm">
           <p className="text-black font-serif text-lg tracking-wide">{error || "Details not found"}</p>
         </div>
       </div>

@@ -12,7 +12,7 @@ const Footer = () => {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 xl:px-24 relative z-10 w-full">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-8 mb-10 sm:mb-16">
           
           {/* =========================================
               BRANDING & SOCIALS (Left Column)
@@ -185,7 +185,7 @@ const Footer = () => {
         </div>
 
         {/* =========================================
-            BUSINESS DETAILS & EMERGENCY NOTICE
+            BUSINESS DETAILS
             ========================================= */}
         <div className="border-t border-[#EFECE5] py-6 relative z-10 space-y-3 text-xs sm:text-[13px] text-[#4A4A4A] leading-relaxed">
           <p className="flex flex-wrap justify-center md:justify-start gap-x-2 gap-y-1 text-center md:text-left">
@@ -198,12 +198,6 @@ const Footer = () => {
             <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#A38771] transition-colors">{BUSINESS.email}</a>
             <span className="text-[#D9CBBE]" aria-hidden>|</span>
             <a href={BUSINESS.phoneHref} className="hover:text-[#A38771] transition-colors whitespace-nowrap">{BUSINESS.phone}</a>
-          </p>
-          <p
-            role="note"
-            className="text-center md:text-left text-[#7A3B1F] bg-[#FBF1EA] border border-[#F0DCCD] rounded-sm px-3 py-2 md:inline-block"
-          >
-            <strong>Not an emergency service.</strong> In immediate danger, call <strong>999</strong> (Child Helpline: <strong>1098</strong> | National Helpline: <strong>109</strong>).
           </p>
         </div>
 
@@ -241,4 +235,4 @@ const Footer = () => {
   );
 };
 
-export default Footer;
+export default Footer;

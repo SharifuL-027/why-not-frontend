@@ -150,7 +150,7 @@ const Navbar = () => {
       document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth' });
     }, 300);
   }}
-  className="flex items-center justify-center gap-2.5 bg-[#C8D0C0] text-[#2C3338] text-[13px] px-8 py-3.5 rounded-sm font-medium uppercase tracking-widest hover:bg-[#b5bead] transition-all duration-300 shadow-sm"
+  className="flex items-center justify-center gap-2.5 bg-[#C8D0C0] text-[#2C3338] text-[13px] px-5 sm:px-8 py-3.5 rounded-sm font-medium uppercase tracking-widest hover:bg-[#b5bead] transition-all duration-300 shadow-sm"
 >
   <span>Book a Session</span>
 </button>
@@ -175,7 +175,7 @@ const Navbar = () => {
       {/* =========================================
           DESKTOP SIDEBAR (Fixed to Left)
           ========================================= */}
-      <aside className="hidden lg:flex fixed left-0 top-0 flex-col w-[320px] bg-[#FAF7F2] h-screen border-r border-[#2C3338]/10 pt-32 px-6 z-40">
+      <aside className="hidden lg:flex fixed left-0 top-0 flex-col w-[320px] bg-[#FAF7F2] h-screen border-r border-[#2C3338]/10 pt-24 sm:pt-32 px-6 z-40">
         <h3 className="text-xs font-bold tracking-[0.15em] text-[#D4BCA6] uppercase mb-6 ml-4">
           Pages
         </h3>
@@ -286,4 +286,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default Navbar;

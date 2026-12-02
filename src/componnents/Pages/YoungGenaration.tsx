@@ -249,7 +249,7 @@ export default function YoungGeneration() {
   const standardPosts = postsData.filter(p => !p.isFeatured);
 
   return (
-    <div className="relative w-full min-h-screen lg:pl-12.5 overflow-hidden flex flex-col pt-32 pb-24 px-4 sm:px-6 bg-[#F9F6F0]">
+    <div className="relative w-full min-h-screen lg:pl-12.5 overflow-hidden flex flex-col pt-24 sm:pt-32 pb-14 sm:pb-24 px-4 sm:px-6 bg-[#F9F6F0]">
       <SharedBackground />
 
       {/* =========================================
@@ -287,7 +287,7 @@ export default function YoungGeneration() {
               </button>
 
               {/* Modal Content Scrollable Area */}
-              <div className="p-8 sm:p-12 overflow-y-auto custom-scrollbar relative">
+              <div className="p-5 sm:p-12 overflow-y-auto custom-scrollbar relative">
                 
                 {/* Decorative Subtle Icon */}
                 <svg className="absolute top-10 right-10 w-40 h-40 text-[#EFECE5] opacity-30 pointer-events-none -rotate-12" fill="currentColor" viewBox="0 0 24 24">
@@ -323,7 +323,7 @@ export default function YoungGeneration() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-16 border-b border-[#EFECE5] pb-12"
+          className="mb-10 sm:mb-16 border-b border-[#EFECE5] pb-12"
         >
           <div className="flex items-center gap-3 mb-6">
             <span className="text-[#A38771] font-bold tracking-[0.2em] uppercase text-xs sm:text-sm">
@@ -342,7 +342,7 @@ export default function YoungGeneration() {
         {/* =========================================
             POSTS & RESEARCH SECTION (GRID)
             ========================================= */}
-        <div className="mb-24">
+        <div className="mb-14 sm:mb-24">
           <div className="flex items-center gap-3 mb-10">
             <h2 className="text-2xl sm:text-3xl font-serif text-[#222222] tracking-wide">Posts & research</h2>
             <div className="flex-1 h-px bg-gradient-to-r from-[#EFECE5] to-transparent ml-4"></div>
@@ -356,7 +356,7 @@ export default function YoungGeneration() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6 }}
               onClick={() => setSelectedPost(featuredPost)}
-              className="bg-white border border-[#EFECE5] p-8 sm:p-12 mb-6 cursor-pointer group hover:border-[#A38771] shadow-sm hover:shadow-[0_15px_40px_rgba(0,0,0,0.04)] transition-all duration-500 relative overflow-hidden flex flex-col md:flex-row gap-8 items-center rounded-sm"
+              className="bg-white border border-[#EFECE5] p-5 sm:p-12 mb-6 cursor-pointer group hover:border-[#A38771] shadow-sm hover:shadow-[0_15px_40px_rgba(0,0,0,0.04)] transition-all duration-500 relative overflow-hidden flex flex-col md:flex-row gap-8 items-center rounded-sm"
             >
               {/* Background Accent */}
               <svg className="absolute -bottom-10 -right-10 w-64 h-64 text-[#EFECE5] opacity-30 group-hover:opacity-60 group-hover:-translate-x-4 group-hover:-translate-y-4 transition-all duration-700 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
@@ -402,7 +402,7 @@ export default function YoungGeneration() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 onClick={() => setSelectedPost(post)}
-                className="bg-white border border-[#EFECE5] p-8 flex flex-col group cursor-pointer hover:border-[#A38771] shadow-sm hover:shadow-[0_10px_30px_rgba(0,0,0,0.04)] transition-all duration-300 relative overflow-hidden rounded-sm"
+                className="bg-white border border-[#EFECE5] p-5 sm:p-8 flex flex-col group cursor-pointer hover:border-[#A38771] shadow-sm hover:shadow-[0_10px_30px_rgba(0,0,0,0.04)] transition-all duration-300 relative overflow-hidden rounded-sm"
               >
                 {/* Accent top line on hover */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-[#A38771] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out z-20"></div>
@@ -440,7 +440,7 @@ export default function YoungGeneration() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="bg-[#F9F6F0] border border-[#EFECE5] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative overflow-hidden group rounded-sm"
+          className="bg-[#F9F6F0] border border-[#EFECE5] p-5 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 relative overflow-hidden group rounded-sm"
         >
           {/* Decorative Background Element */}
           <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-[#EFECE5] via-transparent to-transparent opacity-50 pointer-events-none"></div>
@@ -456,7 +456,7 @@ export default function YoungGeneration() {
 
           <Link 
             to="/tests" 
-            className="shrink-0 relative overflow-hidden bg-[#C8D0C0] text-[#222222] font-bold text-sm uppercase tracking-widest px-8 py-4 transition-all duration-300 flex justify-center items-center gap-3 z-10 shadow-sm hover:shadow-[0_8px_20px_rgba(0,0,0,0.08)] group rounded-sm border border-transparent hover:bg-[#b5bead]"
+            className="shrink-0 relative overflow-hidden bg-[#C8D0C0] text-[#222222] font-bold text-sm uppercase tracking-widest px-5 sm:px-8 py-4 transition-all duration-300 flex justify-center items-center gap-3 z-10 shadow-sm hover:shadow-[0_8px_20px_rgba(0,0,0,0.08)] group rounded-sm border border-transparent hover:bg-[#b5bead]"
           >
             <span className="relative z-10">Open the assessment catalogue</span>
           </Link>

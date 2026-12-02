@@ -48,7 +48,7 @@ export default function AmBatteryListPublic() {
   if (error) {
     return (
       <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-12.5">
-        <div className="bg-white border border-[#C8D0C0] px-8 py-6 flex flex-col items-center gap-4 shadow-sm">
+        <div className="bg-white border border-[#C8D0C0] px-5 sm:px-8 py-6 flex flex-col items-center gap-4 shadow-sm">
           <svg className="w-8 h-8 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
@@ -92,10 +92,10 @@ export default function AmBatteryListPublic() {
           ========================================= */}
       <div className="relative z-10 flex-1 lg:pl-12.5 flex flex-col">
         
-        <div className="w-full pt-32 pb-24 px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto flex-1">
+        <div className="w-full pt-24 sm:pt-32 pb-14 sm:pb-24 px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto flex-1">
           
           {/* Header Section */}
-          <div className="mb-14 text-center lg:text-left border-b border-[#C8D0C0]/50 pb-8 flex flex-col lg:flex-row justify-between items-center gap-6 bg-white/50 p-8 backdrop-blur-md border-t border-x">
+          <div className="mb-14 text-center lg:text-left border-b border-[#C8D0C0]/50 pb-8 flex flex-col lg:flex-row justify-between items-center gap-6 bg-white/50 p-5 sm:p-8 backdrop-blur-md border-t border-x">
             <div>
               <div className="flex items-center justify-center lg:justify-start gap-3 mb-3">
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="url(#leafGrad)">
@@ -122,7 +122,7 @@ export default function AmBatteryListPublic() {
               BATTERY GRID OR EMPTY STATE
               ========================================= */}
           {batteries.length === 0 ? (
-            <div className="bg-white/80 backdrop-blur-md border border-[#EAEFF0] p-16 flex flex-col items-center justify-center text-center shadow-sm">
+            <div className="bg-white/80 backdrop-blur-md border border-[#EAEFF0] p-6 sm:p-16 flex flex-col items-center justify-center text-center shadow-sm">
               <svg className="w-12 h-12 text-[#C8D0C0] mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
               </svg>
@@ -145,16 +145,12 @@ export default function AmBatteryListPublic() {
                     </div>
 
                     {/* Image Section */}
-                    <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#EDE5DA]">
-                      <img
-                        src={b.coverImage || "/placeholder.png"}
-                        alt={b.name?.en || b.name?.bn}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
-                      />
+                    <div className="relative w-full aspect-video overflow-hidden bg-[#EDE5DA]">
+                      <CoverOrPlaceholder src={b.coverImage} title={b.name?.en || b.name?.bn} />
                     </div>
                     
                     {/* Content Section */}
-                    <div className="p-8 flex-1 flex flex-col relative z-10">
+                    <div className="p-5 sm:p-8 flex-1 flex flex-col relative z-10">
                       <h3 className="text-lg sm:text-xl font-bold text-[#2C3338] mb-4 line-clamp-2 leading-snug drop-shadow-sm font-serif group-hover:text-[#D4BCA6] transition-colors">
                         {b.name?.en || b.name?.bn}
                       </h3>
@@ -306,7 +302,7 @@ function Section({ no, title, children }: { no: string; title: string; children:
     >
       <div className="lg:col-span-4 min-w-0">
         <div className="lg:sticky lg:top-28">
-          <span className="font-serif text-6xl sm:text-7xl lg:text-8xl leading-none text-[#D4BCA6] block mb-5">{no}</span>
+          <span className="font-serif text-4xl sm:text-7xl lg:text-8xl leading-none text-[#D4BCA6] block mb-5">{no}</span>
           <span className="block w-14 h-0.5 bg-linear-to-r from-[#1A6BBA] to-[#5DBB4D] mb-5" />
           <h2 className={`font-serif font-medium ${INK} text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.12] tracking-tight break-words`}>
             {title}
@@ -357,9 +353,9 @@ function RuledList({
 
 function SelectionInfo() {
   return (
-    <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto pb-20 sm:pb-28 space-y-16 sm:space-y-24">
+    <div className="w-full px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto pb-20 sm:pb-28 space-y-10 sm:space-y-24">
       {/* ---------- Intro ---------- */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
         {/* Left Content */}
         <motion.div {...reveal} className="max-w-4xl">
           <span className="block w-14 h-0.5 bg-linear-to-r from-[#1A6BBA] to-[#5DBB4D] mb-6" />
@@ -441,7 +437,7 @@ function SelectionInfo() {
 
       {/* ---------- 03 ---------- */}
       <Section no="03" title="Why Organizations Should Add Personality Assessment to Recruitment">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center mb-10">
           <Para>
             A well-designed recruitment process should evaluate candidates against the actual requirements of the position. Personality assessment can contribute useful information when the traits being measured are relevant to the job.
           </Para>
@@ -663,5 +659,29 @@ function SelectionInfo() {
         </ol>
       </Section>
     </div>
+  );
+}
+
+/** Cover image; if it is missing or broken, a calm placeholder with the battery name. */
+function CoverOrPlaceholder({ src, title }: { src?: string; title?: string }) {
+  const [broken, setBroken] = useState(false);
+  if (!src || broken) {
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1E3A34] via-[#243F38] to-[#122420] p-6 text-center">
+        <svg className="w-8 h-8 text-[#D4BCA6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
+        </svg>
+        <span className="mt-3 text-[10px] uppercase tracking-[0.22em] text-[#D4BCA6] font-bold">Selection &amp; Recruitment</span>
+        <span className="mt-1 text-sm font-serif text-white/90 line-clamp-2">{title}</span>
+      </div>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt={title}
+      onError={() => setBroken(true)}
+      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
+    />
   );
 }

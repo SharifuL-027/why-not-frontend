@@ -5,7 +5,7 @@ const LOGO_URL = "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790161331/
 export default function AboutPage({ config, language }: { config: ReportConfig; language: ReportLanguage }) {
   const text = (value: { en: string; bn: string }) => value[language];
   return (
-    <section className="report-a4 report-about mx-auto border-[3px] border-double border-[#8b7355] bg-[#fbfaf8] p-6 text-stone-800 sm:p-10">
+    <section className="report-a4 report-about mx-auto border-[3px] border-double border-[#8b7355] bg-[#fbfaf8] p-4 text-stone-800 sm:p-10">
       <img src={LOGO_URL} alt="Why Not You" className="mb-8 h-12 w-auto object-contain" />
       <div className="grid gap-8 md:grid-cols-[1fr_230px]">
         <div>

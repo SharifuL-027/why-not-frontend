@@ -257,12 +257,12 @@ function ProgrammeCard({ p }: { p: (typeof programmes)[number] }) {
       <div className="p-6 sm:p-10 md:p-12 flex flex-col break-words">
         <span className="text-[#A38771] text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] mb-3 block leading-relaxed">{p.kicker}</span>
         <h3 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#222222] mb-4 leading-tight break-words">{p.title}</h3>
-        <p className="text-[#4A4A4A] text-base sm:text-lg leading-relaxed mb-2 text-justify sm:text-left hyphens-auto">{p.lead}</p>
+        <p className="text-[#4A4A4A] text-base sm:text-lg leading-relaxed mb-2 text-left sm:text-left hyphens-auto">{p.lead}</p>
 
         <FactGrid facts={p.facts} />
 
         {open && (
-          <div className="space-y-5 text-[#4A4A4A] leading-relaxed text-base sm:text-lg mt-4 text-justify sm:text-left hyphens-auto">
+          <div className="space-y-5 text-[#4A4A4A] leading-relaxed text-base sm:text-lg mt-4 text-left sm:text-left hyphens-auto">
             {p.paragraphs.map((t, i) => (
               <p key={i}>{t}</p>
             ))}
@@ -364,7 +364,7 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 1: HERO (Light Ivory)
           ========================================= */}
-      <section className="pt-40 pb-20 px-6 sm:px-12 md:px-20 lg:pl-[90px] max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-12">
+      <section className="pt-24 sm:pt-40 pb-20 px-6 sm:px-12 md:px-20 lg:pl-[90px] max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8 sm:gap-12">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -385,15 +385,15 @@ export default function ArtTherapy() {
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="flex-1 max-w-lg border-l-2 border-[#A38771]/30 pl-6 md:pl-10"
         >
-          <p className="text-[#4A4A4A] text-lg leading-relaxed mb-8 text-justify sm:text-left hyphens-auto">
+          <p className="text-[#4A4A4A] text-lg leading-relaxed mb-8 text-left sm:text-left hyphens-auto">
             For when talking isn't enough, we use art to understand what's happening inside. A specialized therapeutic approach blending psychological theory with the creative process to improve mental, emotional, and physical wellbeing.
           </p>
-          <p className="text-[#4A4A4A] text-lg leading-relaxed mb-8 text-justify sm:text-left hyphens-auto">
+          <p className="text-[#4A4A4A] text-lg leading-relaxed mb-8 text-left sm:text-left hyphens-auto">
             This is not about making "good" art. It is about expressing what words cannot capture.
           </p>
           <button 
             onClick={scrollToForm}
-            className="bg-[#C05C44] hover:bg-[#a84d37] text-white px-10 py-4 font-bold uppercase tracking-widest text-sm transition-colors duration-300 rounded-sm shadow-sm"
+            className="bg-[#C05C44] hover:bg-[#a84d37] text-white px-5 sm:px-10 py-4 font-bold uppercase tracking-widest text-sm transition-colors duration-300 rounded-sm shadow-sm"
           >
             Book a Session
           </button>
@@ -403,8 +403,8 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 2: WHAT IS ART THERAPY? (Deep Green)
           ========================================= */}
-      <section className="bg-[#1E3A34] text-[#F9F6F0] py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px]">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16">
+      <section className="bg-[#1E3A34] text-[#F9F6F0] py-14 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px]">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-10 sm:gap-16">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -413,11 +413,11 @@ export default function ArtTherapy() {
             className="flex-1"
           >
             <h2 className="text-3xl sm:text-4xl font-serif mb-6 text-white">What is Art Therapy?</h2>
-            <p className="text-[#F9F6F0]/80 leading-relaxed text-lg mb-6 text-justify sm:text-left hyphens-auto">
+            <p className="text-[#F9F6F0]/80 leading-relaxed text-lg mb-6 text-left sm:text-left hyphens-auto">
               Art therapy is an integrative mental health and human services profession that enriches the lives of individuals, families, and communities through active art making, creative process, applied psychological theory, and human experience within a psychotherapeutic relationship.
             </p>
             <p className="text-[#A38771] font-bold tracking-widest uppercase text-sm mb-4">The Core Methodology</p>
-            <p className="text-[#F9F6F0]/80 leading-relaxed text-justify sm:text-left hyphens-auto">
+            <p className="text-[#F9F6F0]/80 leading-relaxed text-left sm:text-left hyphens-auto">
               By engaging the mind and body simultaneously, it bypasses the traditional verbal defenses we build up, allowing true feelings and subconscious patterns to emerge onto the canvas or paper.
             </p>
           </motion.div>
@@ -446,7 +446,7 @@ export default function ArtTherapy() {
                 className="border-l border-[#A38771]/50 pl-6"
               >
                 <h3 className="text-xl font-serif text-white mb-2">{item.title}</h3>
-                <p className="text-[#F9F6F0]/60 leading-relaxed text-sm text-justify sm:text-left hyphens-auto">{item.desc}</p>
+                <p className="text-[#F9F6F0]/60 leading-relaxed text-sm text-left sm:text-left hyphens-auto">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -456,24 +456,24 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 3: WHY IT WORKS (Light Ivory)
           ========================================= */}
-      <section className="py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px] max-w-7xl mx-auto">
+      <section className="py-14 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px] max-w-7xl mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6 }}
-          className="max-w-3xl mb-16"
+          className="max-w-3xl mb-10 sm:mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-serif text-[#222222] mb-6">Why Art Therapy Works</h2>
-          <p className="text-[#4A4A4A] text-lg leading-relaxed mb-6 text-justify sm:text-left hyphens-auto">
+          <p className="text-[#4A4A4A] text-lg leading-relaxed mb-6 text-left sm:text-left hyphens-auto">
             Research shows that creating art engages different parts of the brain than talking does. It bypasses the language centers (which are often blocked during trauma or extreme stress), allowing us to access memories, emotions, and thoughts that might be too difficult or painful to put into words.
           </p>
-          <p className="text-[#4A4A4A] text-lg leading-relaxed text-justify sm:text-left hyphens-auto">
+          <p className="text-[#4A4A4A] text-lg leading-relaxed text-left sm:text-left hyphens-auto">
             By externalizing a problem, putting it on paper, it becomes something you can look at objectively, manipulate, and eventually understand and resolve.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 mt-10 sm:mt-16">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -486,14 +486,14 @@ export default function ArtTherapy() {
                 <span className="text-[#C05C44] font-bold mt-1">01</span>
                 <div>
                   <h4 className="font-bold text-[#222222] mb-1">Boosts Self Esteem</h4>
-                  <p className="text-[#4A4A4A] text-sm leading-relaxed text-justify sm:text-left hyphens-auto">The act of creating something tangible provides an immediate sense of accomplishment and agency.</p>
+                  <p className="text-[#4A4A4A] text-sm leading-relaxed text-left sm:text-left hyphens-auto">The act of creating something tangible provides an immediate sense of accomplishment and agency.</p>
                 </div>
               </li>
               <li className="flex gap-4">
                 <span className="text-[#C05C44] font-bold mt-1">02</span>
                 <div>
                   <h4 className="font-bold text-[#222222] mb-1">Enhances Emotional Resilience</h4>
-                  <p className="text-[#4A4A4A] text-sm leading-relaxed text-justify sm:text-left hyphens-auto">Provides a safe sandbox to experience and tolerate frustration, imperfection, and problem solving.</p>
+                  <p className="text-[#4A4A4A] text-sm leading-relaxed text-left sm:text-left hyphens-auto">Provides a safe sandbox to experience and tolerate frustration, imperfection, and problem solving.</p>
                 </div>
               </li>
             </ul>
@@ -518,7 +518,7 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 4: EFFECTIVENESS STATS (Warm Beige)
           ========================================= */}
-      <section className="bg-[#EFECE5] py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px]">
+      <section className="bg-[#EFECE5] py-14 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px]">
         <div className="max-w-7xl mx-auto">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -542,16 +542,16 @@ export default function ArtTherapy() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className="bg-white border border-[#A38771]/20 p-8 shadow-sm rounded-sm"
+                className="bg-white border border-[#A38771]/20 p-5 sm:p-8 shadow-sm rounded-sm"
               >
-                <div className="text-5xl font-serif text-[#C05C44] mb-4">{item.stat}</div>
+                <div className="text-4xl sm:text-5xl font-serif text-[#C05C44] mb-4">{item.stat}</div>
                 <h4 className="font-bold text-[#222222] mb-3">{item.title}</h4>
-                <p className="text-sm text-[#4A4A4A] leading-relaxed text-justify sm:text-left hyphens-auto">{item.text}</p>
+                <p className="text-sm text-[#4A4A4A] leading-relaxed text-left sm:text-left hyphens-auto">{item.text}</p>
               </motion.div>
             ))}
           </div>
 
-          <div className="bg-[#1E3A34] text-white p-8 rounded-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="bg-[#1E3A34] text-white p-5 sm:p-8 rounded-sm flex flex-col sm:flex-row items-center justify-between gap-6">
             <p className="font-serif text-lg">Backed by the American Art Therapy Association (AATA)</p>
             <p className="text-sm text-[#F9F6F0]/70 max-w-md border-l border-[#F9F6F0]/20 pl-4">
               "Art therapy is an effective treatment for persons experiencing developmental, medical, educational, and social or psychological impairment."
@@ -563,7 +563,7 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 5: EXPERT PROFILE (Light Ivory)
           ========================================= */}
-      <section className="py-24 px-6 sm:px-12 md:px-20 lg:pl-22.5 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+      <section className="py-14 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-22.5 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10 sm:gap-16">
         <motion.div 
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -589,10 +589,10 @@ export default function ArtTherapy() {
           <h2 className="text-4xl font-serif text-[#222222] mb-2">Roksana Sultana, PhD Researcher</h2>
           <p className="text-sm text-[#C05C44] uppercase tracking-widest font-bold mb-8">Psychologist · Art Therapist</p>
           
-          <p className="text-[#4A4A4A] leading-relaxed mb-6 text-justify sm:text-left hyphens-auto">
+          <p className="text-[#4A4A4A] leading-relaxed mb-6 text-left sm:text-left hyphens-auto">
             With over 15 years of clinical and assessment practice, Dr. Sultana pioneers the integration of art based methods in Bangladesh. She specializes in working with adults and adolescents dealing with profound stress, trauma, and life transitions.
           </p>
-          <p className="text-[#4A4A4A] leading-relaxed mb-10 text-justify sm:text-left hyphens-auto">
+          <p className="text-[#4A4A4A] leading-relaxed mb-10 text-left sm:text-left hyphens-auto">
             Her approach is rooted in the belief that when cognitive and verbal channels are overwhelmed by trauma or anxiety, the creative process offers a dignified, non-threatening pathway back to the self.
           </p>
 
@@ -607,8 +607,8 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 5B: MORE ABOUT ROKSANA (Warm Beige)
           ========================================= */}
-      <section className="bg-[#EFECE5] py-16 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px]">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16">
+      <section className="bg-[#EFECE5] py-10 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px]">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-10 sm:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -618,7 +618,7 @@ export default function ArtTherapy() {
           >
             <span className="text-[#A38771] text-xs font-bold uppercase tracking-[0.2em] mb-2 block">Meet the Therapist</span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#222222] mb-6">Psychologist, Painter, Art Therapist</h2>
-            <div className="space-y-5 text-[#4A4A4A] leading-relaxed text-justify sm:text-left hyphens-auto">
+            <div className="space-y-5 text-[#4A4A4A] leading-relaxed text-left sm:text-left hyphens-auto">
               <p>
                 Roksana studied psychology at the University of Dhaka, completing her BSc in 2000 and her MSc in 2002. She is now a PhD researcher at the same university, studying emotional intelligence and organisational leadership in Bangladesh.
               </p>
@@ -667,7 +667,7 @@ export default function ArtTherapy() {
           if (!portraits.length) return null;
           const cols = portraits.length >= 4 ? "lg:grid-cols-4" : portraits.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
           return (
-            <div className={`max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 ${cols} gap-5 mt-16 items-start`}>
+            <div className={`max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 ${cols} gap-5 mt-10 sm:mt-16 items-start`}>
               {portraits.map((im, i) => (
                 <motion.div
                   key={i}
@@ -688,7 +688,7 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 5C: RETREAT (Deep Green)
           ========================================= */}
-      <section className="relative bg-[#1E3A34] text-[#F9F6F0] py-16 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px] overflow-hidden">
+      <section className="relative bg-[#1E3A34] text-[#F9F6F0] py-10 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px] overflow-hidden">
         {/* soft decorative glow */}
         <div className="pointer-events-none absolute -top-40 -right-40 w-[480px] h-[480px] rounded-full bg-[#A38771]/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 -left-40 w-[420px] h-[420px] rounded-full bg-[#C05C44]/10 blur-3xl" />
@@ -730,7 +730,7 @@ export default function ArtTherapy() {
           </motion.div>
 
           {/* ---- Story + details ---- */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 sm:gap-12 lg:gap-16 items-start">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -746,7 +746,7 @@ export default function ArtTherapy() {
                 ) : (
                   <p
                     key={i}
-                    className={`leading-relaxed text-justify sm:text-left hyphens-auto ${i === 0 ? "text-lg sm:text-xl text-[#F9F6F0]" : "text-base sm:text-lg text-[#F9F6F0]/75"}`}
+                    className={`leading-relaxed text-left sm:text-left hyphens-auto ${i === 0 ? "text-lg sm:text-xl text-[#F9F6F0]" : "text-base sm:text-lg text-[#F9F6F0]/75"}`}
                   >
                     {t}
                   </p>
@@ -783,7 +783,7 @@ export default function ArtTherapy() {
 
           {/* ---- Gallery ---- */}
           {retreat.gallery.some((g) => g.img) && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-20 max-w-6xl mx-auto items-start">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 sm:mt-20 max-w-6xl mx-auto items-start">
               {retreat.gallery.filter((g) => g.img).map((g, i) => (
                 <motion.figure
                   key={i}
@@ -810,7 +810,7 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 5D: WORKSHOPS & SESSIONS (Light Ivory)
           ========================================= */}
-      <section className="py-16 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px] max-w-7xl mx-auto">
+      <section className="py-10 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px] max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -820,12 +820,12 @@ export default function ArtTherapy() {
         >
           <span className="text-[#A38771] text-xs font-bold uppercase tracking-[0.2em] mb-2 block">Programmes</span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#222222] mb-6">Workshops and Sessions with Roksana</h2>
-          <p className="text-[#4A4A4A] text-base sm:text-lg leading-relaxed text-justify sm:text-left hyphens-auto">
+          <p className="text-[#4A4A4A] text-base sm:text-lg leading-relaxed text-left sm:text-left hyphens-auto">
             From a day long group workshop to a family painting or a live session on Zoom, here is what working with Roksana looks like in practice.
           </p>
         </motion.div>
 
-        <div className="max-w-5xl mx-auto space-y-16 items-start">
+        <div className="max-w-5xl mx-auto space-y-10 sm:space-y-16 items-start">
           {programmes.map((p) => (
             <ProgrammeCard key={p.id} p={p} />
           ))}
@@ -835,7 +835,7 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 5E: TECHNIQUES (Warm Beige)
           ========================================= */}
-      <section className="bg-[#EFECE5] py-16 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px]">
+      <section className="bg-[#EFECE5] py-10 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px]">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -845,7 +845,7 @@ export default function ArtTherapy() {
           >
             <span className="text-[#A38771] text-xs font-bold uppercase tracking-[0.2em] mb-2 block">Techniques Gallery</span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-[#222222] mb-4">What Happens on the Page</h2>
-            <p className="text-[#4A4A4A] text-base sm:text-lg leading-relaxed text-justify sm:text-left hyphens-auto">
+            <p className="text-[#4A4A4A] text-base sm:text-lg leading-relaxed text-left sm:text-left hyphens-auto">
               Five techniques Roksana uses, what each one asks of you, and why.
             </p>
           </motion.div>
@@ -865,7 +865,7 @@ export default function ArtTherapy() {
                   <span className="text-[#C05C44] font-serif text-2xl sm:text-3xl leading-none">{String(idx + 1).padStart(2, "0")}</span>
                   <div className="min-w-0">
                     <h3 className="text-xl sm:text-2xl font-serif text-[#222222] mb-3">{t.name}</h3>
-                    <p className="text-base sm:text-lg text-[#4A4A4A] leading-relaxed text-justify sm:text-left hyphens-auto">{t.text}</p>
+                    <p className="text-base sm:text-lg text-[#4A4A4A] leading-relaxed text-left sm:text-left hyphens-auto">{t.text}</p>
                   </div>
                 </div>
               </motion.div>
@@ -896,7 +896,7 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 5F: RESERVE (Light Ivory)
           ========================================= */}
-      <section className="py-16 px-6 sm:px-12 md:px-20 lg:pl-[90px] max-w-4xl mx-auto text-center">
+      <section className="py-10 sm:py-16 px-6 sm:px-12 md:px-20 lg:pl-[90px] max-w-4xl mx-auto text-center">
         <p className="border-l-[3px] border-[#C05C44] pl-5 text-left text-[#222222] font-medium leading-relaxed">
           To reserve an individual or group session with Roksana Sultana, use the form below or message her on WhatsApp at{" "}
           <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="text-[#C05C44] underline">
@@ -909,8 +909,8 @@ export default function ArtTherapy() {
       {/* =========================================
           SECTION 6: EXACT PREVIOUS BOOKING FORM
           ========================================= */}
-      <section id="art-therapy-form" className="bg-[#1E3A34] text-[#F9F6F0] py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px]">
-        <div className="max-w-4xl mx-auto flex flex-col gap-12">
+      <section id="art-therapy-form" className="bg-[#1E3A34] text-[#F9F6F0] py-14 sm:py-24 px-6 sm:px-12 md:px-20 lg:pl-[90px]">
+        <div className="max-w-4xl mx-auto flex flex-col gap-8 sm:gap-12">
           
           <div className="text-center mb-4">
             <h2 className="text-3xl sm:text-4xl font-serif mb-4 text-white">Begin Your Healing Journey</h2>
@@ -924,7 +924,7 @@ export default function ArtTherapy() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-white border border-[#EFECE5] shadow-2xl p-8 sm:p-12 md:p-14 w-full rounded-sm text-[#222222]"
+            className="bg-white border border-[#EFECE5] shadow-2xl p-5 sm:p-12 md:p-14 w-full rounded-sm text-[#222222]"
           >
             <div className="mb-10">
               <div className="text-[#A38771] text-xs font-bold uppercase tracking-[0.2em] mb-2">Book a session</div>
@@ -1100,7 +1100,7 @@ export default function ArtTherapy() {
                 <button
                   type="submit"
                   disabled={isSubmitting || !bookingConsent}
-                  className="w-full sm:w-auto relative overflow-hidden bg-[#222222] disabled:bg-[#EFECE5] disabled:text-[#4A4A4A] disabled:cursor-not-allowed text-[#F9F6F0] hover:bg-[#4A4A4A] border border-transparent font-bold text-sm uppercase tracking-widest px-12 py-4 transition-all duration-300 flex justify-center items-center gap-3 mx-auto rounded-sm shadow-sm"
+                  className="w-full sm:w-auto relative overflow-hidden bg-[#222222] disabled:bg-[#EFECE5] disabled:text-[#4A4A4A] disabled:cursor-not-allowed text-[#F9F6F0] hover:bg-[#4A4A4A] border border-transparent font-bold text-sm uppercase tracking-widest px-5 sm:px-12 py-4 transition-all duration-300 flex justify-center items-center gap-3 mx-auto rounded-sm shadow-sm"
                 >
                   <span className="relative z-10">{isSubmitting ? "Sending..." : "Request this session"}</span>
                 </button>

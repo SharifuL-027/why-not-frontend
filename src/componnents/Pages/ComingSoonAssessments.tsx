@@ -22,7 +22,7 @@ export default function ComingSoonAssessments() {
   if (items.length === 0) return null;
 
   return (
-    <section className="mt-20 pt-14 border-t border-[#C8D0C0]/50" aria-labelledby="coming-soon-heading">
+    <section className="mt-12 sm:mt-20 pt-14 border-t border-[#C8D0C0]/50" aria-labelledby="coming-soon-heading">
       <div className="text-center lg:text-left mb-10">
         <span className="text-[#A38771] playfair-semibold text-xs tracking-widest font-bold uppercase">
           In development

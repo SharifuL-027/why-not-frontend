@@ -41,7 +41,7 @@ export default function InstrumentList() {
   if (error) {
     return (
       <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[320px]">
-        <div className="bg-white border border-[#C8D0C0] px-8 py-6 flex flex-col items-center gap-4 shadow-sm">
+        <div className="bg-white border border-[#C8D0C0] px-5 sm:px-8 py-6 flex flex-col items-center gap-4 shadow-sm">
           <svg className="w-8 h-8 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
@@ -82,12 +82,12 @@ export default function InstrumentList() {
       {/* MAIN CONTENT WRAPPER */}
       <div className="relative z-10 flex-1 lg:pl-[50px] flex flex-col">
         
-        <div className="w-full pt-32 pb-24 px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto flex-1">
+        <div className="w-full pt-24 sm:pt-32 pb-14 sm:pb-24 px-4 sm:px-6 md:px-8 lg:px-12 max-w-7xl mx-auto flex-1">
           
           {/* =========================================
               HEADER SECTION 
               ========================================= */}
-          <div className="mb-14 text-center lg:text-left border-b border-[#C8D0C0]/50 pb-8 flex flex-col lg:flex-row justify-between items-center gap-6 bg-white/50 p-8 backdrop-blur-sm border-t border-x">
+          <div className="mb-14 text-center lg:text-left border-b border-[#C8D0C0]/50 pb-8 flex flex-col lg:flex-row justify-between items-center gap-6 bg-white/50 p-5 sm:p-8 backdrop-blur-sm border-t border-x">
             <div>
               {/* Eyebrow Text */}
               <div className="flex items-center justify-center lg:justify-start gap-3 mb-3">
@@ -131,7 +131,7 @@ export default function InstrumentList() {
                   </div>
 
                   {/* Top Image Section (Exact 4:3 Aspect Ratio for 1448x1086 Artwork) */}
-                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#181B1F] flex items-center justify-center">
+                  <div className="relative w-full aspect-video overflow-hidden bg-[#181B1F] flex items-center justify-center">
                     {inst.coverImage ? (
                       <img
                         src={inst.coverImage}
@@ -202,7 +202,7 @@ export default function InstrumentList() {
           {/* =========================================
               EXPLORE OTHER ASSESSMENT CATEGORIES (CTA)
               ========================================= */}
-          <div className="mt-20 pt-14 border-t border-[#C8D0C0]/50">
+          <div className="mt-12 sm:mt-20 pt-14 border-t border-[#C8D0C0]/50">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <span className="text-[#A38771] playfair-semibold text-xs tracking-widest font-bold uppercase">
                 Explore More Solutions
@@ -219,7 +219,7 @@ export default function InstrumentList() {
               {/* Card 1: Selection & Recruitment */}
               <Link
                 to="/selection"
-                className="group relative bg-white border border-[#E8E4DC] hover:border-[#A38771] p-8 rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative bg-white border border-[#E8E4DC] hover:border-[#A38771] p-5 sm:p-8 rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-[#D4BCA6]/20 to-transparent rounded-bl-full pointer-events-none" />
                 <div>
@@ -249,7 +249,7 @@ export default function InstrumentList() {
               {/* Card 2: Intelligence Assessment */}
               <Link
                 to="/image-quiz"
-                className="group relative bg-white border border-[#E8E4DC] hover:border-[#A38771] p-8 rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative bg-white border border-[#E8E4DC] hover:border-[#A38771] p-5 sm:p-8 rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-[#5DBB4D]/15 to-transparent rounded-bl-full pointer-events-none" />
                 <div>
@@ -282,4 +282,4 @@ export default function InstrumentList() {
       </div>
     </div>
   );
-}
+}

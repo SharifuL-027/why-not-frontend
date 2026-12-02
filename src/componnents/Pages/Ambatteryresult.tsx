@@ -61,7 +61,7 @@ export default function AmBatteryResult() {
   if (error) {
     return (
       <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[50px] px-4">
-        <div className="bg-white border border-[#EAEFF0] px-8 py-8 flex flex-col items-center gap-4 shadow-sm rounded-sm">
+        <div className="bg-white border border-[#EAEFF0] px-5 sm:px-8 py-8 flex flex-col items-center gap-4 shadow-sm rounded-sm">
           <svg className="w-10 h-10 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M12 8v4m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
@@ -106,7 +106,7 @@ export default function AmBatteryResult() {
     return (
       <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[50px] px-4">
         <SharedBackground />
-        <div className="bg-white border border-[#EAEFF0] px-10 py-10 flex flex-col items-center text-center shadow-sm relative z-10 rounded-sm">
+        <div className="bg-white border border-[#EAEFF0] px-5 sm:px-10 py-10 flex flex-col items-center text-center shadow-sm relative z-10 rounded-sm">
           <svg className="w-12 h-12 text-[#D4BCA6] mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
@@ -122,7 +122,7 @@ export default function AmBatteryResult() {
   const clusters = ["capability", "disposition", "judgment_integrity"];
 
   return (
-    <div className="relative min-h-screen bg-[#FAF7F2] lg:pl-[50px] pb-24 flex flex-col">
+    <div className="relative min-h-screen bg-[#FAF7F2] lg:pl-[50px] pb-14 sm:pb-24 flex flex-col">
       <SharedBackground />
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 w-full pt-20 relative z-10">
@@ -130,7 +130,7 @@ export default function AmBatteryResult() {
         {/* =========================================
             HEADER & OVERVIEW CARD
             ========================================= */}
-        <div className="bg-white border border-[#EAEFF0] p-8 sm:p-10 shadow-sm mb-8 rounded-sm">
+        <div className="bg-white border border-[#EAEFF0] p-5 sm:p-10 shadow-sm mb-8 rounded-sm">
           
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8 border-b border-[#EAEFF0] pb-6">
             <h1 className="text-3xl font-bold text-black font-serif tracking-tight flex items-center gap-3">
@@ -193,7 +193,7 @@ export default function AmBatteryResult() {
           if (domainKeys.length === 0) return null;
           
           return (
-            <div key={cluster} className="bg-white border border-[#EAEFF0] p-8 mb-6 shadow-sm rounded-sm">
+            <div key={cluster} className="bg-white border border-[#EAEFF0] p-5 sm:p-8 mb-6 shadow-sm rounded-sm">
               <h3 className="text-sm font-bold text-black uppercase tracking-widest mb-6 flex items-center gap-3 border-b border-[#EAEFF0] pb-4">
                 <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="url(#leafGrad)">
                   <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />

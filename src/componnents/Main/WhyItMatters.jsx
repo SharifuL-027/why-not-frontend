@@ -67,7 +67,7 @@ const WhyItMatters = () => {
       {/* Main Content Wrapper */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
           
           {/* Text Content */}
           <div className="max-w-xl" style={{ perspective: '1000px' }}>
@@ -115,7 +115,7 @@ const WhyItMatters = () => {
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}
                   // Card changed to White with Sage Mist border
-                  className="bg-white/80 border border-[#C8D0C0]/60 backdrop-blur-sm p-8 transform-gpu cursor-pointer group hover:border-[#D4BCA6] transition-colors relative overflow-hidden rounded-sm"
+                  className="bg-white/80 border border-[#C8D0C0]/60 backdrop-blur-sm p-5 sm:p-8 transform-gpu cursor-pointer group hover:border-[#D4BCA6] transition-colors relative overflow-hidden rounded-sm"
                 >
                   {/* Subtle inner hover glow (Linen Clay tone) */}
                   <div className="absolute inset-0 bg-gradient-to-br from-[#D4BCA6]/0 to-[#D4BCA6]/0 group-hover:from-[#D4BCA6]/5 group-hover:to-[#D4BCA6]/10 transition-colors duration-500"></div>
@@ -145,4 +145,4 @@ const WhyItMatters = () => {
   );
 };
 
-export default WhyItMatters;
+export default WhyItMatters;

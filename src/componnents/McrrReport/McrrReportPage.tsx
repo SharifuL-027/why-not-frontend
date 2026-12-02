@@ -151,11 +151,11 @@ export default function McrrReportPage({
         {/* =========================================================================
             PAGE 1: COVER & METADATA
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] overflow-hidden p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] overflow-hidden p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={1} />
 
           {/* Deep Forest Green Banner */}
-          <div className="bg-[#1B4D3E] text-white rounded-xl p-8 sm:p-10 mb-8 relative overflow-hidden shadow-sm">
+          <div className="bg-[#1B4D3E] text-white rounded-xl p-5 sm:p-10 mb-8 relative overflow-hidden shadow-sm">
             <div className="absolute -right-8 -bottom-10 w-44 h-44 rounded-full bg-white/5 pointer-events-none" />
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div className="flex items-center gap-2">
@@ -285,7 +285,7 @@ export default function McrrReportPage({
         {/* =========================================================================
             PAGE 2: INTRODUCTION CONTEXT ("Before you read this report")
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={2} />
 
           <div className="mb-6">
@@ -348,7 +348,7 @@ export default function McrrReportPage({
         {/* =========================================================================
             PAGE 3: OVERVIEW & CORE VISUALS ("At a glance")
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={3} />
 
           <div className="mb-6">
@@ -497,7 +497,7 @@ export default function McrrReportPage({
         {/* =========================================================================
             PAGE 4: SIX-AREA VISUAL DASHBOARD
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={4} />
 
           <div className="mb-6">
@@ -621,7 +621,7 @@ export default function McrrReportPage({
         {/* =========================================================================
             PAGE 5: DETAILED "AREA BY AREA" BREAKDOWN (D1 to D3)
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={5} />
 
           <div className="mb-6">
@@ -698,7 +698,7 @@ export default function McrrReportPage({
         {/* =========================================================================
             PAGE 6: DETAILED "AREA BY AREA" BREAKDOWN (D4 to D6)
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={6} />
 
           <div className="mb-6">
@@ -779,7 +779,7 @@ export default function McrrReportPage({
         {/* =========================================================================
             PAGE 7: "WHAT THE GAPS ARE DOING" (Sub-Indicator Analysis)
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={7} />
 
           <div className="mb-6">
@@ -845,7 +845,7 @@ export default function McrrReportPage({
         {/* =========================================================================
             PAGE 8: FORWARD-LOOKING GUIDANCE ("The months ahead" & 4-Week Plan)
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={8} />
 
           <div className="mb-6">
@@ -874,7 +874,7 @@ export default function McrrReportPage({
         {/* =========================================================================
             PAGE 9: EXTERNAL SUPPORT GUIDANCE ("What others around you can do")
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={9} />
 
           <div className="mb-6">
@@ -951,7 +951,7 @@ export default function McrrReportPage({
         {/* =========================================================================
             PAGE 10: SUPPORT SERVICES & PSYCHOLOGY REFERENCES
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={10} />
 
           <div className="mb-6">
@@ -1023,7 +1023,7 @@ export default function McrrReportPage({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-200 bg-white">
-                  {(reportData.referralResources || SAMPLE_MCRR_DATA.referralResources)?.map(
+                  {(reportData.referralResources || SAMPLE_MCRR_DATA.referralResources)?.filter((h: any) => !/(^|\D)999(\D|$)|৯৯৯/.test(String(h?.number ?? ""))).map(
                     (res, idx) => (
                       <tr
                         key={idx}

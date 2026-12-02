@@ -28,7 +28,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
         style={{ backgroundImage: `url('${IQ_BG}')`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}
       />
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#FAF7F2]/95 via-[#FAF7F2]/85 to-[#FAF7F2] pointer-events-none" />
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-32 pb-24">{children}</div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-24 sm:pt-32 pb-14 sm:pb-24">{children}</div>
     </div>
   );
 }
@@ -47,7 +47,7 @@ export function LoadingState() {
 export function ErrorState({ message }: { message: string }) {
   return (
     <div className="min-h-screen bg-[#FAF7F2] flex flex-col items-center justify-center p-6 text-center">
-      <div className="bg-white border border-[#E8E4DC] p-8 rounded-2xl max-w-md shadow-sm">
+      <div className="bg-white border border-[#E8E4DC] p-5 sm:p-8 rounded-2xl max-w-md shadow-sm">
         <h3 className="text-lg font-serif font-bold text-[#2C3338] mb-2">Unable to load tests</h3>
         <p className="text-sm text-[#596573] mb-6">{message}</p>
         <button

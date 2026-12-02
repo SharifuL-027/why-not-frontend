@@ -221,7 +221,7 @@ export const AssessmentDiagram: React.FC<AssessmentDiagramProps> = ({
 
     return (
       <div className={`relative flex items-center justify-center ${className}`}>
-        <svg viewBox="0 0 280 280" className="w-full h-full" role="img" aria-label="RIASEC Vocational Personality Hexagon">
+        <svg viewBox="-50 0 380 280" className="w-full h-full overflow-visible" role="img" aria-label="RIASEC Vocational Personality Hexagon">
           {/* Outer Base Hexagon Outline */}
           <polygon points={polygonPoints} fill="#F9F6F0" stroke="#CFC5B8" strokeWidth="16" strokeLinejoin="round" />
           <polygon points={polygonPoints} fill="none" stroke="#A68966" strokeWidth="1.5" strokeLinejoin="round" />

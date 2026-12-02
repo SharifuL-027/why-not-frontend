@@ -123,7 +123,7 @@ export default function Result() {
   if (error || !data?.result) {
     return (
       <div className="relative w-full min-h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[50px] px-4">
-        <div className="bg-white border border-red-200 px-8 py-10 max-w-md w-full text-center shadow-sm rounded-md">
+        <div className="bg-white border border-red-200 px-5 sm:px-8 py-10 max-w-md w-full text-center shadow-sm rounded-md">
           <div className="w-12 h-12 rounded-full bg-red-50 text-red-500 mx-auto flex items-center justify-center mb-4 text-xl font-bold">
             !
           </div>
@@ -562,10 +562,10 @@ function FadssReport({ r }: { r: Record<string, any> }) {
       </Section>
 
       {/* Helplines Directory */}
-      {r.helplines?.length > 0 && (
+      {r.helplines?.filter((h: any) => !/(^|\D)999(\D|$)|৯৯৯/.test(String(h?.number ?? ""))).length > 0 && (
         <Section title="Immediate Mental Health Support & Helplines">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {r.helplines.map((h: any, i: number) => (
+            {r.helplines.filter((h: any) => !/(^|\D)999(\D|$)|৯৯৯/.test(String(h?.number ?? ""))).map((h: any, i: number) => (
               <div key={i} className="p-4 bg-[#FAF7F2] border border-[#EAEFF0] rounded-sm flex justify-between items-center">
                 <div>
                   <div className="font-bold text-xs text-[#2C3338] mb-0.5">{h.name_en || h.name_bn}</div>
@@ -1128,7 +1128,7 @@ function RrsReport({ r }: { r: Record<string, any> }) {
         <span className="text-xs uppercase tracking-[0.2em] text-[#A38771] font-bold block mb-2">
           Responsibility & Reliability Index
         </span>
-        <div className="text-5xl font-mono font-bold text-[#2C3338] mb-1">
+        <div className="text-4xl sm:text-5xl font-mono font-bold text-[#2C3338] mb-1">
           {r.total?.scoreDisplay}
         </div>
         <span className="text-xs font-mono text-[#7A8691] block mb-3">out of 5.00</span>

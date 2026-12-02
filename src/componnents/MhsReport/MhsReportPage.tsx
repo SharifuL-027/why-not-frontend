@@ -1131,7 +1131,7 @@ export default function MhsReportPage({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-rose-200 bg-rose-50/30">
-                  {t.hotlineList.map((h, idx) => (
+                  {t.hotlineList.filter((h: any) => !/(^|\D)999(\D|$)|৯৯৯/.test(String(h?.number ?? ""))).map((h, idx) => (
                     <tr key={idx} className="hover:bg-rose-100/40">
                       <td className="py-2 px-3 font-bold text-rose-950">{h.name}</td>
                       <td className="py-2 px-3 font-mono font-bold text-rose-700">{h.number}</td>

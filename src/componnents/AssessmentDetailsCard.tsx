@@ -74,7 +74,7 @@ export default function AssessmentDetailsCard({
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
       ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#1E3A34] via-[#243F38] to-[#122420] text-white p-8">
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#1E3A34] via-[#243F38] to-[#122420] text-white p-5 sm:p-8">
           <svg className="w-10 h-10 text-[#D4BCA6] mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
           </svg>
@@ -141,7 +141,7 @@ export default function AssessmentDetailsCard({
       <button
         type="button"
         onClick={onStart}
-        className="w-full sm:w-auto bg-[#2C3338] hover:bg-[#1E3A34] text-white font-bold text-sm py-3.5 px-8 transition-colors duration-300 flex justify-center items-center gap-3 group uppercase tracking-[0.18em] rounded-md cursor-pointer"
+        className="w-full sm:w-auto bg-[#2C3338] hover:bg-[#1E3A34] text-white font-bold text-sm py-3.5 px-5 sm:px-8 transition-colors duration-300 flex justify-center items-center gap-3 group uppercase tracking-[0.18em] rounded-md cursor-pointer"
       >
         <span>{buttonText}</span>
         <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">

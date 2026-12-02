@@ -58,7 +58,7 @@ export default function SegmentedScoreBar({ score, band, lang }: SegmentedScoreB
         </div>
         <div className="flex items-baseline justify-center gap-3">
           <span
-            className="text-6xl sm:text-7xl font-extrabold tracking-tight"
+            className="text-4xl sm:text-7xl font-extrabold tracking-tight"
             style={{ color }}
           >
             {clampedScore}

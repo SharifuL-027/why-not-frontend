@@ -6,7 +6,7 @@ const LOGO_URL = "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790161331/
 export default function CoverPage({ config, data, language }: { config: ReportConfig; data: ReportDynamicData; language: ReportLanguage }) {
   const values = data.infoValues || [data.name || "—", "—", data.date || "—", data.reportId || "—", data.reference || "—"];
   return (
-    <section className="report-a4 report-cover mx-auto flex flex-col border-[3px] border-double border-[#8b7355] bg-[#fbfaf8] p-6 sm:p-10">
+    <section className="report-a4 report-cover mx-auto flex flex-col border-[3px] border-double border-[#8b7355] bg-[#fbfaf8] p-4 sm:p-10">
       <img src={LOGO_URL} alt="Why Not You" className="h-14 w-auto object-contain" />
       <div className="mt-12 text-center">
         <p className="text-xs font-bold uppercase tracking-[.25em] text-stone-500">{config.coverPage.subtitle[language]}</p>

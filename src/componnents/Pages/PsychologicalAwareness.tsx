@@ -432,7 +432,7 @@ export default function AwarenessPosts() {
   const standardPosts = awarenessPostsData.slice(1); // 2nd, 3rd, 4th posts
 
   return (
-    <div className="relative w-full min-h-screen lg:pl-[50px] overflow-hidden flex flex-col pt-32 pb-32 px-4 sm:px-6 md:px-10 bg-[#F9F6F0] font-sans">
+    <div className="relative w-full min-h-screen lg:pl-[50px] overflow-hidden flex flex-col pt-24 sm:pt-32 pb-16 sm:pb-32 px-4 sm:px-6 md:px-10 bg-[#F9F6F0] font-sans">
       
       {/* =========================================
           MODAL (POPUP) SECTION FOR FULL READING
@@ -474,7 +474,7 @@ export default function AwarenessPosts() {
                   </div>
                 )}
 
-                <div className="p-8 sm:p-14 relative z-10">
+                <div className="p-5 sm:p-14 relative z-10">
                   <div className="flex items-center gap-4 mb-8">
                     <span className="text-xs sm:text-sm font-bold text-[#222222] uppercase tracking-[0.2em] border border-[#EFECE5] px-4 py-1.5 bg-[#F9F6F0] rounded-sm">
                       {selectedPost.category}
@@ -525,7 +525,7 @@ export default function AwarenessPosts() {
             SECTION 2: 4 POSTS GRID
             ========================================= */}
         <div>
-          <div className="flex items-center gap-4 mb-16">
+          <div className="flex items-center gap-4 mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl font-serif text-[#222222] tracking-wide">Awareness Articles</h2>
             <div className="flex-1 h-[1px] bg-[#EFECE5] ml-6"></div>
           </div>
@@ -540,7 +540,7 @@ export default function AwarenessPosts() {
               onClick={() => setSelectedPost(featuredPost)}
               className="bg-white border border-[#EFECE5] shadow-sm hover:shadow-[0_15px_40px_rgba(0,0,0,0.04)] mb-12 flex flex-col md:flex-row group cursor-pointer hover:border-[#A38771] transition-all duration-500 relative overflow-hidden rounded-sm"
             >
-              <div className="w-full md:w-1/2 lg:w-3/5 p-8 sm:p-12 relative z-10 flex flex-col justify-center">
+              <div className="w-full md:w-1/2 lg:w-3/5 p-5 sm:p-12 relative z-10 flex flex-col justify-center">
                 <div className="flex items-center gap-3 mb-6">
                   <span className="text-xs font-bold text-[#222222] bg-[#F9F6F0] border border-[#EFECE5] uppercase tracking-widest px-3 py-1 rounded-sm">
                     {featuredPost.category}
@@ -598,7 +598,7 @@ export default function AwarenessPosts() {
                   )}
                 </div>
                 
-                <div className="p-8 flex flex-col flex-1">
+                <div className="p-5 sm:p-8 flex flex-col flex-1">
                   <div className="flex items-center gap-2 mb-4">
                     <span className="text-[10px] font-bold text-[#A38771] uppercase tracking-widest">{post.category}</span>
                     <span className="text-gray-300">•</span>
@@ -633,7 +633,7 @@ export default function AwarenessPosts() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="bg-white border border-[#EFECE5] p-12 sm:p-20 text-center relative overflow-hidden group shadow-sm mt-10 rounded-sm"
+          className="bg-white border border-[#EFECE5] p-6 sm:p-20 text-center relative overflow-hidden group shadow-sm mt-10 rounded-sm"
         >
           <div className="relative z-10 max-w-3xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-serif text-[#222222] mb-6 leading-tight">
@@ -646,7 +646,7 @@ export default function AwarenessPosts() {
             <div className="flex flex-col sm:flex-row justify-center gap-6">
               <Link 
                 to="/counselling"
-                className="relative overflow-hidden bg-[#A38771] text-white font-bold text-sm sm:text-base uppercase tracking-widest px-10 py-5 transition-all duration-300 flex justify-center items-center gap-3 shadow-sm hover:shadow-md group/btn border border-transparent rounded-sm hover:bg-[#8e7460]"
+                className="relative overflow-hidden bg-[#A38771] text-white font-bold text-sm sm:text-base uppercase tracking-widest px-5 sm:px-10 py-5 transition-all duration-300 flex justify-center items-center gap-3 shadow-sm hover:shadow-md group/btn border border-transparent rounded-sm hover:bg-[#8e7460]"
               >
                 <span className="relative z-10">Book a Session</span>
                 <svg className="w-5 h-5 relative z-10 group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -656,7 +656,7 @@ export default function AwarenessPosts() {
               
               <Link 
                 to="/tests"
-                className="relative overflow-hidden bg-[#F9F6F0] text-[#222222] font-bold text-sm sm:text-base uppercase tracking-widest px-10 py-5 transition-all duration-300 flex justify-center items-center gap-3 border border-[#EFECE5] hover:border-[#A38771] hover:bg-white group/btn2 rounded-sm"
+                className="relative overflow-hidden bg-[#F9F6F0] text-[#222222] font-bold text-sm sm:text-base uppercase tracking-widest px-5 sm:px-10 py-5 transition-all duration-300 flex justify-center items-center gap-3 border border-[#EFECE5] hover:border-[#A38771] hover:bg-white group/btn2 rounded-sm"
               >
                 <span className="relative z-10">Take an Assessment</span>
               </Link>

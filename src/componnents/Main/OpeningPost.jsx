@@ -104,7 +104,7 @@ function Part({ c }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="max-w-4xl mx-auto bg-white border border-[#EFECE5] shadow-sm p-8 sm:p-12 md:p-16 rounded-sm"
+      className="max-w-4xl mx-auto bg-white border border-[#EFECE5] shadow-sm p-5 sm:p-12 md:p-16 rounded-sm"
     >
       {/* Header */}
       <div className="mb-8 border-b border-[#EFECE5] pb-6">
@@ -152,7 +152,7 @@ function Part({ c }) {
           <p className="font-serif text-2xl text-[#A38771] mb-6">{c.closing}</p>
           <a
             href="/counselling"
-            className={`inline-block bg-[#222222] text-[#F9F6F0] font-bold text-xs ${label} px-10 py-4 rounded-sm hover:bg-[#A38771] transition-all duration-300 shadow-sm ${isBn ? "text-sm" : ""}`}
+            className={`inline-block bg-[#222222] text-[#F9F6F0] font-bold text-xs ${label} px-5 sm:px-10 py-4 rounded-sm hover:bg-[#A38771] transition-all duration-300 shadow-sm ${isBn ? "text-sm" : ""}`}
           >
             {c.ctaButton}
           </a>
@@ -164,7 +164,7 @@ function Part({ c }) {
 
 export default function OpeningPost() {
   return (
-    <section className="bg-[#F9F6F0] py-20 px-4 sm:px-6 font-sans space-y-12">
+    <section className="bg-[#F9F6F0] py-12 sm:py-20 px-4 sm:px-6 font-sans space-y-12">
       <Part c={english} />
       <Part c={bangla} />
     </section>

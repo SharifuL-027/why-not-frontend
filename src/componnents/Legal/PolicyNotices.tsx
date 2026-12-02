@@ -302,7 +302,7 @@ export function ReportRetentionNote({ lang = "en", className = "" }: { lang?: La
         </p>
       )}
       <p className="mt-1 text-[10px] text-[#8A939C]">
-        WHY NOT YOU · whynotyoupsy.com/privacy · Not an emergency service: in immediate danger call 999
+        WHY NOT YOU · whynotyoupsy.com/privacy
       </p>
     </div>
   );

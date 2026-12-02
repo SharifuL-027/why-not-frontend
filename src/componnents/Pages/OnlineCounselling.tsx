@@ -122,7 +122,7 @@ export default function OnlineCounselling() {
   ];
 
   return (
-    <div className="relative w-full min-h-screen bg-[#F9F6F0] overflow-hidden flex flex-col pt-40 md:pt-34 pb-24 px-4 sm:px-6">
+    <div className="relative w-full min-h-screen bg-[#F9F6F0] overflow-hidden flex flex-col pt-24 sm:pt-40 md:pt-34 pb-14 sm:pb-24 px-4 sm:px-6">
 
       {/* =======================================================
           WHOLE PAGE PARALLAX BACKGROUND IMAGE & GRADIENT OVERLAY
@@ -151,7 +151,7 @@ export default function OnlineCounselling() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-20 border-b border-[#EFECE5] pb-10"
+          className="mb-12 sm:mb-20 border-b border-[#EFECE5] pb-10"
         >
           <div className="flex items-center gap-3 mb-6">
             <span className="text-[#A38771] font-bold tracking-[0.2em] uppercase text-xs sm:text-sm">
@@ -170,7 +170,7 @@ export default function OnlineCounselling() {
         {/* =========================================
             OUR EXPERTS SECTION
             ========================================= */}
-        <div className="mb-24">
+        <div className="mb-14 sm:mb-24">
           <div className="flex items-center gap-3 mb-10 border-b border-[#EFECE5] pb-4">
             <h2 className="text-3xl font-serif text-[#222222] tracking-wide">Our experts</h2>
           </div>
@@ -183,7 +183,7 @@ export default function OnlineCounselling() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className="relative bg-white border border-[#EFECE5] p-8 sm:p-10 flex flex-col group hover:border-[#A38771] shadow-sm hover:shadow-[0_15px_30px_rgba(0,0,0,0.04)] transition-all duration-500 overflow-hidden rounded-sm"
+                className="relative bg-white border border-[#EFECE5] p-5 sm:p-10 flex flex-col group hover:border-[#A38771] shadow-sm hover:shadow-[0_15px_30px_rgba(0,0,0,0.04)] transition-all duration-500 overflow-hidden rounded-sm"
               >
                 {/* Animated Top Border Line */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-[#A38771] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out z-20"></div>
@@ -235,7 +235,7 @@ export default function OnlineCounselling() {
         {/* =========================================
             WHAT WE COUNSEL ON SECTION gap-03 yo yo 
             ========================================= */}
-        <div className="mb-24">
+        <div className="mb-14 sm:mb-24">
           <div className="flex items-center gap-3 mb-8 border-b border-[#EFECE5] pb-4">
             <h2 className="text-2xl sm:text-3xl font-serif text-[#222222] tracking-wide">What we counsel on</h2>
           </div>
@@ -248,7 +248,7 @@ export default function OnlineCounselling() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-[#EFECE5] p-8 transition-all duration-300 rounded-sm"
+                className="bg-[#EFECE5] p-5 sm:p-8 transition-all duration-300 rounded-sm"
               >
                 <h3 className="text-lg font-bold text-[#222222] mb-3 font-serif">{topic.title}</h3>
                 <p className="text-sm text-[#4A4A4A] leading-relaxed">{topic.desc}</p>
@@ -260,7 +260,7 @@ export default function OnlineCounselling() {
         {/* =========================================
             HOW A SESSION GETS FIXED (STEPS)
             ========================================= */}
-        <div className="mb-24">
+        <div className="mb-14 sm:mb-24">
           <div className="text-[#A38771] text-xs font-bold uppercase tracking-[0.2em] mb-3">Booking - Three Steps</div>
           <div className="flex items-center gap-3 mb-8 border-b border-[#EFECE5] pb-4">
             <h2 className="text-2xl sm:text-3xl font-serif text-[#222222] tracking-wide">How a session gets fixed</h2>
@@ -274,10 +274,10 @@ export default function OnlineCounselling() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-white border border-[#EFECE5] p-8 relative overflow-hidden transition-all duration-300 shadow-sm rounded-sm"
+                className="bg-white border border-[#EFECE5] p-5 sm:p-8 relative overflow-hidden transition-all duration-300 shadow-sm rounded-sm"
               >
                 {/* Large Background Number */}
-                <div className="text-6xl font-mono font-extrabold text-[#F9F6F0] absolute -right-4 -top-4 pointer-events-none">
+                <div className="text-4xl sm:text-6xl font-mono font-extrabold text-[#F9F6F0] absolute -right-4 -top-4 pointer-events-none">
                   {step.num}
                 </div>
 
@@ -302,7 +302,7 @@ export default function OnlineCounselling() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="bg-white border border-[#EFECE5] shadow-sm p-8 sm:p-12 md:p-14 max-w-4xl mx-auto rounded-sm"
+          className="bg-white border border-[#EFECE5] shadow-sm p-5 sm:p-12 md:p-14 max-w-4xl mx-auto rounded-sm"
         >
           <div className="mb-10">
             <div className="text-[#A38771] text-xs font-bold uppercase tracking-[0.2em] mb-2">Book a session</div>
@@ -475,7 +475,7 @@ export default function OnlineCounselling() {
               <button
                 type="submit"
                 disabled={isSubmitting || !bookingConsent}
-                className="w-full sm:w-auto relative overflow-hidden bg-[#222222] disabled:bg-[#EFECE5] disabled:text-[#4A4A4A] disabled:cursor-not-allowed text-[#F9F6F0] hover:bg-[#4A4A4A] border border-transparent font-bold text-sm uppercase tracking-widest px-12 py-4 transition-all duration-300 flex justify-center items-center gap-3 mx-auto rounded-sm shadow-sm"
+                className="w-full sm:w-auto relative overflow-hidden bg-[#222222] disabled:bg-[#EFECE5] disabled:text-[#4A4A4A] disabled:cursor-not-allowed text-[#F9F6F0] hover:bg-[#4A4A4A] border border-transparent font-bold text-sm uppercase tracking-widest px-5 sm:px-12 py-4 transition-all duration-300 flex justify-center items-center gap-3 mx-auto rounded-sm shadow-sm"
               >
                 <span className="relative z-10">{isSubmitting ? "Sending..." : "Request this session"}</span>
               </button>

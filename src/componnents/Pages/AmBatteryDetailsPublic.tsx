@@ -60,7 +60,7 @@ export default function AmBatteryDetailsPublic() {
   if (error || !battery) {
     return (
       <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] px-4">
-        <div className="bg-white border border-[#C8D0C0]/80 px-8 py-8 text-center max-w-md shadow-sm">
+        <div className="bg-white border border-[#C8D0C0]/80 px-5 sm:px-8 py-8 text-center max-w-md shadow-sm">
           <svg className="w-10 h-10 mx-auto mb-4 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>

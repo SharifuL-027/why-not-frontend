@@ -575,7 +575,7 @@ export default function Quiz() {
   if (loading || !instrument) {
     return (
       <LayoutWrapper>
-        <div className="flex flex-col items-center justify-center py-20">
+        <div className="flex flex-col items-center justify-center py-12 sm:py-20">
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
@@ -926,7 +926,7 @@ export default function Quiz() {
       </div>
 
       {/* Main Question Card */}
-      <div className="bg-white border border-[#EAEFF0] p-8 sm:p-12 md:p-16 shadow-[0_4px_25px_rgba(0,0,0,0.03)] w-full rounded-sm">
+      <div className="bg-white border border-[#EAEFF0] p-5 sm:p-12 md:p-16 shadow-[0_4px_25px_rgba(0,0,0,0.03)] w-full rounded-sm">
         <AnimatePresence mode="wait">
           <motion.div
             key={`${cursor}-${lang}`}
@@ -1085,7 +1085,7 @@ export default function Quiz() {
             type="button"
             disabled={currentAnswer === undefined || submitting}
             onClick={handleNext}
-            className="px-8 py-3.5 bg-[#2C3338] hover:bg-black disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white text-xs font-bold uppercase tracking-widest rounded-sm transition-all shadow-sm"
+            className="px-5 sm:px-8 py-3.5 bg-[#2C3338] hover:bg-black disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white text-xs font-bold uppercase tracking-widest rounded-sm transition-all shadow-sm"
           >
             {cursor === questions.length - 1
               ? submitting

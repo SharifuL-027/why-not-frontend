@@ -116,7 +116,7 @@ export default function ImageQuizListPublic() {
 
       {/* Tests not yet assigned to one of the six bands */}
       {unbanded.length > 0 && (
-        <div className="mt-16">
+        <div className="mt-10 sm:mt-16">
           <h2 className="text-xl font-serif font-bold text-[#2C3338]">Other tests</h2>
           <p className="mt-1 text-sm text-[#7A8691]">Tests that are not tied to one of the age groups above.</p>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -128,7 +128,7 @@ export default function ImageQuizListPublic() {
       )}
 
       {/* Why the band matters */}
-      <div className="mt-16 bg-white border border-[#E8E4DC] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="mt-10 sm:mt-16 bg-white border border-[#E8E4DC] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex items-start gap-4 text-center sm:text-left">
           <span className="hidden sm:flex w-10 h-10 shrink-0 rounded-full bg-[#FAF7F2] border border-[#E8E4DC] items-center justify-center text-[#5DBB4D]">
             <Leaf className="w-5 h-5" />

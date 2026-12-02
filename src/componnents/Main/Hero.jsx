@@ -70,6 +70,9 @@ const Hero = () => {
           }}
         />
 
+        {/* Phones/tablets: the text sits on top of the artwork, so wash it out behind the text */}
+        <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-r from-[#FAF7F2]/95 via-[#FAF7F2]/80 to-[#FAF7F2]/30 lg:hidden" />
+
         {/* Existing Sparks & Rings (Untouched logic, adjusted position to the left) */}
         {/* poriborton: right-[5%] k right-[25%] abong xl:right-[10%] k xl:right-[30%] kora hoyeche */}
         <div className="hidden lg:flex absolute inset-y-0 right-[25%] xl:right-[30%] w-125 items-center justify-center pointer-events-none z-0">
@@ -113,7 +116,7 @@ const Hero = () => {
         <div className="absolute bottom-0 right-1/4 w-125 h-125 bg-[#5DBB4D]/10 rounded-full blur-[150px] pointer-events-none z-0"></div>
         
         {/* Text Content */}
-        <div className="relative z-10 w-full px-6 md:px-12 lg:px-16 xl:px-24 py-20 lg:py-0">
+        <div className="relative z-10 w-full px-6 md:px-12 lg:px-16 xl:px-24 py-12 sm:py-20 lg:py-0">
           <div className="w-full max-w-3xl flex flex-col items-start text-left">
             
             <motion.h1 
@@ -160,7 +163,7 @@ const Hero = () => {
             >
               <button 
   onClick={() => navigate('/tests')}
-  className="bg-[#C8D0C0] text-[#2C3338] px-10 py-4 rounded-sm font-medium text-sm sm:text-base uppercase tracking-widest hover:bg-[#b5bead] hover:scale-105 transition-all duration-300 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:shadow-[0_12px_25px_rgba(200,208,192,0.5)]"
+  className="bg-[#C8D0C0] text-[#2C3338] px-5 sm:px-10 py-4 rounded-sm font-medium text-sm sm:text-base uppercase tracking-widest hover:bg-[#b5bead] hover:scale-105 transition-all duration-300 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:shadow-[0_12px_25px_rgba(200,208,192,0.5)]"
 >
   Start Your Assessment
 </button>
@@ -174,4 +177,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+export default Hero;

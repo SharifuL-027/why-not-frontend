@@ -80,15 +80,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <P>Please read this section carefully.</P>
-        <Callout title="Important: emergency and non-diagnosis notice">
+        <Callout title="Important: non-diagnosis notice">
           <UL
             items={[
-              <>
-                <strong>Not an emergency service.</strong> If you or someone else is in immediate danger, call{" "}
-                <strong>999</strong>. Child Helpline <strong>1098</strong> and the National Helpline <strong>109</strong>{" "}
-                for violence against women and children are free. Do not rely on email, WhatsApp or the website in an
-                emergency.
-              </>,
               <>
                 <strong>Not a diagnosis.</strong> Our tests and reports describe patterns in your answers. They are not a
                 medical or psychiatric diagnosis and must not be used on their own to make a diagnosis, start or stop

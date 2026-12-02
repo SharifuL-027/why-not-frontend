@@ -112,7 +112,7 @@ export default function RrsReportPage({
         {/* =========================================================================
             PAGE 3: VISUAL DASHBOARD ("2 Your Results at a Glance")
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={3} />
 
           <div className="mb-6">
@@ -136,7 +136,7 @@ export default function RrsReportPage({
             </span>
 
             <div className="flex items-baseline justify-center gap-2 mb-2">
-              <span className="text-6xl sm:text-7xl font-extrabold font-mono text-[#0D9488]">
+              <span className="text-4xl sm:text-7xl font-extrabold font-mono text-[#0D9488]">
                 {total.scoreDisplay.toFixed(2)}
               </span>
               <span className="text-xl sm:text-2xl font-mono text-stone-400">
@@ -225,7 +225,7 @@ export default function RrsReportPage({
         {/* =========================================================================
             PAGES 4 & 5: DETAILED DOMAIN BREAKDOWN ("3 The Three Areas Separately")
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={4} />
 
           <div className="mb-6">
@@ -366,7 +366,7 @@ export default function RrsReportPage({
         {/* =========================================================================
             PAGE 5: CONTINUATION OF DOMAIN BREAKDOWN (Area 3: Social Responsibility)
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={5} />
 
           <div className="mb-6">
@@ -456,7 +456,7 @@ export default function RrsReportPage({
         {/* =========================================================================
             PAGE 6: COMPARATIVE PROFILE ANALYSIS ("4 The Shape of Your Profile")
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={6} />
 
           <div className="mb-6">
@@ -625,7 +625,7 @@ export default function RrsReportPage({
         {/* =========================================================================
             PAGE 7: STRUCTURED ACTION PLAN ("5 Your Action Plan")
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={7} />
 
           <div className="mb-6">
@@ -772,7 +772,7 @@ export default function RrsReportPage({
         {/* =========================================================================
             PAGE 8: PSYCHOLOGICAL FRAMEWORK ("6 What the Psychology Says")
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={8} />
 
           <div className="mb-6">
@@ -874,7 +874,7 @@ export default function RrsReportPage({
         {/* =========================================================================
             PAGE 9: RESOURCES & FURTHER GUIDANCE ("7 Going Further")
             ========================================================================= */}
-        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-8 sm:p-14 print:p-8 print:shadow-none print:border-none">
+        <section className="mcrr-page bg-white rounded-2xl border border-stone-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.04)] p-5 sm:p-14 print:p-8 print:shadow-none print:border-none">
           <PageHeader pageNumber={9} />
 
           <div className="mb-6">

@@ -67,7 +67,7 @@ const SharedBackground = () => (
 
 export default function AboutUs() {
   return (
-    <div className="relative w-full min-h-screen lg:pl-[50px] overflow-hidden flex flex-col pt-32 pb-32 px-4 sm:px-6 md:px-10 font-sans bg-[#F9F6F0]">
+    <div className="relative w-full min-h-screen lg:pl-[50px] overflow-hidden flex flex-col pt-24 sm:pt-32 pb-16 sm:pb-32 px-4 sm:px-6 md:px-10 font-sans bg-[#F9F6F0]">
       <SharedBackground />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto flex-1 flex flex-col gap-24 sm:gap-32">
@@ -99,7 +99,7 @@ export default function AboutUs() {
             SECTION 2: OUR ETHOS (PHILOSOPHY)
             ========================================= */}
         <div>
-          <div className="flex items-center gap-4 mb-16">
+          <div className="flex items-center gap-4 mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#222222] tracking-wide">Our Core Ethos</h2>
             <div className="flex-1 h-px bg-linear-to-r from-[#EFECE5] to-transparent ml-6"></div>
           </div>
@@ -125,7 +125,7 @@ export default function AboutUs() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className="bg-white border border-[#EFECE5] p-10 hover:border-[#A38771] shadow-sm hover:shadow-[0_15px_40px_rgba(0,0,0,0.04)] transition-all duration-500 group relative overflow-hidden flex flex-col rounded-sm"
+                className="bg-white border border-[#EFECE5] p-6 sm:p-10 hover:border-[#A38771] shadow-sm hover:shadow-[0_15px_40px_rgba(0,0,0,0.04)] transition-all duration-500 group relative overflow-hidden flex flex-col rounded-sm"
               >
                 {/* Animated Top Border */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-[#A38771] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out z-20"></div>
@@ -148,7 +148,7 @@ export default function AboutUs() {
             SECTION 3: LEADERSHIP & EXPERTS
             ========================================= */}
         <div>
-          <div className="mb-16">
+          <div className="mb-10 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#222222] tracking-wide mb-6">The Minds Behind the Practice</h2>
             <p className="text-lg sm:text-xl text-[#4A4A4A] max-w-3xl leading-relaxed">
               Our specialists are carefully curated not just for their academic credentials, but for their profound capacity to understand and reconstruct the human experience.
@@ -167,7 +167,7 @@ export default function AboutUs() {
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, delay: idx * 0.1 }}
                   className={`relative bg-white border border-[#EFECE5] flex group hover:border-[#A38771] shadow-sm hover:shadow-[0_15px_40px_rgba(0,0,0,0.04)] transition-all duration-500 overflow-hidden rounded-sm ${
-                    isFeatured ? "flex-col md:flex-row md:col-span-2 p-0" : "flex-col p-8 sm:p-12"
+                    isFeatured ? "flex-col md:flex-row md:col-span-2 p-0" : "flex-col p-5 sm:p-12"
                   }`}
                 >
                   {isFeatured ? (
@@ -185,13 +185,13 @@ export default function AboutUs() {
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
-                            <span className="text-5xl font-serif font-bold text-[#222222]">{member.initials}</span>
+                            <span className="text-4xl sm:text-5xl font-serif font-bold text-[#222222]">{member.initials}</span>
                           </div>
                         )}
                       </div>
 
                       {/* Right Side: Information */}
-                      <div className="p-8 sm:p-12 md:w-3/5 lg:w-1/2 flex flex-col justify-center relative z-10">
+                      <div className="p-5 sm:p-12 md:w-3/5 lg:w-1/2 flex flex-col justify-center relative z-10">
                         {/* Decorative Subtle Icon */}
                         <svg className="absolute -bottom-8 -right-8 w-48 h-48 text-[#EFECE5] opacity-40 pointer-events-none transition-all duration-700 group-hover:opacity-80 group-hover:-rotate-12" fill="currentColor" viewBox="0 0 24 24">
                           <path d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4Z" />
@@ -270,7 +270,7 @@ export default function AboutUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="bg-white border-t-4 border-[#A38771] border-l border-r border-b border-[#EFECE5] p-12 sm:p-20 relative overflow-hidden group shadow-sm mt-10 flex flex-col lg:flex-row items-center justify-between gap-16 rounded-sm"
+          className="bg-white border-t-4 border-[#A38771] border-l border-r border-b border-[#EFECE5] p-6 sm:p-20 relative overflow-hidden group shadow-sm mt-10 flex flex-col lg:flex-row items-center justify-between gap-10 sm:gap-16 rounded-sm"
         >
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#EFECE5]/50 via-transparent to-transparent pointer-events-none"></div>
 
@@ -335,4 +335,4 @@ export default function AboutUs() {
       </div>
     </div>
   );
-}
+}

@@ -28,7 +28,7 @@ const WhatYouGet = () => {
 
   return (
     // lg:pl-[320px] যোগ করা হয়েছে যাতে সাইডবারের জায়গা ছেড়ে দেয় (Background Morning Ivory)
-    <section className="bg-[#FAF7F2] py-32 relative overflow-hidden lg:pl-[120px] w-full flex flex-col">
+    <section className="bg-[#FAF7F2] py-10 sm:py-32 relative overflow-hidden lg:pl-[120px] w-full flex flex-col">
       
       {/* SVG Definitions for Global Blue-Green Gradient (Kept for icons) */}
       <svg width="0" height="0" className="absolute">
@@ -46,7 +46,7 @@ const WhatYouGet = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+        <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-12 lg:gap-20">
           
           {/* =========================================
               LEFT SIDE: IMAGE SECTION
@@ -129,7 +129,7 @@ const WhatYouGet = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 + (index * 0.15) }}
                   // Sharp Square Card (White background)
-                  className="bg-white/80 p-8 border border-[#C8D0C0]/60 shadow-sm relative overflow-hidden group hover:border-[#D4BCA6] transition-colors duration-300"
+                  className="bg-white/80 p-5 sm:p-8 border border-[#C8D0C0]/60 shadow-sm relative overflow-hidden group hover:border-[#D4BCA6] transition-colors duration-300"
                 >
                   {/* Left Accent border line (Sage Mist) */}
                   <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#C8D0C0]"></div>
@@ -163,4 +163,4 @@ const WhatYouGet = () => {
   );
 };
 
-export default WhatYouGet;
+export default WhatYouGet;

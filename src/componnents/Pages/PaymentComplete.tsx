@@ -85,7 +85,7 @@ export default function PaymentComplete() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center px-4 pt-28 pb-16">
-      <div className="w-full max-w-lg bg-white border border-[#E8E4DC] rounded-2xl shadow-[0_24px_60px_rgba(40,30,20,0.08)] p-8 sm:p-10 text-center">
+      <div className="w-full max-w-lg bg-white border border-[#E8E4DC] rounded-2xl shadow-[0_24px_60px_rgba(40,30,20,0.08)] p-5 sm:p-10 text-center">
         {view === "checking" && (
           <>
             <div className="w-12 h-12 mx-auto border-[3px] border-[#A38771] border-t-transparent rounded-full animate-spin" />

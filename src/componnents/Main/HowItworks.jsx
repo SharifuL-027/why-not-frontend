@@ -91,7 +91,7 @@ const HowItWorks = () => {
 
   return (
     // Base Background changed to Morning Ivory
-    <section className="bg-[#FAF7F2] py-32 relative overflow-hidden flex flex-col">
+    <section className="bg-[#FAF7F2] py-10 sm:py-32 relative overflow-hidden flex flex-col">
       
       {/* =========================================
           BACKGROUND IMAGE & DUAL GLOW (Light Theme)
@@ -115,7 +115,7 @@ const HowItWorks = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header Section */}
-        <div className="text-center mb-20 flex flex-col items-center">
+        <div className="text-center mb-12 sm:mb-20 flex flex-col items-center">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -138,7 +138,7 @@ const HowItWorks = () => {
         </div>
 
         {/* Steps Grid Section */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-24">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-14 sm:mb-24">
           {steps.map((step, index) => (
             <motion.div 
               key={step.id}
@@ -147,7 +147,7 @@ const HowItWorks = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
               // Light Cards: White with slight transparency, Sage Mist border
-              className="bg-white/70 backdrop-blur-md border border-[#C8D0C0]/50 p-8 shadow-sm hover:border-[#D4BCA6] hover:-translate-y-2 transition-all duration-300 group flex flex-col items-center text-center relative overflow-hidden rounded-sm"
+              className="bg-white/70 backdrop-blur-md border border-[#C8D0C0]/50 p-5 sm:p-8 shadow-sm hover:border-[#D4BCA6] hover:-translate-y-2 transition-all duration-300 group flex flex-col items-center text-center relative overflow-hidden rounded-sm"
             >
               {/* Subtle hover glow inside the card */}
               <div className="absolute inset-0 bg-gradient-to-b from-[#C8D0C0]/0 to-[#D4BCA6]/0 group-hover:to-[#D4BCA6]/10 transition-colors duration-500"></div>
@@ -177,7 +177,7 @@ const HowItWorks = () => {
           <button 
             onClick={() => navigate('/assessment')}
             // Solid Sage Mist Button matching the Hero section
-            className="bg-[#C8D0C0] text-[#2C3338] px-10 py-4 rounded-sm font-medium text-sm sm:text-base uppercase tracking-widest hover:bg-[#b5bead] hover:scale-105 transition-all duration-300 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:shadow-[0_12px_25px_rgba(200,208,192,0.5)] flex justify-center items-center gap-3"
+            className="bg-[#C8D0C0] text-[#2C3338] px-5 sm:px-10 py-4 rounded-sm font-medium text-sm sm:text-base uppercase tracking-widest hover:bg-[#b5bead] hover:scale-105 transition-all duration-300 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:shadow-[0_12px_25px_rgba(200,208,192,0.5)] flex justify-center items-center gap-3"
           >
             <span>Start Your Journey</span>
             <svg 
@@ -196,4 +196,4 @@ const HowItWorks = () => {
   );
 };
 
-export default HowItWorks;
+export default HowItWorks;

@@ -167,7 +167,7 @@ export default function ImageQuizResult() {
     return (
       <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] overflow-hidden px-4">
         <SharedBackground />
-        <div className="bg-white border border-[#EAEFF0] px-8 py-8 flex flex-col items-center gap-4 shadow-sm relative z-10 text-center rounded-xl max-w-md mx-auto">
+        <div className="bg-white border border-[#EAEFF0] px-5 sm:px-8 py-8 flex flex-col items-center gap-4 shadow-sm relative z-10 text-center rounded-xl max-w-md mx-auto">
           <span className="text-black font-serif text-lg tracking-wide">{error}</span>
         </div>
       </div>
@@ -181,7 +181,7 @@ export default function ImageQuizResult() {
     return (
       <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] overflow-hidden px-4">
         <SharedBackground />
-        <div className="bg-white border border-[#EAEFF0] px-10 py-10 flex flex-col items-center text-center shadow-sm relative z-10 rounded-2xl max-w-md">
+        <div className="bg-white border border-[#EAEFF0] px-5 sm:px-10 py-10 flex flex-col items-center text-center shadow-sm relative z-10 rounded-2xl max-w-md">
           <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-5">
             <svg className="w-8 h-8 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -209,7 +209,7 @@ export default function ImageQuizResult() {
   });
 
   return (
-    <div className="relative min-h-screen bg-[#FAF7F2] pb-24 overflow-hidden flex flex-col">
+    <div className="relative min-h-screen bg-[#FAF7F2] pb-14 sm:pb-24 overflow-hidden flex flex-col">
       <SharedBackground />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 w-full pt-28 relative z-10 flex-1" ref={printRef}>
@@ -235,7 +235,7 @@ export default function ImageQuizResult() {
         <div className="bg-white border border-[#EAEFF0] shadow-[0_20px_60px_rgba(0,0,0,0.08)] rounded-2xl overflow-hidden">
 
           {/* ── Report Header ── */}
-          <div className="bg-gradient-to-r from-[#1A3E9A] via-[#2563EB] to-[#27AE60] px-8 py-8 text-white text-center">
+          <div className="bg-gradient-to-r from-[#1A3E9A] via-[#2563EB] to-[#27AE60] px-5 sm:px-8 py-8 text-white text-center">
             <div className="flex items-center justify-center gap-2 mb-3">
               <div className="w-6 h-px bg-white/40"></div>
               <span className="text-xs font-bold uppercase tracking-[0.3em] text-white/80">

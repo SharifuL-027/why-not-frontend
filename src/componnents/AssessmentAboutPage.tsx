@@ -30,7 +30,7 @@ export const AssessmentAboutPage: React.FC<AssessmentAboutPageProps> = ({
   const dispReportId = language === "bn" ? toBengaliDigits(rId) : rId;
 
   return (
-    <section className="report-about mx-auto mb-8 min-h-[280mm] w-full max-w-[210mm] border-[3px] border-double border-[#A68966] bg-[#F7F3EB] p-6 sm:p-10 text-[#1B365D] shadow-sm print:mb-0 print:min-h-[287mm] print:max-w-none print:shadow-none flex flex-col justify-between">
+    <section className="report-about mx-auto mb-8 min-h-[280mm] w-full max-w-[210mm] border-[3px] border-double border-[#A68966] bg-[#F7F3EB] p-4 sm:p-10 text-[#1B365D] shadow-sm print:mb-0 print:min-h-[287mm] print:max-w-none print:shadow-none flex flex-col justify-between">
       
       <div>
         {/* Top Running Header */}
@@ -67,7 +67,7 @@ export const AssessmentAboutPage: React.FC<AssessmentAboutPageProps> = ({
           {/* Left: 3 Detailed Verbatim Paragraphs */}
           <div className="md:col-span-8 space-y-4 text-xs sm:text-[13px] leading-relaxed text-stone-700">
             {about.paragraphs.map((para, index) => (
-              <p key={index} className="text-justify font-sans leading-6">
+              <p key={index} className="text-left sm:text-justify font-sans leading-6">
                 {para}
               </p>
             ))}

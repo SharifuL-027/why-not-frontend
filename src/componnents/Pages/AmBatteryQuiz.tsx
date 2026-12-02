@@ -96,7 +96,7 @@ export default function AmBatteryQuiz() {
   if (stage === "error") {
     return (
       <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] lg:pl-[50px] px-4">
-        <div className="bg-white border border-[#C8D0C0]/80 px-8 py-8 flex flex-col items-center gap-4 shadow-sm">
+        <div className="bg-white border border-[#C8D0C0]/80 px-5 sm:px-8 py-8 flex flex-col items-center gap-4 shadow-sm">
           <svg className="w-8 h-8 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
@@ -175,7 +175,7 @@ export default function AmBatteryQuiz() {
       <div className="relative min-h-screen bg-[#FAF7F2] lg:pl-[50px] pt-24 pb-20 px-4 flex flex-col justify-center">
         <SharedBackground />
         
-        <div className="w-full max-w-6xl mx-auto bg-white/85 backdrop-blur-md border border-[#C8D0C0]/60 p-8 sm:p-12 shadow-[0_15px_40px_rgba(0,0,0,0.05)] relative z-10">
+        <div className="w-full max-w-6xl mx-auto bg-white/85 backdrop-blur-md border border-[#C8D0C0]/60 p-5 sm:p-12 shadow-[0_15px_40px_rgba(0,0,0,0.05)] relative z-10">
           
           <h1 className="text-3xl font-bold text-[#2C3338] mb-2 font-serif tracking-tight">{config.name?.en || config.name?.bn}</h1>
           <div className="flex items-center gap-3 mb-8">
@@ -297,7 +297,7 @@ export default function AmBatteryQuiz() {
           <button
             disabled={!canStart || redirecting}
             onClick={begin}
-            className="w-full relative overflow-hidden bg-[#C8D0C0] disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-[#2C3338] font-bold text-base py-4 px-10 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:bg-[#b5bead] transition-all duration-300 flex justify-center items-center gap-3 group uppercase tracking-widest rounded-sm border border-transparent"
+            className="w-full relative overflow-hidden bg-[#C8D0C0] disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-[#2C3338] font-bold text-base py-4 px-5 sm:px-10 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:bg-[#b5bead] transition-all duration-300 flex justify-center items-center gap-3 group uppercase tracking-widest rounded-sm border border-transparent"
           >
             <span className="relative z-10">
               {redirecting ? "Opening payment…" : needsPayment ? `Pay ৳${price} & Start` : "Start Assessment"}
@@ -353,7 +353,7 @@ export default function AmBatteryQuiz() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FAF7F2] overflow-x-hidden lg:pl-[50px] pt-24 pb-24 px-4 sm:px-6">
+    <div className="relative min-h-screen bg-[#FAF7F2] overflow-x-hidden lg:pl-[50px] pt-24 pb-14 sm:pb-24 px-4 sm:px-6">
       <SharedBackground />
       
       <div className="max-w-6xl mx-auto relative z-10">
@@ -470,7 +470,7 @@ export default function AmBatteryQuiz() {
           <button
             disabled={!allAnswered || stage === "submitting"}
             onClick={handleNext}
-            className="relative overflow-hidden bg-[#C8D0C0] disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-[#2C3338] font-bold px-8 py-3.5 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:bg-[#b5bead] transition-all duration-300 flex justify-center items-center gap-3 group uppercase tracking-widest rounded-sm border border-transparent"
+            className="relative overflow-hidden bg-[#C8D0C0] disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-[#2C3338] font-bold px-5 sm:px-8 py-3.5 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:bg-[#b5bead] transition-all duration-300 flex justify-center items-center gap-3 group uppercase tracking-widest rounded-sm border border-transparent"
           >
             <span className="relative z-10">
               {stage === "submitting" ? "Submitting..." : isLastInstrument ? "Submit" : "Next"}

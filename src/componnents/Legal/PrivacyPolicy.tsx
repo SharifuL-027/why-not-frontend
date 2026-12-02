@@ -1,4 +1,4 @@
-import { Callout, Email, LegalPage, P, PageLink, Phone, Site, Table, UL, WhatsApp, type LegalSection } from "./LegalPrimitives";
+import { Email, LegalPage, P, PageLink, Phone, Site, Table, UL, WhatsApp, type LegalSection } from "./LegalPrimitives";
 
 const secLink = (id: string, label: string) => (
   <a href={`#${id}`} className="text-[#8A6E58] underline underline-offset-2 decoration-[#D9CBBE] hover:text-[#222222]">
@@ -280,20 +280,13 @@ const sections: LegalSection[] = [
         </P>
         <UL
           items={[
-            "there is a serious and imminent risk to your life or safety, or to someone else's, and disclosure is needed to prevent harm. We will contact emergency services (999) or a person you have named;",
+            "there is a serious and imminent risk to your life or safety, or to someone else's, and disclosure is needed to prevent harm. We will contact emergency services or a person you have named;",
             "a child or vulnerable adult is being abused or is at risk of abuse;",
             "a court or an authority legally requires it, and then only what is required;",
             "you ask us to share it, in writing.",
           ]}
         />
         <P>Where it is safe, we will tell you before we disclose and explain why.</P>
-        <Callout title="Not an emergency service">
-          <P>
-            WHY NOT YOU is not an emergency service. If you or someone else is in immediate danger, call{" "}
-            <strong>999</strong>. Child Helpline <strong>1098</strong> and the National Helpline <strong>109</strong> for
-            violence against women and children are free.
-          </P>
-        </Callout>
       </>
     ),
   },
