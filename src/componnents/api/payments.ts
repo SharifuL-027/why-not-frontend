@@ -9,7 +9,7 @@ import axios from "axios";
  * the questions and to submit. One payment unlocks one attempt.
  */
 
-export type ProductType = "test" | "selection" | "iq";
+export type ProductType = "test" | "selection" | "iq" | "custom";
 
 export interface PaymentProof {
   tranId: string;

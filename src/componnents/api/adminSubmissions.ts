@@ -127,7 +127,7 @@ export const fetchAdminOverview = () =>
 /* Sales & payments (SSLCOMMERZ)                                        */
 /* ------------------------------------------------------------------ */
 
-export type ProductType = "test" | "selection" | "iq";
+export type ProductType = "test" | "selection" | "iq" | "custom";
 export type GatewayStatus = "initiated" | "paid" | "failed" | "cancelled";
 
 export interface PaymentRow {

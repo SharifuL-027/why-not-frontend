@@ -31,6 +31,8 @@ export default function PaymentComplete() {
       ? `/tests/${p.productSlug}/quiz`
       : p.productType === "selection"
       ? `/selection/${p.productSlug}/quiz`
+      : p.productType === "custom"
+      ? `/assessment/${p.productSlug}/quiz`
       : `/image-quiz/${p.productSlug}/quiz`;
   const returnPath = pending?.returnPath || (payment ? quizPathFor(payment) : "/tests");
 

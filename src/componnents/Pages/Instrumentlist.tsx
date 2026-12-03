@@ -196,8 +196,8 @@ export default function InstrumentList() {
             })}
           </div>
 
-          {/* Coming Soon assessments (admin-managed, no report) */}
-          <ComingSoonAssessments />
+          {/* Admin-built assessments, under a thin divider below the built-in ones */}
+          <ComingSoonAssessments startIndex={instruments.length} />
 
           {/* =========================================
               EXPLORE OTHER ASSESSMENT CATEGORIES (CTA)

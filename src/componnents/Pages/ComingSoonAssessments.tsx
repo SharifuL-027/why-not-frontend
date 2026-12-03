@@ -1,83 +1,86 @@
 import { useEffect, useState } from "react";
-import { fetchComingSoonPublic, type ComingSoonPublicItem } from "../api/comingSoon";
+import { Link } from "react-router-dom";
+import { fetchCustomPublicList, type CustomPublicItem } from "../api/comingSoon";
 
 /**
- * Online Assessment পেজে "Coming Soon" কার্ড।
- * এগুলোর কোনো quiz / রিপোর্ট নেই — শুধু কভার ছবি আর "Coming Soon" লেখা দেখায়।
- * লোড না হলে বা কিছু না থাকলে কিছুই রেন্ডার করে না, তাই মূল লিস্টে কোনো প্রভাব নেই।
+ * Admin-built assessments on the Online Assessment page, under a thin divider
+ * below the built-in instruments. Same card style; they open /assessment/:slug.
  */
-export default function ComingSoonAssessments() {
-  const [items, setItems] = useState<ComingSoonPublicItem[]>([]);
+export default function ComingSoonAssessments({ startIndex = 0 }: { startIndex?: number }) {
+  const [items, setItems] = useState<CustomPublicItem[]>([]);
 
   useEffect(() => {
-    let alive = true;
-    fetchComingSoonPublic()
-      .then((d) => alive && setItems(d))
-      .catch(() => alive && setItems([]));
-    return () => {
-      alive = false;
-    };
+    fetchCustomPublicList()
+      .then(setItems)
+      .catch(() => setItems([]));
   }, []);
 
   if (items.length === 0) return null;
 
   return (
-    <section className="mt-12 sm:mt-20 pt-14 border-t border-[#C8D0C0]/50" aria-labelledby="coming-soon-heading">
-      <div className="text-center lg:text-left mb-10">
-        <span className="text-[#A38771] playfair-semibold text-xs tracking-widest font-bold uppercase">
-          In development
-        </span>
-        <h2 id="coming-soon-heading" className="text-2xl sm:text-3xl text-[#2C3338] font-serif font-medium mt-2">
-          Coming Soon
-        </h2>
-        <p className="text-[#596573] text-sm mt-2 lato-regular">
-          These assessments are being prepared and will open here once they are ready.
-        </p>
-      </div>
-
+    <div className="mt-12 sm:mt-14 pt-12 sm:pt-14 border-t border-[#C8D0C0]/60">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-        {items.map((item) => {
-          const title = item.name.en || item.name.bn;
-          const desc = item.description?.en || item.description?.bn;
+        {items.map((it, i) => {
+          const title = it.name.en || it.name.bn;
           return (
-            <div
-              key={item._id}
-              className="flex flex-col bg-white border border-[#E8E4DC] rounded-xl overflow-hidden relative shadow-sm cursor-default"
+            <Link
+              to={`/assessment/${it.slug}`}
+              key={it._id}
+              className="group flex flex-col bg-white border border-[#E8E4DC] rounded-xl overflow-hidden hover:border-[#A38771] hover:shadow-[0_20px_45px_rgba(40,30,20,0.08)] hover:-translate-y-2 transition-all duration-300 relative shadow-sm"
             >
-              <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#181B1F] flex items-center justify-center">
-                {item.coverImage ? (
-                  <img src={item.coverImage} alt={title} className="w-full h-full object-cover" loading="lazy" />
+              <div className="absolute top-3.5 right-3.5 z-20 bg-[#2C3338]/85 backdrop-blur-md text-[#FAF7F2] font-mono font-semibold text-xs px-3 py-1 rounded-full border border-white/20 shadow-md">
+                {String(startIndex + i + 1).padStart(2, "0")}
+              </div>
+
+              <div className="relative w-full aspect-video overflow-hidden bg-[#181B1F] flex items-center justify-center">
+                {it.coverImage ? (
+                  <img
+                    src={it.coverImage}
+                    alt={title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    loading="lazy"
+                  />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1E3A34] via-[#243F38] to-[#122420] p-6">
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1E3A34] via-[#243F38] to-[#122420] text-white p-6">
                     <span className="text-sm font-serif text-white/90 text-center font-medium px-4">{title}</span>
                   </div>
                 )}
-                <div className="absolute inset-0 bg-[#2C3338]/35" />
-                <span className="absolute top-3.5 left-3.5 bg-[#FAF7F2] text-[#2C3338] text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-                  Coming Soon
-                </span>
               </div>
 
               <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-white">
                 <div>
-                  <h3 className="text-xl sm:text-[22px] text-[#2C3338] font-serif font-bold mb-2 line-clamp-2 leading-snug">
+                  <h3 className="text-xl sm:text-[22px] text-[#2C3338] font-serif font-bold mb-2 line-clamp-2 leading-snug group-hover:text-[#A38771] transition-colors">
                     {title}
                   </h3>
-                  {item.name.en && item.name.bn && (
-                    <p className="text-xs text-[#7A8691] font-sans line-clamp-1 mb-2">{item.name.bn}</p>
+                  {it.name.en && it.name.bn && (
+                    <p className="text-xs text-[#7A8691] font-sans line-clamp-1 mb-4">{it.name.bn}</p>
                   )}
-                  {desc && <p className="text-sm text-[#596573] leading-relaxed line-clamp-3">{desc}</p>}
                 </div>
+
                 <div className="mt-5 pt-4 border-t border-[#F0ECE6] flex items-center justify-between">
-                  <span className="px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase rounded-sm border bg-[#FAF7F2] text-[#7A8691] border-[#C8D0C0]/60">
-                    Not yet available
+                  <span
+                    className={`px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase rounded-sm border ${
+                      it.price > 0
+                        ? "bg-[#FAF7F2] text-[#596573] border-[#C8D0C0]/60"
+                        : "bg-[#1E3A34] text-[#FAF7F2] border-transparent"
+                    }`}
+                  >
+                    {it.price > 0 ? `৳ ${it.price}` : "Free"}
                   </span>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#A38771] group-hover:text-[#2C3338] transition-colors">
+                    <span className="tracking-wider uppercase text-[11px] font-bold">Start Assessment</span>
+                    <span className="w-8 h-8 rounded-full border border-[#D4BCA6]/60 bg-[#FAF7F2] flex items-center justify-center group-hover:border-[#1E3A34] group-hover:bg-[#1E3A34] group-hover:text-white transition-all duration-300">
+                      <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5 duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }

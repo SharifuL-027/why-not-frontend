@@ -39,6 +39,7 @@ const TYPE_LABEL: Record<ProductType, string> = {
   test: "Online assessment",
   selection: "Selection & recruitment",
   iq: "Intelligence",
+  custom: "Custom assessment",
 };
 
 const STATUS_BADGE: Record<GatewayStatus, [Tone, string]> = {

@@ -49,6 +49,9 @@ import IntelligenceSubmissions from "../componnents/ADMIN/IntelligenceSubmission
 import Bookings from "../componnents/ADMIN/Bookings";
 import ComingSoonList from "../componnents/ADMIN/ComingSoon/ComingSoonList";
 import ComingSoonEditor from "../componnents/ADMIN/ComingSoon/ComingSoonEditor";
+import CustomAssessmentDetails from "../componnents/CustomAssessment/CustomAssessmentDetails";
+import CustomAssessmentQuiz from "../componnents/CustomAssessment/CustomAssessmentQuiz";
+import CustomAssessmentResult from "../componnents/CustomAssessment/CustomAssessmentResult";
 
 const MainLayout = () => {
   return (
@@ -108,6 +111,9 @@ const AllRoutes = () => {
         <Route path="/tests/:slug" element={<InstrumentDetailsPage />} />
         <Route path="/tests/:slug/quiz" element={<Quiz />} />
         <Route path="/tests/:slug/result/:responseId" element={<Result />} />
+        <Route path="/assessment/:slug" element={<CustomAssessmentDetails />} />
+        <Route path="/assessment/:slug/quiz" element={<CustomAssessmentQuiz />} />
+        <Route path="/assessment/:slug/result/:responseId" element={<CustomAssessmentResult />} />
         
         {/* AuthPage সাধারণত Navbar ছাড়াই দেখানো হয়, তাই চাইলে একে MainLayout এর বাইরে রাখতে পারেন।
             তবে আপনি যদি চান AuthPage এও Navbar থাকুক, তবে এখানেই ঠিক আছে। */}
