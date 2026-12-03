@@ -219,26 +219,26 @@ export default function InstrumentList() {
               {/* Card 1: Selection & Recruitment */}
               <Link
                 to="/selection"
-                className="group relative bg-white border border-[#E8E4DC] hover:border-[#A38771] p-5 sm:p-8 rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative bg-[#EEF4FB] border border-[#C9DCF0] hover:border-[#1A6BBA] p-5 sm:p-8 rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-[#D4BCA6]/20 to-transparent rounded-bl-full pointer-events-none" />
+                <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-[#1A6BBA]/15 to-transparent rounded-bl-full pointer-events-none" />
                 <div>
-                  <div className="w-12 h-12 rounded-lg bg-[#FAF7F2] border border-[#E8E4DC] flex items-center justify-center text-[#1A6BBA] mb-5 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-lg bg-white border border-[#C9DCF0] flex items-center justify-center text-[#1A6BBA] mb-5 group-hover:scale-105 transition-transform">
                     <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
                   </div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#A38771] block mb-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#1A5A9A] block mb-1">
                     Organizational & HR Batteries
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2C3338] mb-3 group-hover:text-[#A38771] transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2C3338] mb-3 group-hover:text-[#1A5A9A] transition-colors">
                     Selection & Recruitment
                   </h3>
                   <p className="text-sm text-[#596573] leading-relaxed mb-6">
                     Multi trait personality and competency assessments tailored for corporate hiring, promotion, and leadership evaluation across all managerial tiers.
                   </p>
                 </div>
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#2C3338] group-hover:text-[#A38771] transition-colors pt-4 border-t border-[#F0ECE6]">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#1A5A9A] transition-colors pt-4 border-t border-[#C9DCF0]">
                   <span>Explore Recruitment Batteries</span>
                   <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -249,26 +249,26 @@ export default function InstrumentList() {
               {/* Card 2: Intelligence Assessment */}
               <Link
                 to="/image-quiz"
-                className="group relative bg-white border border-[#E8E4DC] hover:border-[#A38771] p-5 sm:p-8 rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative bg-[#EEF7EC] border border-[#CBE6C4] hover:border-[#2E7D32] p-5 sm:p-8 rounded-xl shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-[#5DBB4D]/15 to-transparent rounded-bl-full pointer-events-none" />
+                <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-[#5DBB4D]/20 to-transparent rounded-bl-full pointer-events-none" />
                 <div>
-                  <div className="w-12 h-12 rounded-lg bg-[#FAF7F2] border border-[#E8E4DC] flex items-center justify-center text-[#5DBB4D] mb-5 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-lg bg-white border border-[#CBE6C4] flex items-center justify-center text-[#2E7D32] mb-5 group-hover:scale-105 transition-transform">
                     <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                     </svg>
                   </div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#A38771] block mb-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#2E7D32] block mb-1">
                     Visual Cognitive Matrix
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2C3338] mb-3 group-hover:text-[#A38771] transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2C3338] mb-3 group-hover:text-[#2E7D32] transition-colors">
                     Intelligence Assessment
                   </h3>
                   <p className="text-sm text-[#596573] leading-relaxed mb-6">
                     Culture fair visual pattern recognition and non verbal logical reasoning instruments calibrated across distinct age bands from childhood to adult stages.
                   </p>
                 </div>
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#2C3338] group-hover:text-[#A38771] transition-colors pt-4 border-t border-[#F0ECE6]">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#2E7D32] transition-colors pt-4 border-t border-[#CBE6C4]">
                   <span>Explore Intelligence Tests</span>
                   <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -282,4 +282,4 @@ export default function InstrumentList() {
       </div>
     </div>
   );
-}
+}

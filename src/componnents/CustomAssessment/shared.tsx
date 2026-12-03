@@ -1,3 +1,4 @@
+import LanguageSwitch from "../LanguageSwitch";
 /**
  * Shared bits for admin-built ("custom") assessments: the personal-information
  * fields (the same ones the built-in Online Assessments ask for), the saved
@@ -56,7 +57,7 @@ export function intakeFields(paid: boolean): IntakeField[] {
     { key: "phone", label: { en: paid ? "Mobile Number" : "Mobile Number (Optional)", bn: paid ? "মোবাইল নম্বর" : "মোবাইল নম্বর (ঐচ্ছিক)" },
       required: paid, kind: "tel", placeholder: { en: "01XXXXXXXXX", bn: "01XXXXXXXXX" } },
     { key: "age", label: { en: "Age Range", bn: "বয়সসীমা" }, required: true, kind: "select", options: AGE_OPTS },
-    { key: "gender", label: { en: "Gender", bn: "লিঙ্গ" }, kind: "select", options: GENDER_OPTS },
+    { key: "gender", label: { en: "Gender", bn: "লিঙ্গ" }, required: true, kind: "select", options: GENDER_OPTS },
     { key: "studyStatus", label: { en: "Current study status", bn: "বর্তমান পড়াশোনার অবস্থা" }, kind: "select", options: STUDY_OPTS },
     { key: "institution", label: { en: "Institution / College (Optional)", bn: "প্রতিষ্ঠান / কলেজ (ঐচ্ছিক)" }, kind: "text",
       placeholder: { en: "Optional", bn: "ঐচ্ছিক" } },
@@ -94,23 +95,7 @@ export function clearSessionIntake(slug: string) {
 }
 
 export function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
-  return (
-    <div className="inline-flex items-center bg-white border border-[#E8E4DC] rounded-full p-1 shadow-sm print:hidden" role="group" aria-label="Language">
-      {(["bn", "en"] as Lang[]).map((l) => (
-        <button
-          key={l}
-          type="button"
-          onClick={() => onChange(l)}
-          aria-pressed={lang === l}
-          className={`px-4 py-1.5 text-xs font-bold rounded-full transition-colors cursor-pointer ${
-            lang === l ? "bg-[#2C3338] text-white" : "text-[#596573] hover:text-[#2C3338]"
-          }`}
-        >
-          {l === "bn" ? "বাংলা" : "English"}
-        </button>
-      ))}
-    </div>
-  );
+  return <LanguageSwitch lang={lang} onChange={onChange} />;
 }
 
 export function PageShell({ children }: { children: React.ReactNode }) {

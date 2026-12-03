@@ -17,6 +17,7 @@ import { useReportLanguage } from "../ReportLanguageContext";
 import RRS24CoverPage from "../RRS24CoverPage";
 import RRS24IntroPage from "../RRS24IntroPage";
 
+import LanguageSwitch from "../LanguageSwitch";
 interface RrsReportPageProps {
   initialData?: RrsReportData;
   responseId?: string;
@@ -67,13 +68,7 @@ export default function RrsReportPage({
         {reportNumber} · RRS-24
       </div>
       <div className="flex items-center gap-2">
-        <button
-          onClick={toggleLang}
-          className="print:hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-[#B45309]/30 bg-stone-50 hover:bg-stone-100 text-[#B45309] cursor-pointer shadow-2xs"
-          title="Toggle Language"
-        >
-          {lang === "en" ? "বাংলায় দেখুন" : "View in English"}
-        </button>
+        <LanguageSwitch size="sm" lang={lang} onChange={(l) => l !== lang && toggleLang()} />
         <span className="px-2 py-0.5 rounded bg-stone-100 font-bold text-stone-600">
           {lang === "en" ? `Page ${pageNumber}` : `পৃষ্ঠা ${pageNumber}`}
         </span>

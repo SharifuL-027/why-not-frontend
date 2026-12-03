@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { fetchAmBatteryQuiz, submitAmBatteryResponse } from "../api/amBatteryPublic";
 import { clearIntake, clearProof, getProof, readIntake, saveIntake, startCheckout, type PaymentProof } from "../api/payments";
+import FieldError, { scrollToFirstError } from "../FieldError";
 
 type Stage = "loading" | "error" | "consent" | "quiz" | "submitting";
 
@@ -27,6 +28,7 @@ export default function AmBatteryQuiz() {
   const [paymentProof, setPaymentProof] = useState<PaymentProof | null>(null);
   const [redirecting, setRedirecting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  const [showErrors, setShowErrors] = useState(false);
 
   const [instrumentIndex, setInstrumentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string | number>>({});
@@ -210,6 +212,7 @@ export default function AmBatteryQuiz() {
                 className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] text-xl px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
                 placeholder="Enter your full name"
               />
+              <FieldError show={showErrors && !candidateInfo.name.trim()}>Please enter your name.</FieldError>
             </div>
             <div>
               <label className="block text-base font-bold tracking-widest text-[#596573] mb-2 uppercase">Position Applied For *</label>
@@ -219,6 +222,7 @@ export default function AmBatteryQuiz() {
                 className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] text-xl px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
                 placeholder="Target position"
               />
+              <FieldError show={showErrors && !candidateInfo.position.trim()}>Please enter the position you applied for.</FieldError>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
@@ -252,6 +256,7 @@ export default function AmBatteryQuiz() {
                     className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] text-xl px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
                     placeholder="you@example.com"
                   />
+                  <FieldError show={showErrors && needsPayment && !emailOk}>Please enter a valid email address.</FieldError>
                 </div>
                 <div>
                   <label className="block text-base font-bold tracking-widest text-[#596573] mb-2 uppercase">Mobile Number {needsPayment && "*"}</label>
@@ -263,6 +268,7 @@ export default function AmBatteryQuiz() {
                     className="w-full bg-[#FAF7F2] border border-[#C8D0C0]/60 text-[#2C3338] text-xl px-4 py-3 focus:outline-none focus:border-[#D4BCA6] transition-colors"
                     placeholder="01XXXXXXXXX"
                   />
+                  <FieldError show={showErrors && needsPayment && !phoneOk}>Please enter a valid mobile number.</FieldError>
                 </div>
               </div>
             )}
@@ -289,14 +295,22 @@ export default function AmBatteryQuiz() {
               and <PolicyLink to="/privacy#selection-recruitment">Privacy Policy</PolicyLink>. I understand I may decline.{" "}
               <span className="text-red-500">*</span>
             </PolicyCheckbox>
+            <FieldError show={showErrors && !consentAck}>Please tick the consent box to continue.</FieldError>
           </div>
 
           {checkoutError && (
             <p className="mb-4 text-xs text-red-700 bg-red-50 border border-red-200 px-4 py-2.5">{checkoutError}</p>
           )}
           <button
-            disabled={!canStart || redirecting}
-            onClick={begin}
+            disabled={redirecting}
+            onClick={() => {
+              if (!canStart) {
+                setShowErrors(true);
+                scrollToFirstError();
+                return;
+              }
+              begin();
+            }}
             className="w-full relative overflow-hidden bg-[#C8D0C0] disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-[#2C3338] font-bold text-base py-4 px-5 sm:px-10 shadow-[0_8px_20px_rgba(200,208,192,0.3)] hover:bg-[#b5bead] transition-all duration-300 flex justify-center items-center gap-3 group uppercase tracking-widest rounded-sm border border-transparent"
           >
             <span className="relative z-10">

@@ -12,6 +12,7 @@ import { MhsReportData } from "../MhsReport/types";
 import { useReportLanguage } from "../ReportLanguageContext";
 import ReportCover from "../ReportCover";
 
+import LanguageSwitch from "../LanguageSwitch";
 const rankColor: Record<number, string> = {
   0: "bg-emerald-50 text-emerald-800 border-emerald-300",
   1: "bg-teal-50 text-teal-800 border-teal-300",
@@ -754,20 +755,7 @@ function PcsReport({ r }: { r: Record<string, any> }) {
 
       {/* ── Language Toggle ── */}
       <div className="flex justify-end print:hidden">
-        <div className="inline-flex border border-[#EAEFF0] rounded-sm overflow-hidden text-xs font-bold">
-          <button
-            onClick={() => setLang("bn")}
-            className={`px-4 py-2 transition-colors ${lang === "bn" ? "bg-[#2C3338] text-white" : "bg-white text-[#596573] hover:bg-[#FAF7F2]"}`}
-          >
-            বাংলা
-          </button>
-          <button
-            onClick={() => setLang("en")}
-            className={`px-4 py-2 transition-colors ${lang === "en" ? "bg-[#2C3338] text-white" : "bg-white text-[#596573] hover:bg-[#FAF7F2]"}`}
-          >
-            English
-          </button>
-        </div>
+        <LanguageSwitch lang={lang} onChange={setLang} />
       </div>
 
       {/* ── Overall Composite Score + Band Bar ── */}

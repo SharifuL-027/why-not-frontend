@@ -1,6 +1,7 @@
 import React from "react";
 import { ReportLang } from "../types";
 
+import LanguageSwitch from "../../LanguageSwitch";
 interface McrrHeaderProps {
   lang: ReportLang;
   onToggleLang: () => void;
@@ -34,34 +35,7 @@ export default function McrrHeader({
 
       {/* Right: Bilingual Toggle & Print Button */}
       <div className="flex items-center gap-3">
-        {/* Bilingual Live Toggle Switch */}
-        <div
-          id="lang-toggle-btn"
-          className="flex items-center p-0.5 rounded-full border-2 border-[#1B4D3E] bg-stone-100 cursor-pointer shadow-xs hover:border-[#143B30] transition-all"
-          onClick={onToggleLang}
-          role="button"
-          tabIndex={0}
-          aria-label="Toggle language between English and Bangla"
-        >
-          <span
-            className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all duration-200 ${
-              lang === "bn"
-                ? "bg-[#1B4D3E] text-white shadow-xs"
-                : "text-stone-700 hover:text-stone-900"
-            }`}
-          >
-            বাংলা
-          </span>
-          <span
-            className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all duration-200 ${
-              lang === "en"
-                ? "bg-[#1B4D3E] text-white shadow-xs"
-                : "text-stone-700 hover:text-stone-900"
-            }`}
-          >
-            English
-          </span>
-        </div>
+        <LanguageSwitch lang={lang} onChange={(l) => l !== lang && onToggleLang()} />
 
         {/* Print / Save PDF Button */}
         <button

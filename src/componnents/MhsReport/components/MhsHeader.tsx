@@ -1,6 +1,7 @@
 import React from "react";
 import { MhsLang } from "../types";
 
+import LanguageSwitch from "../../LanguageSwitch";
 interface MhsHeaderProps {
   lang: MhsLang;
   onToggleLang: () => void;
@@ -32,34 +33,7 @@ export default function MhsHeader({
 
       {/* Right: Bilingual Toggle & Print Button */}
       <div className="flex items-center gap-3">
-        {/* Bilingual Live Toggle Switch */}
-        <div
-          id="mhs-lang-toggle"
-          className="flex items-center p-0.5 rounded-full border-2 border-[#1E3A8A] bg-slate-100 cursor-pointer shadow-xs hover:border-[#1E40AF] transition-all"
-          onClick={onToggleLang}
-          role="button"
-          tabIndex={0}
-          aria-label="Toggle language between English and Bangla"
-        >
-          <span
-            className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all duration-200 ${
-              lang === "bn"
-                ? "bg-[#1E3A8A] text-white shadow-xs"
-                : "text-slate-700 hover:text-slate-900"
-            }`}
-          >
-            বাংলা
-          </span>
-          <span
-            className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all duration-200 ${
-              lang === "en"
-                ? "bg-[#1E3A8A] text-white shadow-xs"
-                : "text-slate-700 hover:text-slate-900"
-            }`}
-          >
-            English
-          </span>
-        </div>
+        <LanguageSwitch lang={lang} onChange={(l) => l !== lang && onToggleLang()} />
 
         {/* Print / Save PDF Button */}
         <button

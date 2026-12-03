@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import AssessmentDetailsCard from "../AssessmentDetailsCard";
+import FieldError, { scrollToFirstError } from "../FieldError";
 import { BookingSummary, PolicyCheckbox, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
 import { CONSENT_STATEMENT_VERSION } from "../../config/legal";
 import { fetchCustomDetails, tr, type CustomDetails } from "../api/comingSoon";
@@ -30,6 +31,7 @@ export default function CustomAssessmentDetails() {
   const [info, setInfo] = useState<Record<string, string>>({});
   const [consentAck, setConsentAck] = useState(false);
   const [formError, setFormError] = useState("");
+  const [showErrors, setShowErrors] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
 
   useEffect(() => {
@@ -49,16 +51,28 @@ export default function CustomAssessmentDetails() {
   const authorTitle = tr(doc.author?.title, lang);
   const authorBio = tr(doc.author?.bio, lang);
 
+  // Message for a field that still needs an answer ("" = fine)
+  const problem = (key: string): string => {
+    const f = fields.find((x) => x.key === key)!;
+    const v = (info[key] || "").trim();
+    if (f.required && !v) {
+      return f.kind === "select"
+        ? bn ? "একটি অপশন নির্বাচন করুন।" : "Please select an option."
+        : bn ? "এই ঘরটি পূরণ করা আবশ্যক।" : "This field is required.";
+    }
+    if (key === "email" && v && !EMAIL_RX.test(v)) return bn ? "সঠিক ইমেইল ঠিকানা দিন।" : "Please enter a valid email address.";
+    if (key === "phone" && v && !PHONE_RX.test(v)) return bn ? "সঠিক মোবাইল নম্বর দিন।" : "Please enter a valid mobile number.";
+    return "";
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError("");
-    const missing = fields.find((f) => f.required && !(info[f.key] || "").trim());
-    if (missing) return setFormError(`${missing.label[lang]} ${bn ? "আবশ্যক।" : "is required."}`);
-    if (!EMAIL_RX.test((info.email || "").trim())) return setFormError(bn ? "সঠিক ইমেইল দিন।" : "Please enter a valid email.");
-    if ((paid || info.phone) && !PHONE_RX.test((info.phone || "").trim())) {
-      return setFormError(bn ? "সঠিক মোবাইল নম্বর দিন।" : "Please enter a valid mobile number.");
+    if (fields.some((f) => problem(f.key)) || !consentAck) {
+      setShowErrors(true);
+      scrollToFirstError();
+      return;
     }
-    if (!consentAck) return setFormError(bn ? "শুরু করার আগে সম্মতির ঘরে টিক দিন।" : "Please tick the consent box to continue.");
 
     const participantInfo = Object.fromEntries(Object.entries(info).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v));
     const intake = { participantInfo, lang, consentAck: true, consentVersion: CONSENT_STATEMENT_VERSION };
@@ -143,7 +157,7 @@ export default function CustomAssessmentDetails() {
           </AssessmentDetailsCard>
         </div>
       ) : (
-        <form onSubmit={submit} className="bg-white border border-[#E8E4DC] shadow-[0_24px_60px_rgba(40,30,20,0.08)] rounded-2xl overflow-hidden">
+        <form onSubmit={submit} noValidate className="bg-white border border-[#E8E4DC] shadow-[0_24px_60px_rgba(40,30,20,0.08)] rounded-2xl overflow-hidden">
           <div className="flex items-center gap-5 bg-[#FAF7F2] border-b border-[#E8E4DC] px-6 sm:px-10 py-4">
             {doc.coverImage && (
               <img src={doc.coverImage} alt="" className="hidden sm:block w-24 aspect-video object-cover rounded-md border border-[#E8E4DC]" />
@@ -187,6 +201,7 @@ export default function CustomAssessmentDetails() {
                     />
                   )}
                   {f.help && <p className="text-xs text-[#7A8691] mt-1">{f.help[lang]}</p>}
+                  <FieldError show={showErrors && !!problem(f.key)}>{problem(f.key)}</FieldError>
                 </div>
               ))}
             </div>
@@ -206,6 +221,9 @@ export default function CustomAssessmentDetails() {
                 <PolicyCheckbox id="custom-consent" checked={consentAck} onChange={setConsentAck} required>
                   <TestConsentLabel lang={lang} />
                 </PolicyCheckbox>
+                <FieldError show={showErrors && !consentAck}>
+                  {bn ? "শুরু করার আগে সম্মতির ঘরে টিক দিন।" : "Please tick the consent box to continue."}
+                </FieldError>
               </div>
             </div>
 

@@ -7,6 +7,7 @@ import { fetchImageQuizDetails } from "../api/imageQuizPublic";
 import { saveIntake, startCheckout } from "../api/payments";
 import AssessmentDetailsCard from "../AssessmentDetailsCard";
 import { bandPageByKey, intelligenceBanner, resolveIntelligenceBand } from "../../data/intelligenceBands";
+import FieldError, { scrollToFirstError } from "../FieldError";
 
 interface QuizDetails {
   slug: string;
@@ -46,6 +47,7 @@ export default function ImageQuizDetailsPublic() {
   const [redirecting, setRedirecting] = useState(false);
   const [formError, setFormError] = useState("");
   const [consentAck, setConsentAck] = useState(false);
+  const [showErrors, setShowErrors] = useState(false);
 
   useEffect(() => {
     if (!slug) return;
@@ -55,6 +57,9 @@ export default function ImageQuizDetailsPublic() {
       .finally(() => setLoading(false));
   }, [slug]);
 
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim());
+  const phoneOk = /^\+?[0-9][0-9\s-]{6,18}$/.test(formData.phone.trim());
+
   const handleStartClick = () => {
     setShowForm(true);
   };
@@ -63,18 +68,10 @@ export default function ImageQuizDetailsPublic() {
     e.preventDefault();
     setFormError("");
 
-    if (!formData.email.trim()) {
-      setFormError("ইমেইল আবশ্যক।");
-      return;
-    }
     const isPaid = (quiz?.price ?? 0) > 0;
-    if (isPaid && !/^\+?[0-9][0-9\s-]{6,18}$/.test(formData.phone.trim())) {
-      setFormError("পেমেন্টের জন্য সঠিক মোবাইল নম্বর দিন।");
-      return;
-    }
-
-    if (!consentAck) {
-      setFormError("পরীক্ষা শুরু করার আগে অনুগ্রহ করে সম্মতির ঘরে টিক দিন।");
+    if (!emailOk || (isPaid && !phoneOk) || !consentAck) {
+      setShowErrors(true);
+      scrollToFirstError();
       return;
     }
 
@@ -236,7 +233,7 @@ export default function ImageQuizDetailsPublic() {
               </div>
 
               {/* Form Body */}
-              <form onSubmit={handleFormSubmit} className="px-6 sm:px-10 py-6 sm:py-7">
+              <form onSubmit={handleFormSubmit} noValidate className="px-6 sm:px-10 py-6 sm:py-7">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
 
                   {/* Email (Required) */}
@@ -260,6 +257,9 @@ export default function ImageQuizDetailsPublic() {
                         className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60"
                       />
                     </div>
+                    <FieldError show={showErrors && !emailOk}>
+                      {formData.email.trim() ? "সঠিক ইমেইল ঠিকানা দিন।" : "ইমেইল দেওয়া আবশ্যক।"}
+                    </FieldError>
                   </div>
 
                   {/* Name */}
@@ -353,6 +353,7 @@ export default function ImageQuizDetailsPublic() {
                           className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60"
                         />
                       </div>
+                      <FieldError show={showErrors && !phoneOk}>পেমেন্টের জন্য সঠিক মোবাইল নম্বর দিন।</FieldError>
                     </div>
                   )}
 
@@ -373,6 +374,7 @@ export default function ImageQuizDetailsPublic() {
                     <PolicyCheckbox id="iq-consent" checked={consentAck} onChange={setConsentAck} required>
                       <TestConsentLabel lang="bn" />
                     </PolicyCheckbox>
+                    <FieldError show={showErrors && !consentAck}>শুরু করার আগে সম্মতির ঘরে টিক দিন।</FieldError>
                   </div>
                 </div>
 

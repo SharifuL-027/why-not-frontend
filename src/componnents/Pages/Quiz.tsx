@@ -7,6 +7,8 @@ import { PolicyCheckbox, PolicyLink, ResearchConsentLabel, TestConsentLabel, Tes
 import { CONSENT_STATEMENT_VERSION, isResearchEligible } from "../../config/legal";
 import { clearIntake, clearProof, getProof, readIntake, saveIntake, startCheckout, type PaymentProof } from "../api/payments";
 
+import LanguageSwitch from "../LanguageSwitch";
+import FieldError, { scrollToFirstError } from "../FieldError";
 interface NormalizedQuestion {
   id: string;
   text_en: string;
@@ -164,35 +166,7 @@ function LanguageToggle({
   onToggle: (newLang: "en" | "bn") => void;
 }) {
   return (
-    <div className="flex items-center gap-2 select-none">
-      <span className="text-[11px] font-bold uppercase tracking-wider text-[#7A8691]">
-        {lang === "en" ? "Language:" : "ভাষা:"}
-      </span>
-      <div className="flex items-center gap-1 bg-white p-1 border border-[#EAEFF0] rounded-sm shadow-xs">
-        <button
-          type="button"
-          onClick={() => onToggle("en")}
-          className={`px-3 py-1 text-xs font-bold rounded-sm transition-all cursor-pointer ${
-            lang === "en"
-              ? "bg-[#2C3338] text-white shadow-xs"
-              : "text-[#7A8691] hover:text-[#2C3338] bg-transparent"
-          }`}
-        >
-          EN
-        </button>
-        <button
-          type="button"
-          onClick={() => onToggle("bn")}
-          className={`px-3 py-1 text-xs font-bold rounded-sm transition-all cursor-pointer ${
-            lang === "bn"
-              ? "bg-[#2C3338] text-white shadow-xs"
-              : "text-[#7A8691] hover:text-[#2C3338] bg-transparent"
-          }`}
-        >
-          বাংলা
-        </button>
-      </div>
-    </div>
+    <LanguageSwitch lang={lang} onChange={onToggle} />
   );
 }
 
@@ -220,6 +194,7 @@ export default function Quiz() {
   const [paymentProof, setPaymentProof] = useState<PaymentProof | null>(null);
   const [redirecting, setRedirecting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  const [showErrors, setShowErrors] = useState(false);
 
   // Participant Information Form
   const [participantInfo, setParticipantInfo] = useState({
@@ -293,7 +268,7 @@ export default function Quiz() {
       (participantInfo.extra?.family_role || "") !== "" &&
       (participantInfo.extra?.edu_qual || "") !== "" &&
       (participantInfo.extra?.duration_band || "") !== ""
-    : participantInfo.age !== "" && participantInfo.gender !== "" && participantInfo.studyStatus !== "";
+    : participantInfo.name.trim() !== "" && participantInfo.age !== "" && participantInfo.gender !== "" && participantInfo.studyStatus !== "";
   const isPhoneValid = /^\+?[0-9][0-9\s-]{6,18}$/.test(participantInfo.phone.trim());
   const needsPayment = testFee > 0 && !paymentProof;
   const canStartAssessment =
@@ -431,7 +406,7 @@ export default function Quiz() {
         F.referenceOne,
       ]
     : // Frustration (FADSS) and Responsibility (RRS-24): no Institution/College field
-      [F.email, F.name, F.age, F.gender(false), F.study, F.referralSource, F.referralOrg];
+      [F.email, F.name, F.age, F.gender(true), F.study, F.referralSource, F.referralOrg];
 
   const getFieldValue = (f: IntakeField): string =>
     (f.extra ? participantInfo.extra?.[f.key] : (participantInfo as any)[f.key]) ?? "";
@@ -445,6 +420,19 @@ export default function Quiz() {
 
   const inputCls =
     "w-full bg-white border border-[#EAEFF0] text-[#2C3338] text-lg px-4 py-3 outline-none focus:border-[#A38771] rounded-sm transition-colors";
+
+  // Message for a field that still needs an answer (shown after "Begin" is pressed)
+  const fieldProblem = (f: IntakeField, value: string): string => {
+    if (f.required && !value.trim()) {
+      return f.kind === "select"
+        ? lang === "en" ? "Please select an option." : "একটি অপশন নির্বাচন করুন।"
+        : lang === "en" ? "This field is required." : "এই ঘরটি পূরণ করা আবশ্যক।";
+    }
+    if (f.kind === "email" && value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
+      return lang === "en" ? "Please enter a valid email address." : "সঠিক ইমেইল ঠিকানা দিন।";
+    }
+    return "";
+  };
 
   const renderIntakeField = (f: IntakeField, index: number) => {
     const id = `p_${f.key}`;
@@ -475,6 +463,7 @@ export default function Quiz() {
           />
         )}
         {f.help && <p className="text-[15px] text-[#7A8691] mt-1">{f.help[lang]}</p>}
+        <FieldError show={showErrors && !!fieldProblem(f, value)}>{fieldProblem(f, value)}</FieldError>
       </div>
     );
   };
@@ -686,6 +675,9 @@ export default function Quiz() {
               <PolicyCheckbox id="consentCheckbox" checked={consentChecked} onChange={setConsentChecked} required>
                 <TestConsentLabel lang={lang} />
               </PolicyCheckbox>
+              <FieldError show={showErrors && !consentChecked}>
+                {lang === "en" ? "Please tick the consent box to continue." : "এগিয়ে যেতে সম্মতির ঘরে টিক দিন।"}
+              </FieldError>
 
               {/* Optional anonymous research consent (separate, unticked) */}
               {researchEligible && (
@@ -756,6 +748,9 @@ export default function Quiz() {
                     placeholder="01XXXXXXXXX"
                     className={inputCls}
                   />
+                  <FieldError show={showErrors && !isPhoneValid}>
+                    {lang === "en" ? "Please enter a valid mobile number." : "সঠিক মোবাইল নম্বর দিন।"}
+                  </FieldError>
                   <p className="text-[11px] text-[#7A8691] mt-1">
                     {lang === "en"
                       ? "You will pay on the secure SSLCOMMERZ page (bKash, Nagad, Rocket, cards and more). The questions open right after payment."
@@ -784,10 +779,13 @@ export default function Quiz() {
                     : `আমি মূল্যায়ন ফি (${testFee > 0 ? `৳${testFee}` : "বিনামূল্যে"}), আইনগত তথ্য সংরক্ষণ নীতি এবং মূল্যায়ন শুরুর পর নন-রিফান্ডেবল শর্তাবলীতে সম্মতি দিচ্ছি।`}
                 </span>
               </label>
+              <FieldError show={showErrors && !paymentAcknowledged}>
+                {lang === "en" ? "Please tick this box to continue." : "এগিয়ে যেতে এই ঘরে টিক দিন।"}
+              </FieldError>
             </div>
 
             {/* Validation Hint */}
-            {!canStartAssessment && (
+            {showErrors && !canStartAssessment && (
               <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-sm">
                 {lang === "en"
                   ? `Please give consent, complete every field marked *, enter a valid email${needsPayment ? " and mobile number" : ""}, and acknowledge the fee terms to begin.`
@@ -800,8 +798,15 @@ export default function Quiz() {
               <p className="text-xs text-red-700 bg-red-50 border border-red-200 px-4 py-2.5 rounded-sm">{checkoutError}</p>
             )}
             <button
-              disabled={!canStartAssessment || redirecting}
-              onClick={handleBegin}
+              disabled={redirecting}
+              onClick={() => {
+                if (!canStartAssessment) {
+                  setShowErrors(true);
+                  scrollToFirstError();
+                  return;
+                }
+                handleBegin();
+              }}
               className="w-full bg-[#2C3338] hover:bg-black disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white font-bold text-sm uppercase tracking-[0.2em] py-4 sm:py-5 transition-all duration-300 flex justify-center items-center gap-3 rounded-sm shadow-md"
             >
               <span>

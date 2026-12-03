@@ -14,6 +14,7 @@ import MilestoneTimeline from "./components/MilestoneTimeline";
 import McrrHeader from "./components/McrrHeader";
 import { useReportLanguage } from "../ReportLanguageContext";
 
+import LanguageSwitch from "../LanguageSwitch";
 interface McrrReportPageProps {
   initialData?: McrrReportData;
   responseId?: string;
@@ -121,14 +122,7 @@ export default function McrrReportPage({
         {refCode} · {version}
       </div>
       <div className="flex items-center gap-2">
-        {/* Per-page quick toggle */}
-        <button
-          onClick={toggleLang}
-          className="print:hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-[#1B4D3E]/30 bg-stone-50 hover:bg-stone-100 text-[#1B4D3E] cursor-pointer shadow-2xs"
-          title="Toggle Language / ভাষা পরিবর্তন"
-        >
-          {lang === "en" ? "বাংলায় দেখুন" : "View in English"}
-        </button>
+        <LanguageSwitch size="sm" lang={lang} onChange={(l) => l !== lang && toggleLang()} />
         <div className="px-2 py-0.5 rounded bg-stone-100 font-bold text-stone-600">
           {lang === "en" ? `Page ${pageNumber}` : `পৃষ্ঠা ${pageNumber}`}
         </div>
@@ -168,16 +162,7 @@ export default function McrrReportPage({
               </div>
 
               {/* Direct Banner Language Toggle */}
-              <button
-                onClick={toggleLang}
-                id="banner-lang-toggle"
-                className="print:hidden flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
-                title="Toggle Language / ভাষা পরিবর্তন করুন"
-              >
-                <span className={lang === "bn" ? "text-amber-300 font-black underline underline-offset-2" : "text-white/80"}>বাংলা</span>
-                <span className="text-white/40">|</span>
-                <span className={lang === "en" ? "text-amber-300 font-black underline underline-offset-2" : "text-white/80"}>English</span>
-              </button>
+              <LanguageSwitch tone="dark" lang={lang} onChange={(l) => l !== lang && toggleLang()} />
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-white mb-2 leading-tight">
