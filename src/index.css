@@ -19,7 +19,8 @@ body {
   .report-a4 {
     break-after: page;
     page-break-after: always;
-    min-height: 287mm;
+    /* A4 is 297mm; @page leaves 297 - 2x12mm = 273mm. Anything taller spills onto the next sheet. */
+    min-height: 268mm;
     max-width: none;
   }
 }
@@ -206,5 +207,77 @@ body {
     page-break-after: always !important;
     break-after: page !important;
     box-shadow: none !important;
+  }
+
+  /* Cover / about pages must stay on one sheet: they get their own page
+     box with slimmer margins, so there is room for the whole page. */
+  @page report-front {
+    size: A4 portrait;
+    margin: 6mm 8mm;
+  }
+  .report-cover,
+  .report-about {
+    page: report-front;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-top: 0 !important;
+  }
+
+  /* Report content flows continuously: each section starts right where the
+     previous one ends (no forced page breaks, no gaps). Only the cover and
+     about pages above take a full sheet. */
+  .mcrr-page,
+  .cfi-page,
+  body .mhs-page {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  /* Main blocks (tables, cards, charts, boxes) are never split: if one does
+     not fit at the bottom of a sheet, the whole block moves to the next sheet. */
+  table,
+  figure,
+  blockquote,
+  img,
+  svg,
+  tr,
+  li,
+  .recharts-wrapper,
+  [class*="rounded"],
+  [class*="border"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* ...but the big section wrappers themselves keep flowing across sheets */
+  .mhs-page,
+  .mcrr-page,
+  .cfi-page,
+  .report-detail,
+  .report-detail > *,
+  .report-cover-shell,
+  main,
+  main > * {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    break-after: avoid;
+    page-break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* A heading never sits alone at the bottom of a sheet: the small header box
+     that holds a section title stays with the block that follows it. */
+  div:has(> h1):not(.mhs-page):not(.mcrr-page):not(.cfi-page),
+  div:has(> h2):not(.mhs-page):not(.mcrr-page):not(.cfi-page),
+  header:has(> h1),
+  header:has(> h2) {
+    break-after: avoid;
+    page-break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
   }
 }

@@ -8,13 +8,13 @@ export default function CoverPage({ config, data, language }: { config: ReportCo
   return (
     <section className="report-a4 report-cover mx-auto flex flex-col border-[3px] border-double border-[#8b7355] bg-[#fbfaf8] p-4 sm:p-10">
       <img src={LOGO_URL} alt="Why Not You" className="h-14 w-auto object-contain" />
-      <div className="mt-12 text-center">
+      <div className="mt-12 print:mt-6 text-center">
         <p className="text-xs font-bold uppercase tracking-[.25em] text-stone-500">{config.coverPage.subtitle[language]}</p>
         <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-black leading-tight text-[#1B4D3E]">{config.coverPage.title[language]}</h1>
         {config.coverPage.region && <p className="mt-4 text-sm font-bold uppercase tracking-[.3em] text-stone-500">{config.coverPage.region[language]}</p>}
         {config.coverPage.tagline && <p className="mt-6 text-lg italic text-stone-600">{config.coverPage.tagline[language]}</p>}
       </div>
-      <div className="my-10 flex justify-center">
+      <div className="my-10 print:my-5 flex justify-center">
         <CoverGraph {...config.graph} language={language} />
       </div>
       <div className="mt-auto grid gap-2 border-t border-stone-300 pt-5 sm:grid-cols-2">

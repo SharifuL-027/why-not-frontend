@@ -137,7 +137,7 @@ export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
   const isMcrrs = resolvedKey === "mcrrs";
 
   return (
-    <section className="report-cover relative mx-auto mb-8 flex min-h-[280mm] w-full max-w-[210mm] flex-col border-[3px] border-double border-[#A68966] bg-[#F7F3EB] p-4 sm:p-10 text-[#1B365D] shadow-sm print:mb-0 print:min-h-[287mm] print:max-w-none print:shadow-none overflow-hidden">
+    <section className="report-cover relative mx-auto mb-8 flex min-h-[280mm] w-full max-w-[210mm] flex-col border-[3px] border-double border-[#A68966] bg-[#F7F3EB] p-4 sm:p-10 text-[#1B365D] shadow-sm print:mb-0 print:min-h-[268mm] print:p-7 print:max-w-none print:shadow-none overflow-hidden">
 
       {/* ── SAMPLE REPORT diagonal watermark ── */}
       {isSample && (
@@ -176,18 +176,18 @@ export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
       </div>
 
       {/* Brand Header */}
-      <div className="mt-8 flex flex-col items-center text-center">
+      <div className="mt-8 print:mt-4 flex flex-col items-center text-center">
         <img
           src={BRAND_LOGO_URL}
           alt="Why Not You Logo"
-          className="h-16 sm:h-20 w-auto object-contain drop-shadow-xs"
+          className="h-16 sm:h-20 print:h-16 w-auto object-contain drop-shadow-xs"
         />
         <span className="mt-2 text-xs font-bold uppercase tracking-[0.3em] text-[#5B8C5A]">
           — WHY NOT YOU —
         </span>
 
         {/* Report Category & Main Title */}
-        <p className="mt-6 text-xs sm:text-sm font-bold uppercase tracking-[0.28em] text-[#A68966]">
+        <p className="mt-6 print:mt-4 text-xs sm:text-sm font-bold uppercase tracking-[0.28em] text-[#A68966]">
           {content.category}
         </p>
         <div className="my-2 h-[1.5px] w-16 bg-[#A68966]/60" />
@@ -205,7 +205,7 @@ export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
       </div>
 
       {/* Center SVG Infographic Diagram */}
-      <div className="my-8 flex justify-center items-center">
+      <div className="my-8 print:my-4 flex justify-center items-center">
         <AssessmentDiagram
           type={scale.diagramType}
           labels={content.diagramLabels}
@@ -214,7 +214,7 @@ export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
       </div>
 
       {/* Participant Info Card */}
-      <div className="mt-auto rounded-xs border border-[#A68966] bg-[#FFFFFF] p-5 sm:p-7 shadow-xs">
+      <div className="mt-auto rounded-xs border border-[#A68966] bg-[#FFFFFF] p-5 sm:p-7 print:p-5 shadow-xs">
         <div className="text-center">
           <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.25em] text-[#A68966]">
             {content.participantCard.preparedForLabel}
@@ -245,7 +245,7 @@ export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
       </div>
 
       {/* Footer */}
-      <div className="mt-6 border-t border-[#A68966]/30 pt-3 text-center text-[10px] sm:text-[11px] leading-relaxed text-stone-500">
+      <div className="mt-6 print:mt-4 border-t border-[#A68966]/30 pt-3 text-center text-[10px] sm:text-[11px] leading-relaxed text-stone-500">
         <p>
           {language === "en"
             ? "This report is confidential and is written for the person named above."

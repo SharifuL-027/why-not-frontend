@@ -37,7 +37,7 @@ export const AssessmentDiagram: React.FC<AssessmentDiagramProps> = ({
   type,
   labels,
   centerText = "",
-  className = "w-64 h-64 sm:w-72 sm:h-72",
+  className = "w-64 h-64 sm:w-72 sm:h-72 print:w-56 print:h-56",
   language = "en",
 }) => {
   // ── matrix-3x3 ────────────────────────────────────────────────────────────
