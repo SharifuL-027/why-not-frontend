@@ -1,17 +1,12 @@
 import { useEffect, useState } from "react";
 import { Pagination, useClientPage } from "../ui/AdminUI";
 import { Link } from "react-router-dom";
-import {
-  fetchCustomAdminList,
-  setCustomStatus,
-  deleteCustom,
-  type CustomAssessment,
-} from "../../api/comingSoon";
+import { fetchCustomAdminList, deleteCustom, type CustomListRow } from "../../api/comingSoon";
 
 const BASE = "/dashboard/admin/why-not-you/coming-soon";
 
 export default function ComingSoonList() {
-  const [rows, setRows] = useState<CustomAssessment[]>([]);
+  const [rows, setRows] = useState<CustomListRow[]>([]);
   const paged = useClientPage(rows, 10);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -32,19 +27,7 @@ export default function ComingSoonList() {
     load();
   }, []);
 
-  const handleToggle = async (r: CustomAssessment) => {
-    setBusySlug(r.slug);
-    try {
-      const updated = await setCustomStatus(r.slug, r.status === "published" ? "draft" : "published");
-      setRows((prev) => prev.map((x) => (x.slug === r.slug ? { ...x, status: updated.status } : x)));
-    } catch (err: any) {
-      alert(err.message || "Failed to change status.");
-    } finally {
-      setBusySlug(null);
-    }
-  };
-
-  const handleDelete = async (r: CustomAssessment) => {
+  const handleDelete = async (r: CustomListRow) => {
     if (!confirm(`Delete "${r.name?.en || r.name?.bn}"? This cannot be undone.`)) return;
     setBusySlug(r.slug);
     try {
@@ -74,9 +57,10 @@ export default function ComingSoonList() {
         </Link>
       </div>
       <p className="text-sm text-[#7A7A7A] mb-8 max-w-2xl">
-        Build your own assessments: categories, bilingual questions answered on a 1–4 scale, result
-        ranges and price. Published ones appear on the Online Assessment page below the built-in
-        assessments, under a thin divider, and can be taken right away. Reports are emailed automatically.
+        Upload any bilingual (বাংলা and English) Likert scale without code, in five pages: details,
+        subscales and questions, scoring, results, and save &amp; publish. Published scales appear on the
+        Online Assessment page below the five built-in assessments, under a thin divider. The site scores
+        them, turns reverse questions round, and emails a bilingual report.
       </p>
 
       {rows.length === 0 ? (
@@ -113,22 +97,25 @@ export default function ComingSoonList() {
                     <div>{r.name?.en || r.name?.bn}</div>
                     <div className="text-xs text-gray-400 font-mono mt-0.5">{r.slug}</div>
                   </td>
-                  <td className="px-6 py-3 text-[#4A4A4A] font-bold">{r.questionCount || 0}</td>
+                  <td className="px-6 py-3 text-[#4A4A4A]">
+                    <span className="font-bold">{r.questionCount || 0}</span>
+                    <span className="text-xs text-[#A09A90]"> · {r.scalePoints || 4} buttons</span>
+                  </td>
                   <td className="px-6 py-3 text-[#4A4A4A]">{r.price > 0 ? `৳ ${r.price}` : "Free"}</td>
                   <td className="px-6 py-3 text-[#4A4A4A]">{r.responseCount || 0}</td>
                   <td className="px-6 py-3">
-                    <button
-                      disabled={busySlug === r.slug}
-                      onClick={() => handleToggle(r)}
-                      title={r.status === "published" ? "Click to move back to draft" : "Click to publish"}
-                      className={`text-[10px] font-bold px-3 py-1.5 rounded-sm uppercase tracking-widest transition-colors shadow-sm disabled:opacity-50 ${
+                    <Link
+                      to={`${BASE}/${r.slug}`}
+                      className={`inline-block text-[10px] font-bold px-3 py-1.5 rounded-sm uppercase tracking-widest border ${
                         r.status === "published"
-                          ? "bg-[#222222] text-[#F9F6F0] hover:bg-[#4A4A4A]"
-                          : "bg-amber-500/10 text-amber-800 border border-amber-500/30 hover:bg-amber-500/20"
+                          ? "bg-emerald-600/10 text-emerald-800 border-emerald-600/40"
+                          : r.status === "inactive"
+                          ? "bg-[#EFECE5] text-[#4A4A4A] border-[#D9D2C5]"
+                          : "bg-amber-500/10 text-amber-800 border-amber-500/30"
                       }`}
                     >
-                      {r.status === "published" ? "Published" : "Draft"}
-                    </button>
+                      {r.status === "published" ? `Published · v${r.version || 1}` : r.status === "inactive" ? "Inactive" : "Draft"}
+                    </Link>
                   </td>
                   <td className="px-6 py-3 text-right space-x-5">
                     <Link

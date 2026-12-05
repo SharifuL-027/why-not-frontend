@@ -22,6 +22,7 @@ export default function ComingSoonAssessments({ startIndex = 0 }: { startIndex?:
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
         {items.map((it, i) => {
           const title = it.name.en || it.name.bn;
+          const short = it.shortDescription?.en || it.shortDescription?.bn || "";
           return (
             <Link
               to={`/assessment/${it.slug}`}
@@ -53,7 +54,16 @@ export default function ComingSoonAssessments({ startIndex = 0 }: { startIndex?:
                     {title}
                   </h3>
                   {it.name.en && it.name.bn && (
-                    <p className="text-xs text-[#7A8691] font-sans line-clamp-1 mb-4">{it.name.bn}</p>
+                    <p className="text-xs text-[#7A8691] font-sans line-clamp-1 mb-3">{it.name.bn}</p>
+                  )}
+                  {short && <p className="text-sm text-[#596573] leading-relaxed line-clamp-3">{short}</p>}
+                  {(it.timeMinutes || 0) > 0 && (
+                    <p className="mt-3 text-xs text-[#7A8691] flex items-center gap-1.5">
+                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      {it.timeMinutes} min · {it.questionCount} questions
+                    </p>
                   )}
                 </div>
 

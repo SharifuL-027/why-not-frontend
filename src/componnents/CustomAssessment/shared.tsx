@@ -73,6 +73,8 @@ export interface SavedIntake {
   lang: Lang;
   consentAck: boolean;
   consentVersion: string;
+  /** Ticked "I agree" under the scale's own instructions and consent. */
+  scaleConsent?: boolean;
 }
 
 const key = (slug: string) => `wny_custom_intake_${slug}`;
@@ -96,6 +98,18 @@ export function clearSessionIntake(slug: string) {
 
 export function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
   return <LanguageSwitch lang={lang} onChange={onChange} />;
+}
+
+/** Shown on every page of an admin's free test run. */
+export function TestBanner({ lang }: { lang: Lang }) {
+  return (
+    <div className="mb-5 bg-amber-50 border border-amber-300 text-amber-900 rounded-lg px-4 py-3 text-sm print:hidden">
+      <b>{lang === "bn" ? "পরীক্ষামূলক চালানো (Test run)" : "Test run"}</b> ·{" "}
+      {lang === "bn"
+        ? "বিনামূল্যে; ফল “পরীক্ষা” হিসেবে চিহ্নিত থাকবে এবং আসল উত্তরের সঙ্গে মিশবে না। কোনো ইমেইল যাবে না।"
+        : "Free; the result is marked as a test and kept apart from real answers. No email is sent."}
+    </div>
+  );
 }
 
 export function PageShell({ children }: { children: React.ReactNode }) {

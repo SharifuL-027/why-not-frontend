@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import AssessmentDetailsCard from "../AssessmentDetailsCard";
 import FieldError, { scrollToFirstError } from "../FieldError";
 import { BookingSummary, PolicyCheckbox, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
@@ -13,15 +13,20 @@ import {
   PageShell,
   PHONE_RX,
   Spinner,
+  TestBanner,
   intakeFields,
   saveSessionIntake,
   type Lang,
 } from "./shared";
 
+const digitsBn = (v: number | string) => String(v).replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+
 /** /assessment/:slug — details, then the personal-information form, then pay (if priced) and start. */
 export default function CustomAssessmentDetails() {
   const { slug = "" } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const test = params.get("test") === "1";
 
   const [doc, setDoc] = useState<CustomDetails | null>(null);
   const [loading, setLoading] = useState(true);
@@ -30,22 +35,27 @@ export default function CustomAssessmentDetails() {
   const [showForm, setShowForm] = useState(false);
   const [info, setInfo] = useState<Record<string, string>>({});
   const [consentAck, setConsentAck] = useState(false);
+  const [scaleConsent, setScaleConsent] = useState(false);
   const [formError, setFormError] = useState("");
   const [showErrors, setShowErrors] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
 
   useEffect(() => {
-    fetchCustomDetails(slug)
+    fetchCustomDetails(slug, test)
       .then(setDoc)
       .catch((e) => setError(e.message || "Not found"))
       .finally(() => setLoading(false));
-  }, [slug]);
+  }, [slug, test]);
 
   if (loading) return <PageShell><Spinner text={lang === "bn" ? "লোড হচ্ছে..." : "Loading..."} /></PageShell>;
   if (error || !doc) return <PageShell><Notice text={error || "Not found"} /></PageShell>;
 
   const bn = lang === "bn";
-  const paid = doc.price > 0;
+  const paid = !test && doc.price > 0;
+  const needsScaleConsent = doc.consentRequired !== false;
+  const instructions = tr(doc.instructions, lang);
+  const fullDescription = tr(doc.description, lang);
+  const quizPath = `/assessment/${slug}/quiz${test ? "?test=1" : ""}`;
   const fields = intakeFields(paid);
   const title = tr(doc.name, lang);
   const authorTitle = tr(doc.author?.title, lang);
@@ -68,18 +78,18 @@ export default function CustomAssessmentDetails() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError("");
-    if (fields.some((f) => problem(f.key)) || !consentAck) {
+    if (fields.some((f) => problem(f.key)) || !consentAck || (needsScaleConsent && !scaleConsent)) {
       setShowErrors(true);
       scrollToFirstError();
       return;
     }
 
     const participantInfo = Object.fromEntries(Object.entries(info).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v));
-    const intake = { participantInfo, lang, consentAck: true, consentVersion: CONSENT_STATEMENT_VERSION };
+    const intake = { participantInfo, lang, consentAck: true, consentVersion: CONSENT_STATEMENT_VERSION, scaleConsent: needsScaleConsent ? scaleConsent : true };
     saveSessionIntake(slug, intake);
 
     if (!paid) {
-      navigate(`/assessment/${slug}/quiz`);
+      navigate(quizPath);
       return;
     }
 
@@ -105,6 +115,7 @@ export default function CustomAssessmentDetails() {
 
   return (
     <PageShell>
+      {test && <TestBanner lang={lang} />}
       <div className="flex justify-end mb-5">
         <LangToggle lang={lang} onChange={setLang} />
       </div>
@@ -116,12 +127,15 @@ export default function CustomAssessmentDetails() {
             eyebrow={bn ? "অনলাইন মূল্যায়ন" : "Online Assessment"}
             title={title}
             subtitle={doc.name.bn && doc.name.en ? (bn ? doc.name.en : doc.name.bn) : undefined}
-            description={tr(doc.description, lang)}
+            description={tr(doc.shortDescription, lang) || undefined}
             chips={[
-              { icon: "list", label: bn ? `${doc.questionCount} টি প্রশ্ন` : `${doc.questionCount} questions` },
-              { icon: "tag", label: bn ? `${doc.categories.length} টি বিভাগ` : `${doc.categories.length} categories` },
+              ...(doc.timeMinutes > 0 ? [{ icon: "clock" as const, label: bn ? `${digitsBn(doc.timeMinutes)} মিনিট` : `${doc.timeMinutes} min` }] : []),
+              { icon: "list" as const, label: bn ? `${digitsBn(doc.questionCount)} টি প্রশ্ন` : `${doc.questionCount} questions` },
+              ...(doc.hasSubscales && doc.categories.length > 0
+                ? [{ icon: "tag" as const, label: bn ? `${digitsBn(doc.categories.length)} টি উপস্কেল` : `${doc.categories.length} subscales` }]
+                : []),
             ]}
-            badge={paid ? undefined : bn ? "বিনামূল্যে" : "Free"}
+            badge={test ? (bn ? "পরীক্ষামূলক" : "Test run") : paid ? undefined : bn ? "বিনামূল্যে" : "Free"}
             feeLabel={bn ? "পরীক্ষার ফি" : "Fee"}
             feeText={paid ? `৳ ${doc.price}` : bn ? "বিনামূল্যে" : "Free"}
             buttonText={bn ? "পরীক্ষা শুরু করুন" : "Start assessment"}
@@ -129,10 +143,13 @@ export default function CustomAssessmentDetails() {
             backLabel={bn ? "সব মূল্যায়ন" : "All assessments"}
             onBack={() => navigate("/tests")}
           >
+            {fullDescription && (
+              <div className="mb-6 text-[15px] text-[#4A4A4A] leading-relaxed whitespace-pre-line">{fullDescription}</div>
+            )}
             {doc.categories.length > 0 && (
               <div className="mt-2">
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#A38771] mb-3">
-                  {bn ? "যা মূল্যায়ন করা হয়" : "What it measures"}
+                  {bn ? "উপস্কেল" : "Subscales"}
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {doc.categories.map((c) => (
@@ -145,13 +162,11 @@ export default function CustomAssessmentDetails() {
               </div>
             )}
             {doc.author?.name && (
-              <div className="mt-6 pt-5 border-t border-[#F0ECE6]">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#A38771] mb-2">
-                  {bn ? "প্রস্তুত করেছেন" : "Developed by"}
-                </p>
-                <p className="font-serif font-bold text-[#2C3338]">{doc.author.name}</p>
-                {authorTitle && <p className="text-sm text-[#7A8691]">{authorTitle}</p>}
-                {authorBio && <p className="mt-2 text-sm text-[#596573] leading-relaxed whitespace-pre-line">{authorBio}</p>}
+              <div className="mt-6 pt-4 border-t border-[#F0ECE6] text-xs text-[#7A8691] leading-relaxed">
+                <span className="font-bold uppercase tracking-[0.14em] text-[#A38771]">{bn ? "প্রণেতা" : "Developed by"}: </span>
+                <span className="font-bold text-[#596573]">{doc.author.name}</span>
+                {authorTitle && <span>, {authorTitle}</span>}
+                {authorBio && <span className="block mt-1 whitespace-pre-line">{authorBio}</span>}
               </div>
             )}
           </AssessmentDetailsCard>
@@ -169,6 +184,32 @@ export default function CustomAssessmentDetails() {
           </div>
 
           <div className="px-6 sm:px-10 py-6 sm:py-7">
+            {(instructions || needsScaleConsent) && (
+              <div className="mb-7 bg-[#FAF7F2] border border-[#E8E4DC] rounded-lg p-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#A38771] mb-2">
+                  {bn ? "নির্দেশনা ও সম্মতি" : "Instructions and consent"}
+                </p>
+                {instructions && <div className="text-sm text-[#2C3338] leading-relaxed whitespace-pre-line">{instructions}</div>}
+                {needsScaleConsent && (
+                  <>
+                    <label className="mt-4 flex items-start gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={scaleConsent}
+                        onChange={(e) => setScaleConsent(e.target.checked)}
+                        className="mt-0.5 w-5 h-5 accent-[#1E3A34] shrink-0"
+                      />
+                      <span className="text-sm font-bold text-[#2C3338]">
+                        {bn ? "আমি নির্দেশনা পড়েছি এবং সম্মতি দিচ্ছি।" : "I have read the instructions and I agree."}
+                      </span>
+                    </label>
+                    <FieldError show={showErrors && !scaleConsent}>
+                      {bn ? "শুরু করার আগে এই ঘরে টিক দিন।" : "Please tick this box to start."}
+                    </FieldError>
+                  </>
+                )}
+              </div>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
               {fields.map((f) => (
                 <div key={f.key} className={f.wide ? "sm:col-span-2" : undefined}>

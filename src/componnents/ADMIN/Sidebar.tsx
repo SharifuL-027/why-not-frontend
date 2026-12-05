@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { fetchAdminOverview } from "../api/adminSubmissions";
+import { ASSESSMENT_EDITOR, useAuthRole } from "../api/adminRole";
 
 const BASE = "/dashboard/admin/why-not-you";
 
@@ -36,8 +37,12 @@ const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [overview, setOverview] = useState<{ newBookings: number; selectionWeek: number; intelligenceWeek: number } | null>(null);
 
-  // Badge counts: refresh every minute while the panel is open
+  const role = useAuthRole();
+  const editorOnly = role === ASSESSMENT_EDITOR;
+
+  // Badge counts: refresh every minute while the panel is open (main admin only)
   useEffect(() => {
+    if (role === undefined || editorOnly) return;
     let alive = true;
     const load = () =>
       fetchAdminOverview()
@@ -49,9 +54,9 @@ const Sidebar = () => {
       alive = false;
       window.clearInterval(t);
     };
-  }, []);
+  }, [role, editorOnly]);
 
-  const groups: { label: string; items: Item[] }[] = [
+  const allGroups: { label: string; items: Item[] }[] = [
     {
       label: "Overview",
       items: [
@@ -79,6 +84,11 @@ const Sidebar = () => {
       ],
     },
   ];
+
+  // The assessment-only login sees just the custom-assessment pages.
+  const groups = editorOnly
+    ? [{ label: "Online assessment", items: allGroups.flatMap((g) => g.items).filter((it) => it.path.includes("/coming-soon")) }]
+    : allGroups;
 
   const renderBadge = (item: Item, active: boolean): ReactNode => {
     if (!item.badge) return null;

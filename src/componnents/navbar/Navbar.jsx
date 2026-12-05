@@ -127,8 +127,8 @@ const Navbar = () => {
                 <div className="w-6 h-6 border-2 border-[#D4BCA6] border-t-transparent rounded-full animate-spin"></div>
               ) : user ? (
                 <div className="flex items-center space-x-4 border-r border-[#2C3338]/20 pr-6">
-                  {user.role === 'ADMIN' && (
-                    <Link to="/dashboard/admin/why-not-you" className="text-[#596573] hover:text-[#D4BCA6] transition-colors" title="Admin Panel"><AdminIcon /></Link>
+                  {(user.role === 'ADMIN' || user.role === 'ASSESSMENT_EDITOR') && (
+                    <Link to={user.role === 'ADMIN' ? "/dashboard/admin/why-not-you" : "/dashboard/admin/why-not-you/coming-soon"} className="text-[#596573] hover:text-[#D4BCA6] transition-colors" title="Admin Panel"><AdminIcon /></Link>
                   ) }
                   <button onClick={handleLogout} className="text-[#596573] hover:text-red-500 transition-colors" title="Logout"><LogoutIcon /></button>
                 </div>
@@ -267,8 +267,8 @@ const Navbar = () => {
                    <div className="w-8 h-8 border-2 border-[#D4BCA6] border-t-transparent rounded-full animate-spin"></div>
                 ) : user ? (
                   <>
-                    {user.role === 'ADMIN' ? (
-                      <Link to="/dashboard/admin/why-not-you" onClick={() => setIsOpen(false)} className="text-xl font-serif text-[#596573] hover:text-[#2C3338] flex items-center gap-3"><AdminIcon /> Admin Panel</Link>
+                    {user.role === 'ADMIN' || user.role === 'ASSESSMENT_EDITOR' ? (
+                      <Link to={user.role === 'ADMIN' ? "/dashboard/admin/why-not-you" : "/dashboard/admin/why-not-you/coming-soon"} onClick={() => setIsOpen(false)} className="text-xl font-serif text-[#596573] hover:text-[#2C3338] flex items-center gap-3"><AdminIcon /> Admin Panel</Link>
                     ) : (
                       <Link to="/profile" onClick={() => setIsOpen(false)} className="text-xl font-serif text-[#596573] hover:text-[#2C3338] flex items-center gap-3"><ProfileIcon /> My Profile</Link>
                     )}
@@ -286,4 +286,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default Navbar;
