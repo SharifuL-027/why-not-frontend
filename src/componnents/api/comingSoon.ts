@@ -1,6 +1,7 @@
 import axios from "axios";
 import adminAxios from "./adminAxios";
 import { proofHeaders, type PaymentProof } from "./payments";
+import { compressImage } from "./compressImage";
 
 /**
  * Admin-built ("custom") assessments. The API still lives under /coming-soon
@@ -249,13 +250,13 @@ async function unwrap<T>(promise: Promise<{ data: any; status: number }>): Promi
   return res.data;
 }
 
-function metaForm(meta: CustomMeta, cover?: File | null, removeCover?: boolean) {
+async function metaForm(meta: CustomMeta, cover?: File | null, removeCover?: boolean) {
   const form = new FormData();
   for (const [k, v] of Object.entries(meta)) {
     if (v === undefined) continue;
     form.append(k, Array.isArray(v) ? JSON.stringify(v) : String(v));
   }
-  if (cover) form.append("cover", cover);
+  if (cover) form.append("cover", await compressImage(cover));
   if (removeCover) form.append("removeCover", "true");
   return form;
 }
@@ -309,15 +310,15 @@ export const fetchCustomAdminList = () => unwrap<CustomListRow[]>(adminAxios.get
 export const fetchCustomAdmin = (slug: string) =>
   unwrap<CustomAssessment>(adminAxios.get(`/coming-soon/admin/${slug}`));
 
-export const createCustom = (slug: string, meta: CustomMeta, cover?: File | null) => {
-  const form = metaForm(meta, cover);
+export const createCustom = async (slug: string, meta: CustomMeta, cover?: File | null) => {
+  const form = await metaForm(meta, cover);
   form.append("slug", slug);
   return unwrap<CustomAssessment>(adminAxios.post("/coming-soon/admin", form));
 };
 
 /** Page 1 · Details */
-export const updateCustomMeta = (slug: string, meta: CustomMeta, cover?: File | null, removeCover?: boolean) =>
-  unwrap<CustomAssessment>(adminAxios.patch(`/coming-soon/admin/${slug}`, metaForm(meta, cover, removeCover)));
+export const updateCustomMeta = async (slug: string, meta: CustomMeta, cover?: File | null, removeCover?: boolean) =>
+  unwrap<CustomAssessment>(adminAxios.patch(`/coming-soon/admin/${slug}`, await metaForm(meta, cover, removeCover)));
 
 /** Page 2 · Subscales & questions */
 export const updateCustomQuestions = (slug: string, body: { hasSubscales: boolean; categories: CustomCategory[] }) =>
