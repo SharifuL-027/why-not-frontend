@@ -8,11 +8,13 @@ import { saveIntake, startCheckout } from "../api/payments";
 import AssessmentDetailsCard from "../AssessmentDetailsCard";
 import { bandPageByKey, intelligenceBanner, resolveIntelligenceBand } from "../../data/intelligenceBands";
 import FieldError, { scrollToFirstError } from "../FieldError";
+import LanguageSwitch from "../LanguageSwitch";
+import { pick, t, useIqLang } from "./iqLang";
 
 interface QuizDetails {
   slug: string;
-  name: { bn: string; en?: string };
-  description?: { bn: string; en?: string };
+  name: { bn?: string; en?: string };
+  description?: { bn?: string; en?: string };
   coverImage?: string;
   price: number;
   itemCount: number;
@@ -36,12 +38,13 @@ export default function ImageQuizDetailsPublic() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [showForm, setShowForm] = useState(false);
+  const [lang, setLang] = useIqLang();
 
   const [formData, setFormData] = useState<CandidateInfo>({
     email: "",
     name: "",
     institution: "",
-    language: "bn",
+    language: lang,
     phone: "",
   });
   const [redirecting, setRedirecting] = useState(false);
@@ -49,11 +52,16 @@ export default function ImageQuizDetailsPublic() {
   const [consentAck, setConsentAck] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
 
+  // The page language and the "language" answer in the form are the same choice.
+  useEffect(() => {
+    setFormData((prev) => (prev.language === lang ? prev : { ...prev, language: lang }));
+  }, [lang]);
+
   useEffect(() => {
     if (!slug) return;
     fetchImageQuizDetails(slug)
       .then(setQuiz)
-      .catch(() => setError("Failed to load quiz details."))
+      .catch(() => setError(t(lang, "পরীক্ষার তথ্য লোড করা যায়নি।", "Failed to load quiz details.")))
       .finally(() => setLoading(false));
   }, [slug]);
 
@@ -101,10 +109,10 @@ export default function ImageQuizDetailsPublic() {
         slug: slug!,
         customer: { name: formData.name.trim() || "Participant", email: formData.email.trim(), phone: formData.phone.trim() },
         returnPath: `/image-quiz/${slug}/quiz`,
-        productName: quiz?.name?.bn || quiz?.name?.en,
+        productName: pick(quiz?.name, lang),
       });
     } catch (err: any) {
-      setFormError(err.message || "পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।");
+      setFormError(err.message || t(lang, "পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।", "Could not start the payment. Please try again."));
       setRedirecting(false);
     }
   };
@@ -112,6 +120,7 @@ export default function ImageQuizDetailsPublic() {
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
+    if (e.target.name === "language") setLang(e.target.value === "en" ? "en" : "bn");
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -126,7 +135,7 @@ export default function ImageQuizDetailsPublic() {
             <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
           </svg>
         </div>
-        <p className="mt-6 text-[#A38771] font-bold tracking-[0.2em] uppercase text-xs">লোড হচ্ছে...</p>
+        <p className="mt-6 text-[#A38771] font-bold tracking-[0.2em] uppercase text-xs">{t(lang, "লোড হচ্ছে...", "Loading...")}</p>
       </div>
     );
   }
@@ -135,7 +144,7 @@ export default function ImageQuizDetailsPublic() {
     return (
       <div className="relative w-full h-screen flex flex-col items-center justify-center bg-[#FAF7F2] px-4">
         <div className="bg-white border border-[#EAEFF0] px-5 sm:px-8 py-8 text-center max-w-md shadow-sm rounded-sm">
-          <p className="text-black font-serif text-lg tracking-wide">{error || "Details not found"}</p>
+          <p className="text-black font-serif text-lg tracking-wide">{error || t(lang, "তথ্য পাওয়া যায়নি", "Details not found")}</p>
         </div>
       </div>
     );
@@ -143,6 +152,9 @@ export default function ImageQuizDetailsPublic() {
 
   const band = resolveIntelligenceBand(quiz);
   const banner = intelligenceBanner(quiz);
+  const title = pick(quiz.name, lang);
+  const otherName = pick(quiz.name, lang === "bn" ? "en" : "bn");
+  const free = t(lang, "বিনামূল্যে", "Free");
 
   return (
     <div className="relative w-full min-h-screen flex flex-col bg-[#FAF7F2] overflow-hidden">
@@ -169,7 +181,10 @@ export default function ImageQuizDetailsPublic() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#EAEFF0]/80 rounded-full blur-[150px] pointer-events-none z-0"></div>
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#F0EBE6]/80 rounded-full blur-[150px] pointer-events-none z-0"></div>
 
-      <div className="w-full min-h-screen pt-[124px] pb-16 px-4 sm:px-6 flex items-center justify-center relative z-10">
+      <div className="w-full min-h-screen pt-[124px] pb-16 px-4 sm:px-6 flex flex-col items-center justify-center relative z-10">
+        <div className="w-full max-w-6xl flex justify-end mb-4">
+          <LanguageSwitch lang={lang} onChange={setLang} />
+        </div>
 
         <AnimatePresence mode="wait">
           {!showForm ? (
@@ -187,19 +202,19 @@ export default function ImageQuizDetailsPublic() {
               <AssessmentDetailsCard
                 coverImage={intelligenceBanner(quiz)}
                 eyebrow={band ? `Intelligence Assessment · ${band.ageLabel}` : "Intelligence Assessment"}
-                title={quiz.name?.bn || quiz.name?.en}
-                subtitle={quiz.name?.bn && quiz.name?.en ? quiz.name.en : undefined}
-                description={quiz.description?.bn || quiz.description?.en}
+                title={title}
+                subtitle={otherName && otherName !== title ? otherName : undefined}
+                description={pick(quiz.description, lang) || undefined}
                 chips={[
-                  { icon: "list", label: `${quiz.itemCount} টি প্রশ্ন` },
+                  { icon: "list", label: t(lang, `${quiz.itemCount} টি প্রশ্ন`, `${quiz.itemCount} questions`) },
                   ...(band?.band ? [{ icon: "tag" as const, label: band.band }] : []),
                 ]}
-                badge={quiz.price === 0 ? "বিনামূল্যে" : undefined}
-                feeLabel="পরীক্ষার ফি"
-                feeText={quiz.price > 0 ? `৳ ${quiz.price}` : "বিনামূল্যে"}
-                buttonText="পরীক্ষা শুরু করুন"
+                badge={quiz.price === 0 ? free : undefined}
+                feeLabel={t(lang, "পরীক্ষার ফি", "Assessment fee")}
+                feeText={quiz.price > 0 ? `৳ ${quiz.price}` : free}
+                buttonText={quiz.price > 0 ? t(lang, "ক্রয় করে শুরু করুন", "Purchase & start") : t(lang, "পরীক্ষা শুরু করুন", "Start assessment")}
                 onStart={handleStartClick}
-                backLabel={band ? band.ageLabel : "সব পরীক্ষা"}
+                backLabel={band ? band.ageLabel : t(lang, "সব পরীক্ষা", "All assessments")}
                 onBack={() => {
                   const bp = band ? bandPageByKey(band.key) : undefined;
                   navigate(bp ? `/image-quiz/age/${bp.slug}` : "/image-quiz");
@@ -227,8 +242,8 @@ export default function ImageQuizDetailsPublic() {
                   <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A38771]">
                     {band ? `${band.ageLabel}${band.band ? ` · ${band.band}` : ""}` : "Intelligence Assessment"}
                   </span>
-                  <h2 className="mt-0.5 text-xl font-serif font-bold text-[#2C3338]">পরীক্ষার্থীর তথ্য</h2>
-                  <p className="mt-0.5 text-sm text-[#7A8691] line-clamp-1">{quiz.name?.bn || quiz.name?.en}</p>
+                  <h2 className="mt-0.5 text-xl font-serif font-bold text-[#2C3338]">{t(lang, "পরীক্ষার্থীর তথ্য", "Participant information")}</h2>
+                  <p className="mt-0.5 text-sm text-[#7A8691] line-clamp-1">{title}</p>
                 </div>
               </div>
 
@@ -239,7 +254,7 @@ export default function ImageQuizDetailsPublic() {
                   {/* Email (Required) */}
                   <div className="sm:col-span-2 lg:col-span-2">
                     <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                      ইমেইল <span className="text-[#A38771]">*</span>
+                      {t(lang, "ইমেইল", "Email")} <span className="text-[#A38771]">*</span>
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -253,18 +268,20 @@ export default function ImageQuizDetailsPublic() {
                         required
                         value={formData.email}
                         onChange={handleInputChange}
-                        placeholder="আপনার ইমেইল লিখুন"
+                        placeholder={t(lang, "আপনার ইমেইল লিখুন", "Enter your email")}
                         className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60"
                       />
                     </div>
                     <FieldError show={showErrors && !emailOk}>
-                      {formData.email.trim() ? "সঠিক ইমেইল ঠিকানা দিন।" : "ইমেইল দেওয়া আবশ্যক।"}
+                      {formData.email.trim()
+                        ? t(lang, "সঠিক ইমেইল ঠিকানা দিন।", "Enter a valid email address.")
+                        : t(lang, "ইমেইল দেওয়া আবশ্যক।", "Email is required.")}
                     </FieldError>
                   </div>
 
                   {/* Name */}
                   <div>
-                    <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">নাম</label>
+                    <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">{t(lang, "নাম", "Name")}</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <svg className="w-5 h-5 text-[#A0AAB2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -276,7 +293,7 @@ export default function ImageQuizDetailsPublic() {
                         name="name"
                         value={formData.name}
                         onChange={handleInputChange}
-                        placeholder="আপনার নাম লিখুন"
+                        placeholder={t(lang, "আপনার নাম লিখুন", "Enter your name")}
                         className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60"
                       />
                     </div>
@@ -284,7 +301,7 @@ export default function ImageQuizDetailsPublic() {
 
                   {/* Institution */}
                   <div>
-                    <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">শিক্ষা প্রতিষ্ঠানের নাম</label>
+                    <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">{t(lang, "শিক্ষা প্রতিষ্ঠানের নাম", "Institution")}</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                         <svg className="w-5 h-5 text-[#A0AAB2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -296,7 +313,7 @@ export default function ImageQuizDetailsPublic() {
                         name="institution"
                         value={formData.institution}
                         onChange={handleInputChange}
-                        placeholder="প্রতিষ্ঠানের নাম লিখুন"
+                        placeholder={t(lang, "প্রতিষ্ঠানের নাম লিখুন", "Enter your institution")}
                         className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60"
                       />
                     </div>
@@ -305,7 +322,7 @@ export default function ImageQuizDetailsPublic() {
                   {/* Language */}
                   <div>
                     <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                      ভাষা নির্বাচন <span className="text-[#A38771]">*</span>
+                      {t(lang, "ভাষা নির্বাচন", "Language")} <span className="text-[#A38771]">*</span>
                     </label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -335,7 +352,7 @@ export default function ImageQuizDetailsPublic() {
                   {quiz.price > 0 && (
                     <div>
                       <label className="block text-base font-bold uppercase tracking-wider text-[#2C3338] mb-1.5">
-                        মোবাইল নম্বর <span className="text-[#A38771]">*</span>
+                        {t(lang, "মোবাইল নম্বর", "Mobile number")} <span className="text-[#A38771]">*</span>
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -353,28 +370,36 @@ export default function ImageQuizDetailsPublic() {
                           className="w-full pl-12 pr-4 py-2.5 border border-[#E8E4DC] rounded-md focus:outline-none focus:border-[#A38771] focus:ring-2 focus:ring-[#A38771]/15 transition-colors text-xl text-[#2C3338] bg-[#FAF7F2]/60"
                         />
                       </div>
-                      <FieldError show={showErrors && !phoneOk}>পেমেন্টের জন্য সঠিক মোবাইল নম্বর দিন।</FieldError>
+                      <FieldError show={showErrors && !phoneOk}>
+                        {t(lang, "পেমেন্টের জন্য সঠিক মোবাইল নম্বর দিন।", "Enter a valid mobile number for the payment.")}
+                      </FieldError>
                     </div>
                   )}
 
                   {quiz.price > 0 && (
                     <p className="sm:col-span-2 lg:col-span-3 text-xs text-[#596573] bg-[#FAF7F2] border-l-2 border-[#D4BCA6] px-4 py-3">
-                      ফি ৳{quiz.price}। নিরাপদ SSLCOMMERZ পেজে পেমেন্ট করবেন (বিকাশ, নগদ, রকেট, কার্ড ইত্যাদি); পেমেন্টের পরপরই প্রশ্ন শুরু হবে। আমরা কখনো আপনার কার্ড নম্বর, PIN বা OTP দেখি না।
+                      {t(
+                        lang,
+                        `ফি ৳${quiz.price}। নিরাপদ SSLCOMMERZ পেজে পেমেন্ট করবেন (বিকাশ, নগদ, রকেট, কার্ড ইত্যাদি); পেমেন্টের পরপরই প্রশ্ন শুরু হবে। আমরা কখনো আপনার কার্ড নম্বর, PIN বা OTP দেখি না।`,
+                        `Fee ৳${quiz.price}. You pay on the secure SSLCOMMERZ page (bKash, Nagad, Rocket, cards and more); the questions start right after. We never see your card number, PIN or OTP.`
+                      )}
                     </p>
                   )}
                 </div>
 
                 {/* Data notice, booking summary & consent (Privacy §7, §10; Terms §4, §8) */}
                 <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-                  <TestDataNotice lang="bn" kind="iq" />
+                  <TestDataNotice lang={lang} kind="iq" />
                   <div className="space-y-3">
                     {quiz.price > 0 && (
-                      <BookingSummary kind="test" lang="bn" priceText={`৳ ${quiz.price}`} />
+                      <BookingSummary kind="test" lang={lang} priceText={`৳ ${quiz.price}`} />
                     )}
                     <PolicyCheckbox id="iq-consent" checked={consentAck} onChange={setConsentAck} required>
-                      <TestConsentLabel lang="bn" />
+                      <TestConsentLabel lang={lang} />
                     </PolicyCheckbox>
-                    <FieldError show={showErrors && !consentAck}>শুরু করার আগে সম্মতির ঘরে টিক দিন।</FieldError>
+                    <FieldError show={showErrors && !consentAck}>
+                      {t(lang, "শুরু করার আগে সম্মতির ঘরে টিক দিন।", "Tick the consent box before you start.")}
+                    </FieldError>
                   </div>
                 </div>
 
@@ -396,14 +421,20 @@ export default function ImageQuizDetailsPublic() {
                     onClick={() => setShowForm(false)}
                     className="sm:w-48 py-3 border border-[#E8E4DC] text-[#596573] text-sm font-bold uppercase tracking-widest rounded-md hover:border-[#A38771] hover:text-[#2C3338] transition-colors duration-300 cursor-pointer"
                   >
-                    ← পিছনে যান
+                    ← {t(lang, "পিছনে যান", "Back")}
                   </button>
                   <button
                     type="submit"
                     disabled={redirecting}
                     className="flex-1 bg-[#2C3338] hover:bg-[#1E3A34] text-white text-sm font-bold uppercase tracking-[0.18em] py-3 rounded-md transition-colors duration-300 flex items-center justify-center gap-3 group cursor-pointer"
                   >
-                    <span>{redirecting ? "পেমেন্ট পেজ খুলছে…" : quiz.price > 0 ? `৳${quiz.price} পরিশোধ করে শুরু করুন` : "পরীক্ষা শুরু করুন"}</span>
+                    <span>
+                      {redirecting
+                        ? t(lang, "পেমেন্ট পেজ খুলছে…", "Opening payment…")
+                        : quiz.price > 0
+                          ? t(lang, `৳${quiz.price} পরিশোধ করে শুরু করুন`, `Pay ৳${quiz.price} and start`)
+                          : t(lang, "পরীক্ষা শুরু করুন", "Start assessment")}
+                    </span>
                     <svg
                       className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
                       fill="none"
@@ -417,7 +448,7 @@ export default function ImageQuizDetailsPublic() {
 
                 {/* Privacy note */}
                 <p className="text-center text-xs text-[#A0AAB2] mt-4">
-                  আপনার তথ্য সম্পূর্ণ নিরাপদ এবং কারো সাথে শেয়ার করা হবে না।
+                  {t(lang, "আপনার তথ্য সম্পূর্ণ নিরাপদ এবং কারো সাথে শেয়ার করা হবে না।", "Your information is kept safe and is not shared with anyone.")}
                 </p>
               </form>
             </motion.div>

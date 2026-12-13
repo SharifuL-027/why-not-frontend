@@ -9,6 +9,7 @@ export default function ImageQuizCreate() {
   const [nameBn, setNameBn] = useState("");
   const [nameEn, setNameEn] = useState("");
   const [descBn, setDescBn] = useState("");
+  const [descEn, setDescEn] = useState("");
   const [price, setPrice] = useState("0");
   const [coverImage, setCoverImage] = useState("");
   const [ageGroup, setAgeGroup] = useState("");
@@ -19,8 +20,8 @@ export default function ImageQuizCreate() {
     e.preventDefault();
     setError("");
 
-    if (!slug.trim() || !nameBn.trim()) {
-      setError("Slug and Primary Name are required.");
+    if (!slug.trim() || (!nameBn.trim() && !nameEn.trim())) {
+      setError("Slug and a name in at least one language (Bangla or English) are required.");
       return;
     }
 
@@ -29,7 +30,7 @@ export default function ImageQuizCreate() {
       const quiz = await createImageQuiz({
         slug: slug.trim(),
         name: { bn: nameBn.trim(), en: nameEn.trim() || undefined },
-        description: { bn: descBn.trim() },
+        description: { bn: descBn.trim(), en: descEn.trim() || undefined },
         coverImage: coverImage.trim(),
         price: Number(price) || 0,
         ageGroup: ageGroup || undefined,
@@ -74,11 +75,23 @@ export default function ImageQuizCreate() {
 
         <div>
           <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
-            Name (Primary)
+            Name (বাংলা)
           </label>
           <input
             value={nameBn}
             onChange={(e) => setNameBn(e.target.value)}
+            placeholder="জিএটি-বিডি ব্যান্ড এ: অ্যাপটিচিউড কুইজ"
+            className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
+            Name (English)
+          </label>
+          <input
+            value={nameEn}
+            onChange={(e) => setNameEn(e.target.value)}
             placeholder="GAT-BD Band A: Aptitude Quiz"
             className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm"
           />
@@ -86,18 +99,7 @@ export default function ImageQuizCreate() {
 
         <div>
           <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
-            Name (English, Optional)
-          </label>
-          <input
-            value={nameEn}
-            onChange={(e) => setNameEn(e.target.value)}
-            className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
-            Description
+            Description (বাংলা)
           </label>
           <textarea
             value={descBn}
@@ -107,10 +109,25 @@ export default function ImageQuizCreate() {
           />
         </div>
 
+        <div>
+          <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
+            Description (English)
+          </label>
+          <textarea
+            value={descEn}
+            onChange={(e) => setDescEn(e.target.value)}
+            rows={4}
+            className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm resize-none"
+          />
+          <p className="mt-2 text-xs text-[#4A4A4A]">
+            Fill both languages if you can. A side left empty shows the other language on the site, and you can add it later from the quiz list ("Bangla / English").
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
-              Price (৳)
+              Price (৳) <span className="normal-case tracking-normal text-gray-400 ml-1">0 = free; above 0 = paid via SSLCOMMERZ</span>
             </label>
             <input
               type="number"

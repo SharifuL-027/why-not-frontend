@@ -15,6 +15,7 @@ interface ImageQuizItemRow {
   optionsCount: number;
   correctOptionId: string;
   note_bn?: string;
+  note_en?: string;
 }
 
 export default function ImageQuizItemManager() {
@@ -28,6 +29,7 @@ export default function ImageQuizItemManager() {
   const [optionsCount, setOptionsCount] = useState(4);
   const [correctOptionId, setCorrectOptionId] = useState("A");
   const [noteBn, setNoteBn] = useState("");
+  const [noteEn, setNoteEn] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState("");
@@ -58,6 +60,7 @@ export default function ImageQuizItemManager() {
     setOptionsCount(4);
     setCorrectOptionId("A");
     setNoteBn("");
+    setNoteEn("");
     setEditingId(null);
     setFormError("");
   };
@@ -72,6 +75,7 @@ export default function ImageQuizItemManager() {
     setOptionsCount(it.optionsCount);
     setCorrectOptionId(it.correctOptionId);
     setNoteBn(it.note_bn || "");
+    setNoteEn(it.note_en || "");
     setFile(null);
     setPreview(it.imageUrl);
     setFormError("");
@@ -109,7 +113,7 @@ export default function ImageQuizItemManager() {
         await updateImageQuizItem(
           slug,
           editingId,
-          { optionsCount, correctOptionId, note_bn: noteBn || undefined },
+          { optionsCount, correctOptionId, note_bn: noteBn.trim(), note_en: noteEn.trim() },
           file,
         );
       } else {
@@ -118,7 +122,8 @@ export default function ImageQuizItemManager() {
           file as File,
           optionsCount,
           correctOptionId,
-          noteBn || undefined,
+          noteBn.trim() || undefined,
+          noteEn.trim() || undefined,
         );
       }
       resetForm();
@@ -234,16 +239,29 @@ export default function ImageQuizItemManager() {
           </div>
         </div>
 
-        <div>
-          <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
-            Explanation / Note <span className="text-gray-400 normal-case tracking-normal ml-1">(Optional, shown in results)</span>
-          </label>
-          <textarea
-            value={noteBn}
-            onChange={(e) => setNoteBn(e.target.value)}
-            rows={3}
-            className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm resize-none"
-          />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
+              Explanation / Note (বাংলা) <span className="text-gray-400 normal-case tracking-normal ml-1">(Optional)</span>
+            </label>
+            <textarea
+              value={noteBn}
+              onChange={(e) => setNoteBn(e.target.value)}
+              rows={3}
+              className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm resize-none"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
+              Explanation / Note (English) <span className="text-gray-400 normal-case tracking-normal ml-1">(Optional)</span>
+            </label>
+            <textarea
+              value={noteEn}
+              onChange={(e) => setNoteEn(e.target.value)}
+              rows={3}
+              className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm resize-none"
+            />
+          </div>
         </div>
 
         <div className="flex items-center gap-4 pt-4 border-t border-[#EFECE5]">
@@ -297,9 +315,22 @@ export default function ImageQuizItemManager() {
               </div>
               
               {it.note_bn && (
-                <p className="text-sm text-[#4A4A4A] mb-4 leading-relaxed line-clamp-3">
-                  {it.note_bn}
+                <p className="text-sm text-[#4A4A4A] mb-2 leading-relaxed line-clamp-3">
+                  <span className="text-[10px] font-bold text-[#A38771] mr-1">BN</span>{it.note_bn}
                 </p>
+              )}
+              {it.note_en && (
+                <p className="text-sm text-[#4A4A4A] mb-2 leading-relaxed line-clamp-3">
+                  <span className="text-[10px] font-bold text-[#A38771] mr-1">EN</span>{it.note_en}
+                </p>
+              )}
+              {!!it.note_bn !== !!it.note_en && (
+                <button
+                  onClick={() => startEdit(it)}
+                  className="w-fit mb-3 text-[10px] font-bold px-2 py-0.5 rounded-sm border bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100"
+                >
+                  {it.note_bn ? "English" : "বাংলা"} note missing · Add
+                </button>
               )}
               
               <div className="flex gap-6 mt-auto pt-4 border-t border-[#EFECE5]">

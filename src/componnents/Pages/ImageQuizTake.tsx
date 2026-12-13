@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { fetchImageQuizForTaking, submitImageQuizResponse } from "../api/imageQuizPublic";
 import { clearIntake, clearProof, getProof, readIntake } from "../api/payments";
 import { intelligenceBanner, resolveIntelligenceBand, type IntelligenceBand } from "../../data/intelligenceBands";
+import LanguageSwitch from "../LanguageSwitch";
+import { pick, t, useIqLang } from "./iqLang";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 
@@ -45,7 +47,8 @@ export default function ImageQuizTake() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [quizName, setQuizName] = useState("");
+  const [quizName, setQuizName] = useState<{ bn?: string; en?: string } | null>(null);
+  const [lang, setLang] = useIqLang();
   const [band, setBand] = useState<IntelligenceBand | null>(null);
   const [banner, setBanner] = useState<string | undefined>();
   const [items, setItems] = useState<QuizItem[]>([]);
@@ -85,7 +88,7 @@ export default function ImageQuizTake() {
     if (!slug) return;
     fetchImageQuizForTaking(slug, paymentProof)
       .then((data) => {
-        setQuizName(data.name?.bn || data.name?.en || "");
+        setQuizName(data.name || null);
         setBand(resolveIntelligenceBand(data));
         setBanner(intelligenceBanner(data));
         setItems(data.items || []);
@@ -97,7 +100,7 @@ export default function ImageQuizTake() {
           navigate(`/image-quiz/${slug}`, { replace: true });
           return;
         }
-        setError(err.message || "This quiz could not be found.");
+        setError(err.message || t(lang, "এই পরীক্ষাটি পাওয়া যায়নি।", "This quiz could not be found."));
       })
       .finally(() => setLoading(false));
   }, [slug]);
@@ -121,7 +124,7 @@ export default function ImageQuizTake() {
               <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M20 4C20 4 14 3 9 8C4 13 4 20 4 20C4 20 11 20 16 15C21 10 20 4 20 4ZM4 20L10 14" />
             </svg>
           </div>
-          <p className="mt-6 text-[#A38771] font-bold tracking-[0.2em] uppercase text-xs">লোড হচ্ছে...</p>
+          <p className="mt-6 text-[#A38771] font-bold tracking-[0.2em] uppercase text-xs">{t(lang, "লোড হচ্ছে...", "Loading...")}</p>
         </div>
       </LayoutWrapper>
     );
@@ -141,7 +144,9 @@ export default function ImageQuizTake() {
     return (
       <LayoutWrapper>
         <div className="bg-yellow-50 border border-yellow-200 p-5 sm:p-8 text-center shadow-sm max-w-md mx-auto rounded-xl">
-          <p className="text-yellow-800 font-serif text-lg tracking-wide">এই পরীক্ষায় এখনো কোনো প্রশ্ন যোগ করা হয়নি।</p>
+          <p className="text-yellow-800 font-serif text-lg tracking-wide">
+            {t(lang, "এই পরীক্ষায় এখনো কোনো প্রশ্ন যোগ করা হয়নি।", "No questions have been added to this assessment yet.")}
+          </p>
         </div>
       </LayoutWrapper>
     );
@@ -182,7 +187,7 @@ export default function ImageQuizTake() {
       sessionStorage.removeItem(`consent_${slug}`);
       navigate(`/image-quiz/${slug}/result/${res.responseId}`);
     } catch (err: any) {
-      alert(err.message || "Failed to submit. Please try again.");
+      alert(err.message || t(lang, "জমা দেওয়া যায়নি। আবার চেষ্টা করুন।", "Failed to submit. Please try again."));
       setSubmitting(false);
     }
   };
@@ -191,6 +196,10 @@ export default function ImageQuizTake() {
 
   return (
     <LayoutWrapper>
+
+      <div className="flex justify-end mb-3">
+        <LanguageSwitch lang={lang} onChange={setLang} size="sm" />
+      </div>
 
       {/* Quiz Header */}
       <div className="bg-white border border-[#E8E4DC] rounded-2xl p-4 sm:p-5 mb-5 shadow-sm">
@@ -202,14 +211,16 @@ export default function ImageQuizTake() {
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A38771]">
               Intelligence Assessment{band ? ` · ${band.ageLabel}` : ""}
             </p>
-            <h2 className="mt-0.5 text-base sm:text-lg font-serif font-bold text-[#2C3338] line-clamp-1">{quizName}</h2>
+            <h2 className="mt-0.5 text-base sm:text-lg font-serif font-bold text-[#2C3338] line-clamp-1">{pick(quizName, lang)}</h2>
           </div>
           <div className="text-right shrink-0">
             <div className="text-2xl font-bold text-[#2C3338] font-mono leading-none">
               {String(cursor + 1).padStart(2, "0")}
               <span className="text-[#C8D0C0] text-base"> / {String(items.length).padStart(2, "0")}</span>
             </div>
-            <p className="mt-1 text-xs text-[#7A8691]">{answeredCount} টি উত্তর দেওয়া হয়েছে</p>
+            <p className="mt-1 text-xs text-[#7A8691]">
+              {t(lang, `${answeredCount} টি উত্তর দেওয়া হয়েছে`, `${answeredCount} answered`)}
+            </p>
           </div>
         </div>
 
@@ -237,7 +248,7 @@ export default function ImageQuizTake() {
           {/* Question image */}
           <div className="relative w-full bg-white flex justify-center items-center p-5 md:p-8 border-b border-[#F0ECE6]">
             <span className="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#A0AAB2]">
-              প্রশ্ন {cursor + 1}
+              {t(lang, "প্রশ্ন", "Question")} {cursor + 1}
             </span>
             <img
               src={item.imageUrl}
@@ -249,7 +260,7 @@ export default function ImageQuizTake() {
           {/* Options */}
           <div className="p-5 md:p-8 bg-[#FAF7F2]/50">
             <p className="text-sm font-medium text-[#596573] text-center mb-5">
-              ছবির উপর ভিত্তি করে সঠিক উত্তরটি নির্বাচন করুন
+              {t(lang, "ছবির উপর ভিত্তি করে সঠিক উত্তরটি নির্বাচন করুন", "Choose the correct answer based on the picture")}
             </p>
             <div
               className={`grid gap-3 max-w-3xl mx-auto ${
@@ -284,7 +295,7 @@ export default function ImageQuizTake() {
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
                 </svg>
-                আগের প্রশ্ন
+                {t(lang, "আগের প্রশ্ন", "Previous")}
               </button>
 
               <button
@@ -292,7 +303,13 @@ export default function ImageQuizTake() {
                 onClick={next}
                 className="bg-[#2C3338] hover:bg-[#1E3A34] disabled:bg-[#E8E4DC] disabled:text-[#A0AAB2] disabled:cursor-not-allowed text-white text-xs uppercase tracking-[0.18em] font-bold transition-colors flex items-center justify-center gap-2 px-7 py-3.5 rounded-md cursor-pointer"
               >
-                <span>{submitting ? "জমা দেওয়া হচ্ছে..." : isLast ? "জমা দিন" : "পরের প্রশ্ন"}</span>
+                <span>
+                  {submitting
+                    ? t(lang, "জমা দেওয়া হচ্ছে...", "Submitting...")
+                    : isLast
+                      ? t(lang, "জমা দিন", "Submit")
+                      : t(lang, "পরের প্রশ্ন", "Next")}
+                </span>
                 {answers[item.id] !== undefined && !submitting && (
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     {isLast ? (
