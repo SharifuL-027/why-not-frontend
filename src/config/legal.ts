@@ -9,8 +9,8 @@ export const BUSINESS = {
   licence: "TRAD/DNCC/012499/2026",
   licenceIssuer: "Dhaka North City Corporation",
   licenceIssuerShort: "DNCC",
-  address: "Plot 21, Avenue 1, Block F, Section 2, Mirpur, Dhaka 1216, Bangladesh",
-  addressShort: "Mirpur, Dhaka 1216",
+  // Registered address, as written on the trade licence.
+  address: "Plot-21, Avenue-1, Block-F, Section-2, Mirpur, Dhaka-1216",
   email: "whynotyou.psy@gmail.com",
   phone: "+880 1355-470255",
   phoneHref: "tel:+8801355470255",

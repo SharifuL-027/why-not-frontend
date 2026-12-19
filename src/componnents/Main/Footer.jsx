@@ -134,7 +134,7 @@ const Footer = () => {
               </h4>
               <ul className="space-y-3.5">
                 <li>
-                  <Link to="/about" className="text-[#4A4A4A] hover:text-[#222222] transition-colors text-sm flex items-center gap-2 group">
+                  <Link to="/contact" className="text-[#4A4A4A] hover:text-[#222222] transition-colors text-sm flex items-center gap-2 group">
                     <span className="w-0 h-[1px] bg-[#A38771] group-hover:w-3 transition-all duration-300" />
                     About Us
                   </Link>
@@ -193,12 +193,32 @@ const Footer = () => {
             <span className="text-[#D9CBBE]" aria-hidden>|</span>
             <span>e-Trade Licence No. {BUSINESS.licence} ({BUSINESS.licenceIssuerShort})</span>
             <span className="text-[#D9CBBE]" aria-hidden>|</span>
-            <span>{BUSINESS.addressShort}</span>
+            <span>{BUSINESS.address}</span>
             <span className="text-[#D9CBBE]" aria-hidden>|</span>
             <a href={`mailto:${BUSINESS.email}`} className="hover:text-[#A38771] transition-colors">{BUSINESS.email}</a>
             <span className="text-[#D9CBBE]" aria-hidden>|</span>
             <a href={BUSINESS.phoneHref} className="hover:text-[#A38771] transition-colors whitespace-nowrap">{BUSINESS.phone}</a>
           </p>
+        </div>
+
+        {/* =========================================
+            PAYMENT METHODS (official SSLCOMMERZ banner)
+            Scrolls sideways on small screens so the logos stay readable.
+            ========================================= */}
+        <div
+          className="mb-8 overflow-x-auto bg-white border border-[#EFECE5] rounded-sm relative z-10"
+          tabIndex={0}
+          role="region"
+          aria-label="Accepted payment methods"
+        >
+          <img
+            src="/payment/sslcommerz-banner.webp"
+            alt="Pay with Visa, Mastercard, American Express, bKash, Nagad, Rocket and other cards, wallets and banks. Verified by SSLCOMMERZ."
+            width={2400}
+            height={269}
+            loading="lazy"
+            className="block w-full min-w-[700px] h-auto"
+          />
         </div>
 
         {/* =========================================

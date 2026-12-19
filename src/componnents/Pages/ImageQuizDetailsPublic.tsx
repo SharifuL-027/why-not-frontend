@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BookingSummary, PolicyCheckbox, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
+import { BookingSummary, CheckoutTerms, PolicyCheckbox, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
 import { CONSENT_STATEMENT_VERSION } from "../../config/legal";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -50,6 +50,7 @@ export default function ImageQuizDetailsPublic() {
   const [redirecting, setRedirecting] = useState(false);
   const [formError, setFormError] = useState("");
   const [consentAck, setConsentAck] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
 
   // The page language and the "language" answer in the form are the same choice.
@@ -77,7 +78,7 @@ export default function ImageQuizDetailsPublic() {
     setFormError("");
 
     const isPaid = (quiz?.price ?? 0) > 0;
-    if (!emailOk || (isPaid && !phoneOk) || !consentAck) {
+    if (!emailOk || (isPaid && (!phoneOk || !termsAccepted)) || !consentAck) {
       setShowErrors(true);
       scrollToFirstError();
       return;
@@ -110,6 +111,7 @@ export default function ImageQuizDetailsPublic() {
         customer: { name: formData.name.trim() || "Participant", email: formData.email.trim(), phone: formData.phone.trim() },
         returnPath: `/image-quiz/${slug}/quiz`,
         productName: pick(quiz?.name, lang),
+        termsAccepted,
       });
     } catch (err: any) {
       setFormError(err.message || t(lang, "পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।", "Could not start the payment. Please try again."));
@@ -402,6 +404,12 @@ export default function ImageQuizDetailsPublic() {
                     </FieldError>
                   </div>
                 </div>
+
+                {quiz.price > 0 && (
+                  <div className="mt-6">
+                    <CheckoutTerms lang={lang} checked={termsAccepted} onChange={setTermsAccepted} showError={showErrors} />
+                  </div>
+                )}
 
                 {/* Error message */}
                 {formError && (

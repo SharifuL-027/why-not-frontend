@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { PolicyCheckbox, PolicyLink, TestDataNotice } from "../Legal/PolicyNotices";
+import { CheckoutTerms, PolicyCheckbox, PolicyLink, TestDataNotice } from "../Legal/PolicyNotices";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { fetchAmBatteryQuiz, submitAmBatteryResponse } from "../api/amBatteryPublic";
@@ -28,6 +28,7 @@ export default function AmBatteryQuiz() {
   const [paymentProof, setPaymentProof] = useState<PaymentProof | null>(null);
   const [redirecting, setRedirecting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
 
   const [instrumentIndex, setInstrumentIndex] = useState(0);
@@ -149,7 +150,7 @@ export default function AmBatteryQuiz() {
       consentAck && // Terms §7: consent before every assessment, always required
       candidateInfo.name.trim() &&
       candidateInfo.position.trim() &&
-      (!needsPayment || (emailOk && phoneOk));
+      (!needsPayment || (emailOk && phoneOk && termsAccepted));
 
     const begin = async () => {
       if (!needsPayment) {
@@ -166,6 +167,7 @@ export default function AmBatteryQuiz() {
           customer: { name: candidateInfo.name.trim(), email: candidateInfo.email.trim(), phone: candidateInfo.phone.trim() },
           returnPath: `/selection/${slug}/quiz`,
           productName: config.name?.en || config.name?.bn,
+          termsAccepted,
         });
       } catch (e: any) {
         setCheckoutError(e.message || "Could not start the payment.");
@@ -297,6 +299,12 @@ export default function AmBatteryQuiz() {
             </PolicyCheckbox>
             <FieldError show={showErrors && !consentAck}>Please tick the consent box to continue.</FieldError>
           </div>
+
+          {needsPayment && (
+            <div className="mb-8">
+              <CheckoutTerms checked={termsAccepted} onChange={setTermsAccepted} showError={showErrors} />
+            </div>
+          )}
 
           {checkoutError && (
             <p className="mb-4 text-xs text-red-700 bg-red-50 border border-red-200 px-4 py-2.5">{checkoutError}</p>

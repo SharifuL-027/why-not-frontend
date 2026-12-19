@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import FieldError from "../FieldError";
 
 type Lang = "en" | "bn";
 
@@ -277,6 +278,44 @@ export function BookingConsentLabel({ lang = "en", kind }: { lang?: Lang; kind: 
       <PolicyLink to="/privacy">{L.privacy.en}</PolicyLink> for this {what.en} booking.{" "}
       <span className="text-red-500">*</span>
     </>
+  );
+}
+
+/**
+ * Required agreement shown directly above the pay button of every paid checkout.
+ * Always starts unticked; startCheckout() refuses to run without it.
+ */
+export function CheckoutTerms({
+  lang = "en",
+  checked,
+  onChange,
+  showError,
+}: {
+  lang?: Lang;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  showError: boolean;
+}) {
+  return (
+    <div>
+      <PolicyCheckbox id="checkout-terms" checked={checked} onChange={onChange} required>
+        {lang === "bn" ? (
+          <>
+            আমি <PolicyLink to="/terms">{L.terms.bn}</PolicyLink>, <PolicyLink to="/privacy">{L.privacy.bn}</PolicyLink> ও{" "}
+            <PolicyLink to="/refunds">{L.refunds.bn}</PolicyLink> পড়েছি এবং এগুলোতে সম্মত আছি।
+          </>
+        ) : (
+          <>
+            I have read and agree to the <PolicyLink to="/terms">{L.terms.en}</PolicyLink>,{" "}
+            <PolicyLink to="/privacy">{L.privacy.en}</PolicyLink> and <PolicyLink to="/refunds">{L.refunds.en}</PolicyLink>
+          </>
+        )}{" "}
+        <span className="text-red-500">*</span>
+      </PolicyCheckbox>
+      <FieldError show={showError && !checked}>
+        {lang === "bn" ? "পেমেন্ট করতে এই ঘরে টিক দিন।" : "Please tick this box to continue to payment."}
+      </FieldError>
+    </div>
   );
 }
 

@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { BUSINESS } from "../../config/legal";
 
 // ==========================================
 // Extracted Data (From Image) + Premium Copy
@@ -314,6 +315,19 @@ export default function AboutUs() {
                 <p className="text-lg text-[#222222] group-hover/card:text-[#A38771] transition-colors">{contactDetails.email}</p>
               </div>
             </a>
+
+            {/* Registered Address */}
+            <div className="flex items-center gap-6 p-6 bg-[#F9F6F0] border border-[#EFECE5] w-full min-w-[300px] rounded-sm">
+              <div className="w-12 h-12 shrink-0 flex items-center justify-center border border-[#EFECE5] bg-white rounded-sm">
+                <svg className="w-5 h-5 text-[#A38771]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                  <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={1.5} d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-xs text-gray-500 uppercase tracking-widest font-bold mb-1">Registered Address</p>
+                <p className="text-base text-[#222222] leading-relaxed max-w-xs">{BUSINESS.address}</p>
+              </div>
+            </div>
 
             {/* Operating Hours */}
             <div className="flex items-center gap-6 p-6 border border-transparent w-full min-w-[300px]">

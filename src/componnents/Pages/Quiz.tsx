@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { QuizInstrument } from "../types/instrument";
 import { fetchQuizConfig, submitAnswers } from "../api/instruments";
-import { PolicyCheckbox, PolicyLink, ResearchConsentLabel, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
+import { CheckoutTerms, PolicyCheckbox, PolicyLink, ResearchConsentLabel, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
 import { CONSENT_STATEMENT_VERSION, isResearchEligible } from "../../config/legal";
 import { clearIntake, clearProof, getProof, readIntake, saveIntake, startCheckout, type PaymentProof } from "../api/payments";
 
@@ -194,6 +194,7 @@ export default function Quiz() {
   const [paymentProof, setPaymentProof] = useState<PaymentProof | null>(null);
   const [redirecting, setRedirecting] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
 
   // Participant Information Form
@@ -272,7 +273,7 @@ export default function Quiz() {
   const isPhoneValid = /^\+?[0-9][0-9\s-]{6,18}$/.test(participantInfo.phone.trim());
   const needsPayment = testFee > 0 && !paymentProof;
   const canStartAssessment =
-    consentChecked && isEmailValid && isDemographicInfoValid && paymentAcknowledged && (!needsPayment || isPhoneValid);
+    consentChecked && isEmailValid && isDemographicInfoValid && paymentAcknowledged && (!needsPayment || (isPhoneValid && termsAccepted));
 
   // Paid test: save the form, then go to SSLCOMMERZ. Free (or already paid): start now.
   const handleBegin = async () => {
@@ -294,6 +295,7 @@ export default function Quiz() {
         },
         returnPath: `/tests/${slug}/quiz`,
         productName: testName,
+        termsAccepted,
       });
     } catch (e: any) {
       setCheckoutError(e.message || "Could not start the payment.");
@@ -791,6 +793,10 @@ export default function Quiz() {
                   ? `Please give consent, complete every field marked *, enter a valid email${needsPayment ? " and mobile number" : ""}, and acknowledge the fee terms to begin.`
                   : `অনুগ্রহ করে সম্মতি দিন, * চিহ্নিত সব ঘর পূরণ করুন, সঠিক ইমেইল${needsPayment ? " ও মোবাইল নম্বর" : ""} দিন এবং ফি-এর শর্তাবলীতে সম্মতি দিন।`}
               </p>
+            )}
+
+            {needsPayment && (
+              <CheckoutTerms lang={lang} checked={termsAccepted} onChange={setTermsAccepted} showError={showErrors} />
             )}
 
             {/* START BUTTON */}

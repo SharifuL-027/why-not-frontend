@@ -1,4 +1,4 @@
-import { Routes, Route, Outlet } from "react-router-dom";
+import { Routes, Route, Outlet, Navigate } from "react-router-dom";
 import Hero from "../componnents/Main/Hero";
 import HowItWorks from "../componnents/Main/HowItworks";
 import WhyItMatters from "../componnents/Main/WhyItMatters";
@@ -100,6 +100,7 @@ const AllRoutes = () => {
         <Route path="/young-generation" element={<YoungGeneration />} />
         <Route path="/awareness" element={<PsychologicalAwareness />} />
         <Route path="/contact" element={<AboutUs />} />
+        <Route path="/about" element={<Navigate to="/contact" replace />} />
         <Route path="/arttherapy" element={<ArtTherapy/>} />
 
         {/* Legal & policy pages */}

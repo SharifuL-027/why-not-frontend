@@ -36,7 +36,12 @@ export async function startCheckout(opts: {
   customer: { name: string; email: string; phone: string };
   returnPath: string;
   productName?: string;
+  /** The buyer ticked the Terms / Privacy / Refund checkbox (CheckoutTerms). */
+  termsAccepted: boolean;
 }): Promise<never> {
+  if (!opts.termsAccepted) {
+    throw new Error("Please agree to the Terms of Service, Privacy Policy and Refund Policy before paying.");
+  }
   const res = await api.post("/payments/init", {
     productType: opts.type,
     slug: opts.slug,

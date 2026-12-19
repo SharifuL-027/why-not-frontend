@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import AssessmentDetailsCard from "../AssessmentDetailsCard";
 import FieldError, { scrollToFirstError } from "../FieldError";
-import { BookingSummary, PolicyCheckbox, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
+import { BookingSummary, CheckoutTerms, PolicyCheckbox, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
 import { CONSENT_STATEMENT_VERSION } from "../../config/legal";
 import { fetchCustomDetails, tr, type CustomDetails } from "../api/comingSoon";
 import { saveIntake, startCheckout } from "../api/payments";
@@ -35,6 +35,7 @@ export default function CustomAssessmentDetails() {
   const [showForm, setShowForm] = useState(false);
   const [info, setInfo] = useState<Record<string, string>>({});
   const [consentAck, setConsentAck] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [scaleConsent, setScaleConsent] = useState(false);
   const [formError, setFormError] = useState("");
   const [showErrors, setShowErrors] = useState(false);
@@ -78,7 +79,7 @@ export default function CustomAssessmentDetails() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError("");
-    if (fields.some((f) => problem(f.key)) || !consentAck || (needsScaleConsent && !scaleConsent)) {
+    if (fields.some((f) => problem(f.key)) || !consentAck || (needsScaleConsent && !scaleConsent) || (paid && !termsAccepted)) {
       setShowErrors(true);
       scrollToFirstError();
       return;
@@ -103,6 +104,7 @@ export default function CustomAssessmentDetails() {
         customer: { name: participantInfo.name || "Participant", email: participantInfo.email, phone: participantInfo.phone },
         returnPath: `/assessment/${slug}/quiz`,
         productName: doc.name.en || doc.name.bn,
+        termsAccepted,
       });
     } catch (err: any) {
       setFormError(err.message || (bn ? "পেমেন্ট শুরু করা যায়নি।" : "Could not start the payment."));
@@ -267,6 +269,12 @@ export default function CustomAssessmentDetails() {
                 </FieldError>
               </div>
             </div>
+
+            {paid && (
+              <div className="mt-6">
+                <CheckoutTerms lang={lang} checked={termsAccepted} onChange={setTermsAccepted} showError={showErrors} />
+              </div>
+            )}
 
             {formError && (
               <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-md text-red-700 text-sm font-medium" role="alert">
