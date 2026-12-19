@@ -131,7 +131,7 @@ export default function AmBatteryCreate() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
-              Price (৳)
+              Price (৳) <span className="normal-case tracking-normal text-gray-400 ml-1">0 = free; paid via SSLCOMMERZ from ৳10</span>
             </label>
             <input
               type="number"

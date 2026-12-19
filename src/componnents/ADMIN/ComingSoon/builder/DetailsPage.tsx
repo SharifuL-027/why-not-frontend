@@ -133,7 +133,7 @@ export default function DetailsPage({
     const time = Number(f.timeMinutes);
     if (!Number.isFinite(time) || time < 0) return setError("Time needed must be a number of minutes.");
     const price = Number(f.price);
-    if (!Number.isFinite(price) || price < 0) return setError("Price must be 0 or more.");
+    if (!Number.isFinite(price) || price < 0 || (price > 0 && price < 10) || price > 500000) return setError("Price must be 0 (free) or between ৳10 and ৳500,000.");
 
     const missing = oneLanguageOnly([
       ["Scale name", f.name],
@@ -288,7 +288,7 @@ export default function DetailsPage({
             <input type="number" min={0} value={f.timeMinutes} onChange={(e) => set("timeMinutes", e.target.value)} className={`${input} sm:w-40`} />
           </div>
           <div>
-            <span className={label}>Price (৳, 0 = free)</span>
+            <span className={label}>Price (৳, 0 = free, minimum ৳10)</span>
             <input type="number" min={0} value={f.price} onChange={(e) => set("price", e.target.value)} className={`${input} sm:w-40`} />
             <p className={`${hint} mt-1.5`}>Paid scales use the current SSLCOMMERZ checkout.</p>
           </div>

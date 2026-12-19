@@ -98,14 +98,14 @@ export default function AdminDashboard() {
   // Save Instrument Price
   const handleSavePrice = async (slug: string) => {
     try {
-      await updateInstrumentAdmin(slug, { price: newPrice });
+      const { instrument } = await updateInstrumentAdmin(slug, { price: newPrice });
       setInstruments((prev) =>
-        prev.map((inst) => (inst.instrumentSlug === slug ? { ...inst, price: newPrice } : inst))
+        prev.map((inst) => (inst.instrumentSlug === slug ? { ...inst, price: instrument.price } : inst))
       );
       setEditingSlug(null);
       alert("Fee updated successfully!");
-    } catch (err) {
-      alert("Failed to update fee");
+    } catch (err: any) {
+      alert(err.response?.data?.message || "Failed to update fee");
     }
   };
 
