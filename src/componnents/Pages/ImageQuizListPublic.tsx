@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { fetchImageQuizList } from "../api/imageQuizPublic";
-import { BAND_PAGES, INTELLIGENCE_BANDS, resolveIntelligenceBand } from "../../data/intelligenceBands";
-import { BackLink, ErrorState, Leaf, LoadingState, PageShell, QuizRowCard, type PublicQuiz } from "./IntelligenceShared";
+import { BAND_PAGES, bandByKey, bandPageByKey, minAge, resolveIntelligenceBand } from "../../data/intelligenceBands";
+import { BackLink, CoverImage, ErrorState, Leaf, LoadingState, PageShell, QuizRowCard, type PublicQuiz } from "./IntelligenceShared";
 
 /**
- * Intelligence Assessment landing page: one banner per age band.
+ * Intelligence Assessment landing page: one banner per age band, the six
+ * fixed bands plus any other range that a published test uses.
  * Clicking a banner opens /image-quiz/age/:band with every test in that band.
  */
 export default function ImageQuizListPublic() {
@@ -21,16 +22,23 @@ export default function ImageQuizListPublic() {
       .finally(() => setLoading(false));
   }, []);
 
-  const { counts, unbanded } = useMemo(() => {
+  const { counts, covers, pages, unbanded } = useMemo(() => {
     const counts: Record<string, number> = {};
+    const covers: Record<string, string[]> = {};
     const unbanded: PublicQuiz[] = [];
-    const bandKeys = new Set(BAND_PAGES.map((b) => b.key));
     for (const q of quizzes) {
       const key = resolveIntelligenceBand(q)?.key;
-      if (key && bandKeys.has(key)) counts[key] = (counts[key] || 0) + 1;
-      else unbanded.push(q);
+      if (!key) {
+        unbanded.push(q);
+        continue;
+      }
+      counts[key] = (counts[key] || 0) + 1;
+      if (q.coverImage) (covers[key] ||= []).push(q.coverImage);
     }
-    return { counts, unbanded };
+    const fixed = new Set(BAND_PAGES.map((b) => b.key));
+    const extra = Object.keys(counts).filter((k) => !fixed.has(k)).map((k) => bandPageByKey(k)!);
+    const pages = [...BAND_PAGES, ...extra].sort((a, b) => minAge(a.key) - minAge(b.key));
+    return { counts, covers, pages, unbanded };
   }, [quizzes]);
 
   if (loading) return <LoadingState />;
@@ -54,8 +62,8 @@ export default function ImageQuizListPublic() {
 
       {/* Age band banners */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
-        {BAND_PAGES.map((bp, idx) => {
-          const band = INTELLIGENCE_BANDS[bp.key];
+        {pages.map((bp, idx) => {
+          const band = bandByKey(bp.key)!;
           const n = counts[bp.key] || 0;
           return (
             <motion.div
@@ -69,11 +77,10 @@ export default function ImageQuizListPublic() {
                 className="group flex flex-col h-full bg-white border border-[#E8E4DC] rounded-2xl overflow-hidden shadow-sm hover:shadow-[0_20px_45px_rgba(40,30,20,0.10)] hover:-translate-y-1.5 hover:border-[#A38771] transition-all duration-300"
               >
                 <div className="relative aspect-video overflow-hidden bg-[#F3EEE6]">
-                  <img
-                    src={band.banner}
+                  <CoverImage
+                    sources={band.banner ? [band.banner] : covers[bp.key] || []}
                     alt={`Intelligence test, ${band.ageLabel}`}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-out"
+                    className="group-hover:scale-[1.04] transition-transform duration-700 ease-out"
                   />
                   {band.band && (
                     <span className="absolute bottom-3 right-3 bg-[#2C3338]/85 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1.5 rounded-full border border-white/20">
@@ -114,11 +121,11 @@ export default function ImageQuizListPublic() {
         })}
       </div>
 
-      {/* Tests not yet assigned to one of the six bands */}
+      {/* Tests with no age group set */}
       {unbanded.length > 0 && (
         <div className="mt-10 sm:mt-16">
           <h2 className="text-xl font-serif font-bold text-[#2C3338]">Other tests</h2>
-          <p className="mt-1 text-sm text-[#7A8691]">Tests that are not tied to one of the age groups above.</p>
+          <p className="mt-1 text-sm text-[#7A8691]">Tests that are not tied to an age group.</p>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {unbanded.map((q, i) => (
               <QuizRowCard key={q._id} q={q} index={i} />

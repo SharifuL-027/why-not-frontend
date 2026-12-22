@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pagination, useClientPage } from "./ui/AdminUI";
+import AgeGroupSelect from "./ui/AgeGroupSelect";
 import CoverEditModal from "./ui/CoverEditModal";
 import adminAxios from "../api/adminAxios";
 import { Link } from "react-router-dom";
@@ -166,25 +167,13 @@ export default function ImageQuizList() {
                   {/* Age Group: inline updater */}
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
-                      <select
+                      <AgeGroupSelect
+                        compact
                         value={q.ageGroup || ""}
                         disabled={busySlug === q.slug}
-                        onChange={(e) => handleAgeGroupChange(q, e.target.value)}
-                        className="bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] text-xs px-2.5 py-1.5 rounded-sm outline-none focus:border-[#A38771] cursor-pointer transition-colors"
-                      >
-                        <option value="">ব্যবহার সেট নাই</option>
-                        <option value="5-8">৫–৮ বছর (5-8)</option>
-                        <option value="9-12">৯–১২ বছর (9-12)</option>
-                        <option value="11-12">১১–১২ বছর (Band A)</option>
-                        <option value="13-14">১৩–১৪ বছর (Band B)</option>
-                        <option value="13-17">১৩–১৭ বছর (13-17)</option>
-                        <option value="15-16">১৫–১৬ বছর (Band C)</option>
-                        <option value="17-18">১৭–১৮ বছর (Band D)</option>
-                        <option value="18-29">১৮–২৯ বছর (18-29)</option>
-                        <option value="19-24">১৯–২৪ বছর (Band E)</option>
-                        <option value="25+">২৫+ বছর (Band F / Adults)</option>
-                        <option value="30+">৩০+ বছর (30+)</option>
-                      </select>
+                        onChange={(val) => handleAgeGroupChange(q, val)}
+                        emptyLabel="বয়স সেট নাই"
+                      />
                       {savedSlug === q.slug && (
                         <span className="text-emerald-600 text-xs font-bold animate-pulse">
                           ✓ সংরক্ষিত

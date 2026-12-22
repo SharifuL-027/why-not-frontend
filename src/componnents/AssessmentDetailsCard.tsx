@@ -16,6 +16,8 @@ export interface DetailsChip {
 
 interface Props {
   coverImage?: string;
+  /** Shown when coverImage fails to load. */
+  fallbackImage?: string;
   title: string;
   subtitle?: string;
   eyebrow: string;
@@ -41,6 +43,7 @@ const ICONS: Record<NonNullable<DetailsChip["icon"]>, string> = {
 
 export default function AssessmentDetailsCard({
   coverImage,
+  fallbackImage,
   title,
   subtitle,
   eyebrow,
@@ -56,8 +59,8 @@ export default function AssessmentDetailsCard({
   layout = "stacked",
   children,
 }: Props) {
-  const [imgFailed, setImgFailed] = useState(false);
-  const showImg = !!coverImage && !imgFailed;
+  const [failed, setFailed] = useState<string[]>([]);
+  const imgSrc = [coverImage, fallbackImage].find((s) => s && !failed.includes(s));
   const split = layout === "split";
 
   const cover = (
@@ -66,11 +69,12 @@ export default function AssessmentDetailsCard({
         split ? "aspect-video lg:aspect-auto lg:h-full lg:min-h-[360px]" : "aspect-video"
       }`}
     >
-      {showImg ? (
+      {imgSrc ? (
         <img
-          src={coverImage}
+          key={imgSrc}
+          src={imgSrc}
           alt={title}
-          onError={() => setImgFailed(true)}
+          onError={() => setFailed((f) => [...f, imgSrc])}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
       ) : (

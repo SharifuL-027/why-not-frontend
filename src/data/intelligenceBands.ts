@@ -2,9 +2,9 @@
  * Intelligence Assessment age bands and their banner images.
  *
  * A quiz is matched to a band from the admin-set ageGroup first, then from
- * its title/slug (e.g. "Age 13-14", "Band B"). The banner is used on the
- * list card, the details page and the quiz header; if a band has no banner
- * the quiz's own coverImage is used instead.
+ * its title/slug (e.g. "Age 13-14", "Band B"). Any "min-max" or "min+" range
+ * works, not only the ones listed here. A quiz shows its own coverImage; the
+ * band banner is the fallback when it has none or the file no longer loads.
  */
 
 const CDN = "https://res.cloudinary.com/wnbhqu1g/image/upload";
@@ -73,25 +73,63 @@ function bandFromText(text: string): string | null {
   return null;
 }
 
+/** Lowest age of a "min-max" / "min+" key, used for ordering. */
+export const minAge = (key: string) => parseInt(key, 10) || 0;
+
+function stageFor(age: number): string {
+  if (age < 9) return "Early Childhood";
+  if (age < 13) return "Middle Childhood";
+  if (age < 18) return "Teens";
+  if (age < 25) return "Young Adults";
+  return "Adults";
+}
+
+/** Band for any valid range; ranges not listed above are built on the fly. */
+export function bandByKey(key?: string | null): IntelligenceBand | undefined {
+  if (!key) return undefined;
+  if (INTELLIGENCE_BANDS[key]) return INTELLIGENCE_BANDS[key];
+  if (!/^\d{1,2}(-\d{1,2}|\+)$/.test(key)) return undefined;
+  return { key, ageLabel: `Age ${key.replace("-", "–")}`, stage: stageFor(minAge(key)), accent: "#2563EB" };
+}
+
 export function resolveIntelligenceBand(q: {
   slug?: string;
   name?: { bn?: string; en?: string };
   ageGroup?: string | null;
 }): IntelligenceBand | null {
-  if (q.ageGroup && INTELLIGENCE_BANDS[q.ageGroup]) return INTELLIGENCE_BANDS[q.ageGroup];
+  const set = bandByKey(q.ageGroup);
+  if (set) return set;
   const fromText = bandFromText(`${q.name?.en || ""} ${q.name?.bn || ""} ${q.slug || ""}`);
   return fromText ? INTELLIGENCE_BANDS[fromText] : null;
 }
 
-/** Banner for the band, falling back to the quiz's own cover image. */
-export function intelligenceBanner(
+/** Images to try for a quiz, in order: its own cover, then the band banner. */
+export function intelligenceCovers(
   q: Parameters<typeof resolveIntelligenceBand>[0] & { coverImage?: string }
-): string | undefined {
-  return resolveIntelligenceBand(q)?.banner || q.coverImage || undefined;
+): string[] {
+  return [q.coverImage, resolveIntelligenceBand(q)?.banner].filter((s): s is string => !!s);
+}
+
+/** Ranges offered in the admin dropdown (a custom range can also be set). */
+export const AGE_GROUP_OPTIONS = [
+  "5-8", "9-12", "11-12", "13-14", "13-17", "15-16", "17-18", "18-29", "18+", "19-24", "25+", "30+",
+];
+
+const bnDigits = (s: string) => s.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+
+const bnTitle = (key: string) =>
+  key.endsWith("+") ? `${bnDigits(key.slice(0, -1))} বছর ও তদূর্ধ্ব` : `${bnDigits(key.replace("-", "–"))} বছর`;
+
+/** Admin label, e.g. "১১–১২ বছর (Band A: Age 11–12)". */
+export function ageGroupLabel(key: string): string {
+  const band = bandByKey(key);
+  if (!band) return key;
+  return `${bnTitle(key)} (${band.band ? `${band.band}: ` : ""}${band.ageLabel})`;
 }
 
 /**
- * The six age bands shown as banners on the Intelligence Assessment page.
+ * The six age bands always shown as banners on the Intelligence Assessment
+ * page. Other ranges get a banner as soon as a published test uses them.
  * Clicking one opens /image-quiz/age/:slug with every test in that band.
  */
 export interface BandPage {
@@ -135,5 +173,19 @@ export const BAND_PAGES: BandPage[] = [
   },
 ];
 
-export const bandPageBySlug = (slug?: string) => BAND_PAGES.find((b) => b.slug === slug);
-export const bandPageByKey = (key?: string) => BAND_PAGES.find((b) => b.key === key);
+export function bandPageByKey(key?: string | null): BandPage | undefined {
+  const fixed = BAND_PAGES.find((b) => b.key === key);
+  if (fixed) return fixed;
+  const band = bandByKey(key);
+  if (!band) return undefined;
+  const title_bn = bnTitle(band.key);
+  return {
+    key: band.key,
+    slug: band.key.replace("+", "-plus"),
+    title_bn,
+    blurb_en: `Reasoning and aptitude tests for ${band.ageLabel.replace("Age", "ages")}.`,
+    blurb_bn: `${title_bn} বয়সীদের জন্য যুক্তি ও দক্ষতা যাচাইয়ের পরীক্ষা।`,
+  };
+}
+
+export const bandPageBySlug = (slug?: string) => bandPageByKey(slug?.replace(/-plus$/, "+"));

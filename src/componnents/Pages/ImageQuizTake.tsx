@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { fetchImageQuizForTaking, submitImageQuizResponse } from "../api/imageQuizPublic";
 import { clearIntake, clearProof, getProof, readIntake } from "../api/payments";
-import { intelligenceBanner, resolveIntelligenceBand, type IntelligenceBand } from "../../data/intelligenceBands";
+import { intelligenceCovers, resolveIntelligenceBand, type IntelligenceBand } from "../../data/intelligenceBands";
 import LanguageSwitch from "../LanguageSwitch";
 import { pick, t, useIqLang } from "./iqLang";
 
@@ -50,7 +50,7 @@ export default function ImageQuizTake() {
   const [quizName, setQuizName] = useState<{ bn?: string; en?: string } | null>(null);
   const [lang, setLang] = useIqLang();
   const [band, setBand] = useState<IntelligenceBand | null>(null);
-  const [banner, setBanner] = useState<string | undefined>();
+  const [banners, setBanners] = useState<string[]>([]);
   const [items, setItems] = useState<QuizItem[]>([]);
   const [cursor, setCursor] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -90,7 +90,7 @@ export default function ImageQuizTake() {
       .then((data) => {
         setQuizName(data.name || null);
         setBand(resolveIntelligenceBand(data));
-        setBanner(intelligenceBanner(data));
+        setBanners(intelligenceCovers(data));
         setItems(data.items || []);
       })
       .catch((err) => {
@@ -204,8 +204,8 @@ export default function ImageQuizTake() {
       {/* Quiz Header */}
       <div className="bg-white border border-[#E8E4DC] rounded-2xl p-4 sm:p-5 mb-5 shadow-sm">
         <div className="flex items-center gap-4">
-          {banner && (
-            <img src={banner} alt="" className="hidden sm:block w-28 aspect-video object-cover rounded-md border border-[#E8E4DC] shrink-0" />
+          {banners[0] && (
+            <img src={banners[0]} alt="" onError={() => setBanners((b) => b.slice(1))} className="hidden sm:block w-28 aspect-video object-cover rounded-md border border-[#E8E4DC] shrink-0" />
           )}
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A38771]">

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { intelligenceCovers } from "../../data/intelligenceBands";
 
 /** Shared bits for the Intelligence Assessment public pages. */
 
@@ -75,13 +77,44 @@ export function BackLink({ to, label }: { to: string; label: string }) {
   );
 }
 
-/** One test inside an age band: text card, no image. */
+/** Fills its parent with the first source that loads, or a plain leaf panel if none do. */
+export function CoverImage({ sources, alt, className = "" }: { sources: string[]; alt: string; className?: string }) {
+  const [failed, setFailed] = useState<string[]>([]);
+  const src = sources.find((s) => !failed.includes(s));
+  if (!src) {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-[#1E3A34] text-[#D4BCA6]">
+        <Leaf className="w-10 h-10" />
+      </div>
+    );
+  }
+  return (
+    <img
+      key={src}
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onError={() => setFailed((f) => [...f, src])}
+      className={`w-full h-full object-cover ${className}`}
+    />
+  );
+}
+
+/** One test inside an age band: its cover image, name and price. */
 export function QuizRowCard({ q, index }: { q: PublicQuiz; index: number }) {
   return (
     <Link
       to={`/image-quiz/${q.slug}`}
-      className="group flex flex-col h-full bg-white border border-[#E8E4DC] rounded-xl p-6 shadow-sm hover:shadow-[0_18px_40px_rgba(40,30,20,0.08)] hover:-translate-y-1 hover:border-[#A38771] transition-all duration-300"
+      className="group flex flex-col h-full bg-white border border-[#E8E4DC] rounded-xl overflow-hidden shadow-sm hover:shadow-[0_18px_40px_rgba(40,30,20,0.08)] hover:-translate-y-1 hover:border-[#A38771] transition-all duration-300"
     >
+      <div className="aspect-video overflow-hidden bg-[#F3EEE6]">
+        <CoverImage
+          sources={intelligenceCovers(q)}
+          alt=""
+          className="group-hover:scale-[1.04] transition-transform duration-700 ease-out"
+        />
+      </div>
+      <div className="flex-1 flex flex-col p-6">
       <div className="flex items-start justify-between gap-4">
         <span className="font-mono text-xs font-semibold text-[#A0AAB2]">{String(index + 1).padStart(2, "0")}</span>
         <span
@@ -103,6 +136,7 @@ export function QuizRowCard({ q, index }: { q: PublicQuiz; index: number }) {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
         </span>
+      </div>
       </div>
     </Link>
   );

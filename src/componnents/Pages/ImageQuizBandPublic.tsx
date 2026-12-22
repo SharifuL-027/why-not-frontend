@@ -2,14 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { fetchImageQuizList } from "../api/imageQuizPublic";
-import { INTELLIGENCE_BANDS, bandPageBySlug, resolveIntelligenceBand } from "../../data/intelligenceBands";
-import { BackLink, ErrorState, Leaf, LoadingState, PageShell, QuizRowCard, type PublicQuiz } from "./IntelligenceShared";
+import { bandByKey, bandPageBySlug, resolveIntelligenceBand } from "../../data/intelligenceBands";
+import { BackLink, CoverImage, ErrorState, Leaf, LoadingState, PageShell, QuizRowCard, type PublicQuiz } from "./IntelligenceShared";
 
 /** /image-quiz/age/:band — banner for one age band and every test in it. */
 export default function ImageQuizBandPublic() {
   const { band: bandSlug } = useParams<{ band: string }>();
   const page = bandPageBySlug(bandSlug);
-  const band = page ? INTELLIGENCE_BANDS[page.key] : undefined;
+  const band = bandByKey(page?.key);
 
   const [quizzes, setQuizzes] = useState<PublicQuiz[]>([]);
   const [loading, setLoading] = useState(true);
@@ -54,7 +54,10 @@ export default function ImageQuizBandPublic() {
         className="mt-6 bg-white border border-[#E8E4DC] rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(40,30,20,0.06)] grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
       >
         <div className="aspect-video bg-[#F3EEE6]">
-          <img src={band.banner} alt={`Intelligence test, ${band.ageLabel}`} className="w-full h-full object-cover" />
+          <CoverImage
+            sources={band.banner ? [band.banner] : inBand.flatMap((q) => q.coverImage || [])}
+            alt={`Intelligence test, ${band.ageLabel}`}
+          />
         </div>
         <div className="p-6 sm:p-10 flex flex-col justify-center">
           <div className="flex items-center gap-2">

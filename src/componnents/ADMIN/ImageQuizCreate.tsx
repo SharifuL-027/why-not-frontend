@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AgeGroupSelect from "./ui/AgeGroupSelect";
 import CoverImageField from "./ui/CoverImageField";
 import { useNavigate } from "react-router-dom";
 import { createImageQuiz } from "../api/imageQuizAdmin";
@@ -22,6 +23,11 @@ export default function ImageQuizCreate() {
 
     if (!slug.trim() || (!nameBn.trim() && !nameEn.trim())) {
       setError("Slug and a name in at least one language (Bangla or English) are required.");
+      return;
+    }
+
+    if (!ageGroup) {
+      setError("Choose an age group, so the test appears under the right ages on the site.");
       return;
     }
 
@@ -141,24 +147,7 @@ export default function ImageQuizCreate() {
             <label className="block text-xs font-bold tracking-widest text-[#4A4A4A] mb-2 uppercase">
               Age Group <span className="text-red-500">*</span>
             </label>
-            <select
-              value={ageGroup}
-              onChange={(e) => setAgeGroup(e.target.value)}
-              className="w-full bg-[#F9F6F0] border border-[#EFECE5] text-[#222222] px-4 py-3 outline-none focus:border-[#A38771] transition-colors rounded-sm cursor-pointer"
-            >
-              <option value="">বয়স গ্রুপ বেছে নিন</option>
-              <option value="5-8">৫–৮ বছর (Age 5–8)</option>
-              <option value="9-12">৯–১২ বছর (Age 9–12)</option>
-              <option value="11-12">১১–১২ বছর (Band A: Age 11–12)</option>
-              <option value="13-14">১৩–১৪ বছর (Band B: Age 13–14)</option>
-              <option value="13-17">১৩–১৭ বছর (Age 13–17)</option>
-              <option value="15-16">১৫–১৬ বছর (Band C: Age 15–16)</option>
-              <option value="17-18">১৭–১৮ বছর (Band D: Age 17–18)</option>
-              <option value="18-29">১৮–২৯ বছর (Age 18–29)</option>
-              <option value="19-24">১৯–২৪ বছর (Band E: Age 19–24)</option>
-              <option value="25+">২৫+ বছর (Band F: Age 25+ Adults)</option>
-              <option value="30+">৩০+ বছর (Age 30+)</option>
-            </select>
+            <AgeGroupSelect value={ageGroup} onChange={setAgeGroup} emptyLabel="বয়স গ্রুপ বেছে নিন" />
           </div>
           <div className="sm:col-span-2 md:col-span-full">
             <CoverImageField value={coverImage} onChange={setCoverImage} />

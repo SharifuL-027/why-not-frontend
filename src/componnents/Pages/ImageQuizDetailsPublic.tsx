@@ -6,8 +6,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { fetchImageQuizDetails } from "../api/imageQuizPublic";
 import { saveIntake, startCheckout } from "../api/payments";
 import AssessmentDetailsCard from "../AssessmentDetailsCard";
-import { bandPageByKey, intelligenceBanner, resolveIntelligenceBand } from "../../data/intelligenceBands";
+import { bandPageByKey, intelligenceCovers, resolveIntelligenceBand } from "../../data/intelligenceBands";
 import FieldError, { scrollToFirstError } from "../FieldError";
+import { CoverImage } from "./IntelligenceShared";
 import LanguageSwitch from "../LanguageSwitch";
 import { pick, t, useIqLang } from "./iqLang";
 
@@ -153,7 +154,7 @@ export default function ImageQuizDetailsPublic() {
   }
 
   const band = resolveIntelligenceBand(quiz);
-  const banner = intelligenceBanner(quiz);
+  const [banner, fallbackBanner] = intelligenceCovers(quiz);
   const title = pick(quiz.name, lang);
   const otherName = pick(quiz.name, lang === "bn" ? "en" : "bn");
   const free = t(lang, "বিনামূল্যে", "Free");
@@ -202,7 +203,8 @@ export default function ImageQuizDetailsPublic() {
               className="w-full max-w-3xl"
             >
               <AssessmentDetailsCard
-                coverImage={intelligenceBanner(quiz)}
+                coverImage={banner}
+                fallbackImage={fallbackBanner}
                 eyebrow={band ? `Intelligence Assessment · ${band.ageLabel}` : "Intelligence Assessment"}
                 title={title}
                 subtitle={otherName && otherName !== title ? otherName : undefined}
@@ -238,7 +240,9 @@ export default function ImageQuizDetailsPublic() {
               {/* Form Header */}
               <div className="flex items-center gap-5 bg-[#FAF7F2] border-b border-[#E8E4DC] px-6 sm:px-10 py-4">
                 {banner && (
-                  <img src={banner} alt="" className="hidden sm:block w-24 aspect-video object-cover rounded-md border border-[#E8E4DC]" />
+                  <div className="hidden sm:block w-24 aspect-video overflow-hidden rounded-md border border-[#E8E4DC]">
+                    <CoverImage sources={intelligenceCovers(quiz)} alt="" />
+                  </div>
                 )}
                 <div className="min-w-0">
                   <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A38771]">
