@@ -11,14 +11,29 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api
 
 const api = axios.create({ baseURL: API_BASE });
 
+/**
+ * Covers replaced by a file in public/covers. Keyed by the old stored URL, so
+ * a cover set later from the admin panel still wins.
+ */
+const REPLACED_COVERS: Record<string, string> = {
+  // PCS-BD (Parenting Capability Scale)
+  "https://res.cloudinary.com/dpwuivub7/image/upload/v1796459931/fc1df6ae-b837-48c1-b4ed-b71c9a62e4b2_t8tq2t.jpg":
+    "/covers/pcs-bd.jpg",
+};
+
+function withCover<T extends { coverImage?: string }>(inst: T): T {
+  const cover = inst?.coverImage && REPLACED_COVERS[inst.coverImage];
+  return cover ? { ...inst, coverImage: cover } : inst;
+}
+
 export async function fetchInstrumentList(): Promise<InstrumentListItem[]> {
   const res = await api.get("/instruments");
-  return res.data.instruments;
+  return res.data.instruments.map(withCover);
 }
 
 export async function fetchInstrumentDetails(slug: string): Promise<InstrumentDetails> {
   const res = await api.get(`/instruments/${slug}/details`);
-  return res.data.instrument;
+  return withCover(res.data.instrument);
 }
 
 /** With a payment proof, a paid test comes back unlocked (questions included). */
