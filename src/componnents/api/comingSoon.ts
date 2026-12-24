@@ -303,6 +303,10 @@ export const submitCustomResponse = (
 export const fetchCustomResult = (responseId: string) =>
   unwrap<CustomResult>(publicAxios.get(`/coming-soon/result/${encodeURIComponent(responseId)}`));
 
+/** Demo report: made-up answers scored with this scale's own rules and texts. Nothing is saved. */
+export const fetchCustomSample = (slug: string) =>
+  unwrap<CustomResult>(publicAxios.get(`/coming-soon/${encodeURIComponent(slug)}/sample`));
+
 /* ---------------- Admin ---------------- */
 
 export const fetchCustomAdminList = () => unwrap<CustomListRow[]>(adminAxios.get("/coming-soon/admin"));

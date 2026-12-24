@@ -4,6 +4,8 @@ import McrrReportPage from "../McrrReport/McrrReportPage";
 import { fetchResult } from "../api/instruments";
 import { SAMPLE_MCRR_DATA } from "../McrrReport/sampleData";
 import { McrrReportData } from "../McrrReport/types";
+import { coverDetails, mcrrReportData } from "../../data/realReports";
+import ReportNotice, { TOO_FEW_ANSWERS, loadErrorText } from "./ReportNotice";
 import ReportCover from "../ReportCover";
 
 export default function StandaloneMcrrReport() {
@@ -11,6 +13,9 @@ export default function StandaloneMcrrReport() {
   const [data, setData] = useState<McrrReportData | null>(null);
   const [loading, setLoading] = useState<boolean>(!!responseId);
   const [submittedDate, setSubmittedDate] = useState<string | undefined>();
+
+  const [personal, setPersonal] = useState<any>();
+  const [notice, setNotice] = useState<{ text: string; extra?: string | null } | null>(null);
 
   useEffect(() => {
     if (!responseId) {
@@ -20,54 +25,19 @@ export default function StandaloneMcrrReport() {
     }
 
     setLoading(true);
+    setNotice(null);
     fetchResult(responseId)
       .then((res) => {
-        if (res && res.result) {
-          const r = res.result;
-          const personal = res.response?.personalInfo;
-          const dateStr = res.response?.submittedAt
-            ? new Date(res.response.submittedAt).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })
-            : undefined;
-
-          setSubmittedDate(dateStr);
-
-          const adapted: McrrReportData = {
-            ...SAMPLE_MCRR_DATA,
-            ...r,
-            metadata: {
-              ...SAMPLE_MCRR_DATA.metadata,
-              referenceCode: `MC-${responseId.slice(-8).toUpperCase()}`,
-              dateCompleted: dateStr || SAMPLE_MCRR_DATA.metadata?.dateCompleted || "October 31, 2026",
-              participantName: personal?.name || SAMPLE_MCRR_DATA.metadata?.participantName,
-              participantEmail: personal?.email || SAMPLE_MCRR_DATA.metadata?.participantEmail,
-              ageBand: personal?.age || SAMPLE_MCRR_DATA.metadata?.ageBand || "25–29",
-              gender: personal?.gender || SAMPLE_MCRR_DATA.metadata?.gender,
-              formType: r.form || "M",
-            },
-            domainResults: {
-              ...SAMPLE_MCRR_DATA.domainResults,
-              ...(r.domainResults || {}),
-            },
-            total: r.total || SAMPLE_MCRR_DATA.total,
-            pri: r.pri || SAMPLE_MCRR_DATA.pri,
-            subIndicators:
-              r.subIndicators && r.subIndicators.length > 0
-                ? r.subIndicators
-                : SAMPLE_MCRR_DATA.subIndicators,
-          };
-          setData(adapted);
-        } else {
-          setData(SAMPLE_MCRR_DATA);
-        }
+        const dateStr = res.response?.submittedAt
+          ? new Date(res.response.submittedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+          : undefined;
+        setSubmittedDate(dateStr);
+        setPersonal(res.response?.personalInfo);
+        const report = mcrrReportData(res.result, responseId, res.response?.personalInfo, dateStr);
+        if (report) setData(report);
+        else setNotice({ text: TOO_FEW_ANSWERS, extra: res.result?.tier4Message_en });
       })
-      .catch(() => {
-        // Fallback to sample data for smooth preview
-        setData(SAMPLE_MCRR_DATA);
-      })
+      .catch((err) => setNotice({ text: loadErrorText(err) }))
       .finally(() => setLoading(false));
   }, [responseId]);
 
@@ -85,8 +55,10 @@ export default function StandaloneMcrrReport() {
     );
   }
 
+  if (notice || !data) return <ReportNotice text={notice?.text || loadErrorText(null)} extra={notice?.extra} />;
+
   return (
-    <ReportCover reportType="mcrr" name={data?.metadata?.participantName} date={submittedDate || data?.metadata?.dateCompleted} reportId={data?.metadata?.referenceCode}>
+    <ReportCover {...coverDetails(personal)} isSample={!responseId} reportType="mcrr" name={data?.metadata?.participantName} date={submittedDate || data?.metadata?.dateCompleted} reportId={data?.metadata?.referenceCode}>
       <div className="w-full min-h-screen bg-[#F4F3EF]">
       {/* Top breadcrumb navigation for standalone exploration */}
       <div className="max-w-5xl mx-auto pt-4 px-4 sm:px-6 flex justify-between items-center text-xs print:hidden">
@@ -102,7 +74,7 @@ export default function StandaloneMcrrReport() {
       </div>
 
       <McrrReportPage
-        initialData={data || SAMPLE_MCRR_DATA}
+        initialData={data}
         responseId={responseId}
         submittedDate={submittedDate}
         defaultLang="en"

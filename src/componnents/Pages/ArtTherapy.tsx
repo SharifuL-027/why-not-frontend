@@ -9,34 +9,37 @@ import { Link } from "react-router-dom";
    Or swap any value for a Cloudinary link. An empty "" is skipped automatically.
    ========================================================= */
 const IMG = {
-  retreatPoster: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918418/01_event-poster_p1aipt.jpg",       // 01_event-poster.jpg
-  natureMandala: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918417/02_nature-mandala_v5rsbk.jpg",       // 02_nature-mandala.jpg
-  shells: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918417/03_shells-for-grounding_pjowra.jpg",              // 03_shells-for-grounding.jpg
-  workshopPoster: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918864/01_workshop-poster_wjzwpb.jpg",      // Colors of Inner Peace poster
-  studioSetup: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918946/01_studio-setup_g8k6ab.jpg",         // 01_studio-setup.jpg
-  artMaterials: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918947/02_art-materials_tbxa2z.jpg",        // 02_art-materials.jpg
-  roomReady: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918945/03_room-ready_cqjsxd.jpg",           // 03_room-ready.jpg
-  shellDrawing: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918890/04_shell-grounding-drawing_gwu8wn.jpg",        // 04_shell-grounding-drawing.jpg
-  scribbleRelease: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918892/05_scribble-release_wudgcf.jpg",     // 05_scribble-release.jpg
-  participants: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918949/06_participants-at-work_faces-blurred_tovddp.jpg",        // 06_participants-at-work_faces-blurred.jpg
-  closingMoment: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792918948/07_closing-moment_participant-blurred_bm9ymf.jpg",       // 07_closing-moment_participant-blurred.jpg
-  familyTree: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919157/01_family-hands-on-tree_faces-blurred_evvbck.jpg",          // 01_family-hands-on-tree_faces-blurred.jpg
-  treeDetail: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919158/02_tree-detail_gff8no.jpg",          // 02_tree-detail.jpg
-  childrenRoksana: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919204/01_roksana-with-children_faces-blurred_bqtxo7.jpg",     // 01_roksana-with-children_faces-blurred.jpg
-  clayHands: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919203/02_clay-tree-hands_yk6s9v.jpg",           // 02_clay-tree-hands.jpg
-  clayTogether: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919205/03_working-together_faces-blurred_akutkd.jpg",        // 03_working-together_faces-blurred.jpg
-  clayFinish: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919202/04_finishing-the-tree_faces-blurred_yajueb.jpg",          // 04_finishing-the-tree_faces-blurred.jpg
-  onlineBodyMap: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919616/01_body-emotion-map-example_a5bt0z.jpg",       // 01_body-emotion-map-example.jpg
-  neurographic: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919771/01_neurographic-lines_lny4e6.jpg",        // 01_neurographic-lines.jpg
-  scribbleCircles: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919772/02_neurographic-in-progress_hr9hie.jpg",     // 04_scribble-with-circles.jpg
-  mandalaPen: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919773/03_neurographic-on-the-floor_tofbwb.jpg",          // 05_mandala-pen.jpg
-  heartMap: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919766/06_heart-map_og7ang.jpg",            // 06_heart-map.jpg
-  bodyMap: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792919768/07_body-emotion-map_hqsvu6.jpg",             // 07_body-emotion-map.jpg
-  portraitBlack: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792920006/01_portrait-black-saree_nnfmuw.jpg",       // 01_portrait-black-saree.jpg
-  portraitWhite: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792920003/04_portrait-monochrome_oooypz.jpg",       // 02_portrait-white-saree.jpg
+  retreatPoster: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918418/01_event-poster_p1aipt.jpg",       // 01_event-poster.jpg
+  natureMandala: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918417/02_nature-mandala_v5rsbk.jpg",       // 02_nature-mandala.jpg
+  shells: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918417/03_shells-for-grounding_pjowra.jpg",              // 03_shells-for-grounding.jpg
+  workshopPoster: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918864/01_workshop-poster_wjzwpb.jpg",      // Colors of Inner Peace poster
+  studioSetup: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918946/01_studio-setup_g8k6ab.jpg",         // 01_studio-setup.jpg
+  artMaterials: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918947/02_art-materials_tbxa2z.jpg",        // 02_art-materials.jpg
+  roomReady: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918945/03_room-ready_cqjsxd.jpg",           // 03_room-ready.jpg
+  shellDrawing: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918890/04_shell-grounding-drawing_gwu8wn.jpg",        // 04_shell-grounding-drawing.jpg
+  scribbleRelease: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918892/05_scribble-release_wudgcf.jpg",     // 05_scribble-release.jpg
+  participants: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918949/06_participants-at-work_faces-blurred_tovddp.jpg",        // 06_participants-at-work_faces-blurred.jpg
+  closingMoment: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792918948/07_closing-moment_participant-blurred_bm9ymf.jpg",       // 07_closing-moment_participant-blurred.jpg
+  familyTree: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919157/01_family-hands-on-tree_faces-blurred_evvbck.jpg",          // 01_family-hands-on-tree_faces-blurred.jpg
+  treeDetail: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919158/02_tree-detail_gff8no.jpg",          // 02_tree-detail.jpg
+  childrenRoksana: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919204/01_roksana-with-children_faces-blurred_bqtxo7.jpg",     // 01_roksana-with-children_faces-blurred.jpg
+  clayHands: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919203/02_clay-tree-hands_yk6s9v.jpg",           // 02_clay-tree-hands.jpg
+  clayTogether: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919205/03_working-together_faces-blurred_akutkd.jpg",        // 03_working-together_faces-blurred.jpg
+  clayFinish: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919202/04_finishing-the-tree_faces-blurred_yajueb.jpg",          // 04_finishing-the-tree_faces-blurred.jpg
+  onlineBodyMap: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919616/01_body-emotion-map-example_a5bt0z.jpg",       // 01_body-emotion-map-example.jpg
+  neurographic: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919771/01_neurographic-lines_lny4e6.jpg",        // 01_neurographic-lines.jpg
+  scribbleCircles: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919772/02_neurographic-in-progress_hr9hie.jpg",     // 04_scribble-with-circles.jpg
+  mandalaPen: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919773/03_neurographic-on-the-floor_tofbwb.jpg",          // 05_mandala-pen.jpg
+  heartMap: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919766/06_heart-map_og7ang.jpg",            // 06_heart-map.jpg
+  bodyMap: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792919768/07_body-emotion-map_hqsvu6.jpg",             // 07_body-emotion-map.jpg
+  portraitBlack: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792920006/01_portrait-black-saree_nnfmuw.jpg",       // 01_portrait-black-saree.jpg
+  portraitWhite: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792920003/04_portrait-monochrome_oooypz.jpg",       // 02_portrait-white-saree.jpg
   portraitBlue: "",        // 03_portrait-blue-saree.jpg
-  artistAtWork: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792920004/05_artist-at-work_rcdf25.jpg",        // 05_artist-at-work.jpg
+  artistAtWork: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792920004/05_artist-at-work_rcdf25.jpg",        // 05_artist-at-work.jpg
 };
+
+/** Still frame of a Cloudinary video, so the video itself loads only when played. */
+const videoPoster = (url: string) => url.replace("/video/upload/", "/video/upload/so_1,q_auto,w_960,c_limit/").replace(/\.mp4$/, ".jpg");
 
 const VIDEO = {
   mandala: "https://res.cloudinary.com/kpuio2i4/video/upload/v1792920967/mandala-drawing-process_ttj1hk.mp4",             // mandala-drawing-process.mp4 (1 min 46 s)
@@ -572,7 +575,7 @@ export default function ArtTherapy() {
           className="w-full md:w-2/5 aspect-[3/4] bg-[#EFECE5] overflow-hidden border border-[#A38771]/30 rounded-sm"
         >
           <img 
-            src="https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752894/roksana_2_peisij.jpg" 
+            src="https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752894/roksana_2_peisij.jpg" 
             alt="Roksana Sultana" 
             className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
           />
@@ -876,13 +879,13 @@ export default function ArtTherapy() {
             <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 items-start mt-12">
               {VIDEO.mandala && (
                 <figure>
-                  <video src={VIDEO.mandala} controls preload="metadata" className="w-full max-h-[320px] object-contain block rounded-sm bg-black" />
+                  <video src={VIDEO.mandala} poster={videoPoster(VIDEO.mandala)} controls preload="none" className="w-full max-h-[320px] object-contain block rounded-sm bg-black" />
                   <figcaption className="text-xs text-[#4A4A4A] mt-2">Mandala drawing process (1 min 46 s)</figcaption>
                 </figure>
               )}
               {VIDEO.neurographic && (
                 <figure>
-                  <video src={VIDEO.neurographic} controls preload="metadata" className="w-full max-h-[320px] object-contain block rounded-sm bg-black" />
+                  <video src={VIDEO.neurographic} poster={videoPoster(VIDEO.neurographic)} controls preload="none" className="w-full max-h-[320px] object-contain block rounded-sm bg-black" />
                   <figcaption className="text-xs text-[#4A4A4A] mt-2">Neurographic colouring process (28 s)</figcaption>
                 </figure>
               )}

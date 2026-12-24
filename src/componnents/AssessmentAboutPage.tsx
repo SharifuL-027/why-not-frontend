@@ -13,7 +13,7 @@ export interface AssessmentAboutPageProps {
 }
 
 const BRAND_LOGO_URL =
-  "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png";
+  "https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_400,c_limit/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png";
 
 export const AssessmentAboutPage: React.FC<AssessmentAboutPageProps> = ({
   scaleKey = "cfi",

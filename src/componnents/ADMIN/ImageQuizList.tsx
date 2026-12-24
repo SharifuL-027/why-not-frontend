@@ -1,3 +1,4 @@
+import { cldImage } from "../cloudinary";
 import { useEffect, useState } from "react";
 import { Pagination, useClientPage } from "./ui/AdminUI";
 import AgeGroupSelect from "./ui/AgeGroupSelect";
@@ -293,7 +294,7 @@ export function CoverThumb({ src, onEdit }: { src?: string; onEdit: () => void }
   return (
     <button type="button" onClick={onEdit} className="group relative block w-24 aspect-video rounded-sm overflow-hidden border border-[#EFECE5] bg-[#F9F6F0]" title="Change cover image">
       {src && !broken ? (
-        <img src={src} alt="" className="w-full h-full object-cover" onError={() => setBroken(true)} />
+        <img src={cldImage(src, 400)} loading="lazy" alt="" className="w-full h-full object-cover" onError={() => setBroken(true)} />
       ) : (
         <span className="absolute inset-0 flex items-center justify-center text-[10px] text-[#A0A0A0]">{src ? "Broken" : "No image"}</span>
       )}

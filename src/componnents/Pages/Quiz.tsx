@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { QuizInstrument } from "../types/instrument";
+import { clearDraft, readDraft, saveDraft } from "../api/draft";
 import { fetchQuizConfig, submitAnswers } from "../api/instruments";
 import { CheckoutTerms, PolicyCheckbox, PolicyLink, ResearchConsentLabel, TestConsentLabel, TestDataNotice } from "../Legal/PolicyNotices";
 import { CONSENT_STATEMENT_VERSION, isResearchEligible } from "../../config/legal";
@@ -214,6 +215,7 @@ export default function Quiz() {
   // MCRRS-BD specific care module state
   const [careAnswers, setCareAnswers] = useState<Record<string, string>>({});
   const [careDone, setCareDone] = useState(false);
+  const submitted = useRef(false);
 
   useEffect(() => {
     if (!slug) return;
@@ -237,9 +239,28 @@ export default function Quiz() {
       } else if (proof) {
         clearProof("test", slug); // used or not valid any more
       }
+      // Page refreshed in the middle of the test: continue where the person stopped
+      const draft = inst.locked ? null : readDraft<any>("test", slug);
+      if (draft) {
+        setParticipantInfo((p) => ({ ...p, ...draft.participantInfo }));
+        setConsentChecked(!!draft.consentChecked);
+        setResearchConsent(!!draft.researchConsent);
+        setPaymentAcknowledged(true);
+        setAnswers(draft.answers || {});
+        setCareAnswers(draft.careAnswers || {});
+        setCareDone(!!draft.careDone);
+        setCursor(Math.min(draft.cursor || 0, Math.max(0, normalizeQuestions(inst).length - 1)));
+        if (draft.lang) setLang(draft.lang);
+        setHasStarted(true);
+      }
       setLoading(false);
     });
   }, [slug]);
+
+  useEffect(() => {
+    if (!slug || loading || !hasStarted || submitted.current) return;
+    saveDraft("test", slug, { participantInfo, consentChecked, researchConsent, answers, careAnswers, careDone, cursor, lang });
+  }, [slug, loading, hasStarted, participantInfo, consentChecked, researchConsent, answers, careAnswers, careDone, cursor, lang]);
 
   const testName =
     lang === "en"
@@ -506,6 +527,8 @@ export default function Quiz() {
         payloadPersonalInfo,
         { researchConsent: researchEligible && researchConsent, payment: paymentProof }
       );
+      submitted.current = true;
+      clearDraft("test", slug!);
       if (paymentProof) {
         clearProof("test", slug!);
         clearIntake("test", slug!);

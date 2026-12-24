@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { coverDetails } from "../../data/realReports";
 import { fetchResult } from "../api/instruments";
 import CfiBdReportPage from "./CfiBdReportPage";
 import { sampleCfiBdReportData } from "./sampleData";
@@ -160,6 +161,7 @@ export default function CfiBdStandalone() {
   const { responseId } = useParams<{ responseId?: string }>();
   const [data, setData] = useState<CfiBdReportData | null>(responseId ? null : sampleCfiBdReportData);
   const [error, setError] = useState("");
+  const [personal, setPersonal] = useState<any>();
 
   useEffect(() => {
     setData(responseId ? null : sampleCfiBdReportData);
@@ -169,11 +171,12 @@ export default function CfiBdStandalone() {
       const instrumentSlug = res.response?.instrumentSlug ?? res.instrumentSlug;
       if (instrumentSlug !== "cfi-bd") throw new Error("This response does not belong to CFI-BD.");
       if (!res.result) throw new Error("CFI-BD result is unavailable.");
+      setPersonal(res.response?.personalInfo);
       setData(normalizeResult(res.result, res.response, responseId));
     }).catch((err) => setError(err instanceof Error ? err.message : "Unable to load the CFI-BD report."));
   }, [responseId]);
 
   if (error) return <div className="flex min-h-screen items-center justify-center bg-stone-100 p-6"><div className="rounded-xl bg-white p-5 sm:p-8 text-center shadow"><h1 className="text-xl font-bold text-red-800">CFI BD report unavailable</h1><p className="mt-2 text-sm text-stone-600">{error}</p><Link className="mt-5 inline-block text-sm font-bold text-amber-700" to="/tests">Return to assessments</Link></div></div>;
   if (!data) return <div className="flex min-h-screen items-center justify-center bg-stone-100 text-sm text-stone-600">Generating CFI BD report…</div>;
-  return <ReportCover reportType="cfi" name={data.participantName} date={data.date} reportId={data.reportNumber}><div><div className="mx-auto flex max-w-[210mm] justify-between px-4 py-3 text-xs print:hidden"><Link to="/tests" className="font-bold text-stone-500">← Return to assessments</Link><span className="font-mono text-stone-400">Standalone Engine: CFI BD</span></div><CfiBdReportPage data={data} /></div></ReportCover>;
+  return <ReportCover {...coverDetails(personal)} isSample={!responseId} reportType="cfi" name={data.participantName} date={data.date} reportId={data.reportNumber}><div><div className="mx-auto flex max-w-[210mm] justify-between px-4 py-3 text-xs print:hidden"><Link to="/tests" className="font-bold text-stone-500">← Return to assessments</Link><span className="font-mono text-stone-400">Standalone Engine: CFI BD</span></div><CfiBdReportPage data={data} /></div></ReportCover>;
 }

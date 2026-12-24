@@ -1,57 +1,69 @@
-import { Routes, Route, Outlet, Navigate } from "react-router-dom";
+import { Suspense, lazy } from "react";
+import { Routes, Route, Outlet, Navigate, useParams } from "react-router-dom";
+import ErrorBoundary from "../componnents/ErrorBoundary";
+import PageLoader from "../componnents/PageLoader";
 import Hero from "../componnents/Main/Hero";
 import HowItWorks from "../componnents/Main/HowItworks";
 import WhyItMatters from "../componnents/Main/WhyItMatters";
 import WhatYouGet from "../componnents/Main/WhatYouGet";
 import FAQ from "../componnents/Main/FAQ";
-import InstrumentList from "../componnents/Pages/Instrumentlist";
-import InstrumentDetailsPage from "../componnents/Pages/Instrumentdetailspage";
-import Result from "../componnents/Pages/Result";
-import Quiz from "../componnents/Pages/Quiz";
-import AuthPage from "../componnents/Auth/AuthPage";
-import AdminHome from "../componnents/ADMIN/AdminHome";
-import AdminDashboard from "../componnents/ADMIN/AdminDashboard";
 import Navbar from "../componnents/navbar/Navbar";
 import Footer from "../componnents/Main/Footer";
-import AmBatteryList from "../componnents/ADMIN/AmBattery/Ambatterylist";
-import AmBatteryCreate from "../componnents/ADMIN/AmBattery/Ambatterycreate";
-import AmItemManager from "../componnents/ADMIN/AmBattery/Amitemmanager";
-import AmBatteryQuiz from "../componnents/Pages/AmBatteryQuiz";
-import AmBatteryResult from "../componnents/Pages/Ambatteryresult";
-import AmBatteryListPublic from "../componnents/Pages/Ambatterylistpublic";
-import AmBatteryDetailsPublic from "../componnents/Pages/AmBatteryDetailsPublic";
-import ImageQuizList from "../componnents/ADMIN/ImageQuizList";
-import ImageQuizCreate from "../componnents/ADMIN/ImageQuizCreate";
-import ImageQuizItemManager from "../componnents/ADMIN/ImageQuizItemManager";
-import ImageQuizListPublic from "../componnents/Pages/ImageQuizListPublic";
-import ImageQuizBandPublic from "../componnents/Pages/ImageQuizBandPublic";
-import PaymentComplete from "../componnents/Pages/PaymentComplete";
-import Sales from "../componnents/ADMIN/Sales";
-import ImageQuizDetailsPublic from "../componnents/Pages/ImageQuizDetailsPublic";
-import ImageQuizTake from "../componnents/Pages/ImageQuizTake";
-import ImageQuizResult from "../componnents/Pages/ImageQuizResult";
-import OnlineCounselling from "../componnents/Pages/OnlineCounselling";
-import YoungGeneration from "../componnents/Pages/YoungGenaration";
-import PsychologicalAwareness from "../componnents/Pages/PsychologicalAwareness";
-import AboutUs from "../componnents/Pages/AboutUs";
-import ArtTherapy from "../componnents/Pages/ArtTherapy";
 import OpeningPost from "../componnents/Main/OpeningPost";
 import ScrollToTop from "../componnents/ScrollToTop";
-import StandaloneMcrrReport from "../componnents/Pages/StandaloneMcrrReport";
-import StandaloneRrsReport from "../componnents/Pages/StandaloneRrsReport";
-import StandaloneMhsReport from "../componnents/Pages/StandaloneMhsReport";
-import CfiBdStandalone from "../componnents/CfiBdReport/CfiBdStandalone";
-import TermsOfService from "../componnents/Legal/TermsOfService";
-import PrivacyPolicy from "../componnents/Legal/PrivacyPolicy";
-import RefundPolicy from "../componnents/Legal/RefundPolicy";
-import SelectionSubmissions from "../componnents/ADMIN/SelectionSubmissions";
-import IntelligenceSubmissions from "../componnents/ADMIN/IntelligenceSubmissions";
-import Bookings from "../componnents/ADMIN/Bookings";
-import ComingSoonList from "../componnents/ADMIN/ComingSoon/ComingSoonList";
-import ComingSoonEditor from "../componnents/ADMIN/ComingSoon/ComingSoonEditor";
-import CustomAssessmentDetails from "../componnents/CustomAssessment/CustomAssessmentDetails";
-import CustomAssessmentQuiz from "../componnents/CustomAssessment/CustomAssessmentQuiz";
-import CustomAssessmentResult from "../componnents/CustomAssessment/CustomAssessmentResult";
+
+// Each page is downloaded when it is first opened; the home page is in the main file.
+const InstrumentList = lazy(() => import("../componnents/Pages/Instrumentlist"));
+const InstrumentDetailsPage = lazy(() => import("../componnents/Pages/Instrumentdetailspage"));
+const Result = lazy(() => import("../componnents/Pages/Result"));
+const Quiz = lazy(() => import("../componnents/Pages/Quiz"));
+const AuthPage = lazy(() => import("../componnents/Auth/AuthPage"));
+const AdminHome = lazy(() => import("../componnents/ADMIN/AdminHome"));
+const AdminDashboard = lazy(() => import("../componnents/ADMIN/AdminDashboard"));
+const AmBatteryList = lazy(() => import("../componnents/ADMIN/AmBattery/Ambatterylist"));
+const AmBatteryCreate = lazy(() => import("../componnents/ADMIN/AmBattery/Ambatterycreate"));
+const AmItemManager = lazy(() => import("../componnents/ADMIN/AmBattery/Amitemmanager"));
+const AmBatteryQuiz = lazy(() => import("../componnents/Pages/AmBatteryQuiz"));
+const AmBatteryResult = lazy(() => import("../componnents/Pages/Ambatteryresult"));
+const AmBatteryListPublic = lazy(() => import("../componnents/Pages/Ambatterylistpublic"));
+const AmBatteryDetailsPublic = lazy(() => import("../componnents/Pages/AmBatteryDetailsPublic"));
+const ImageQuizList = lazy(() => import("../componnents/ADMIN/ImageQuizList"));
+const ImageQuizCreate = lazy(() => import("../componnents/ADMIN/ImageQuizCreate"));
+const ImageQuizItemManager = lazy(() => import("../componnents/ADMIN/ImageQuizItemManager"));
+const ImageQuizListPublic = lazy(() => import("../componnents/Pages/ImageQuizListPublic"));
+const SampleReport = lazy(() => import("../componnents/Pages/SampleReport"));
+const TestFees = lazy(() => import("../componnents/ADMIN/TestFees"));
+const PaymentComplete = lazy(() => import("../componnents/Pages/PaymentComplete"));
+const Sales = lazy(() => import("../componnents/ADMIN/Sales"));
+const ImageQuizDetailsPublic = lazy(() => import("../componnents/Pages/ImageQuizDetailsPublic"));
+const ImageQuizTake = lazy(() => import("../componnents/Pages/ImageQuizTake"));
+const ImageQuizResult = lazy(() => import("../componnents/Pages/ImageQuizResult"));
+const OnlineCounselling = lazy(() => import("../componnents/Pages/OnlineCounselling"));
+const YoungGeneration = lazy(() => import("../componnents/Pages/YoungGenaration"));
+const PsychologicalAwareness = lazy(() => import("../componnents/Pages/PsychologicalAwareness"));
+const AboutUs = lazy(() => import("../componnents/Pages/AboutUs"));
+const ArtTherapy = lazy(() => import("../componnents/Pages/ArtTherapy"));
+const StandaloneMcrrReport = lazy(() => import("../componnents/Pages/StandaloneMcrrReport"));
+const StandaloneRrsReport = lazy(() => import("../componnents/Pages/StandaloneRrsReport"));
+const StandaloneMhsReport = lazy(() => import("../componnents/Pages/StandaloneMhsReport"));
+const CfiBdStandalone = lazy(() => import("../componnents/CfiBdReport/CfiBdStandalone"));
+const TermsOfService = lazy(() => import("../componnents/Legal/TermsOfService"));
+const PrivacyPolicy = lazy(() => import("../componnents/Legal/PrivacyPolicy"));
+const RefundPolicy = lazy(() => import("../componnents/Legal/RefundPolicy"));
+const SelectionSubmissions = lazy(() => import("../componnents/ADMIN/SelectionSubmissions"));
+const IntelligenceSubmissions = lazy(() => import("../componnents/ADMIN/IntelligenceSubmissions"));
+const Bookings = lazy(() => import("../componnents/ADMIN/Bookings"));
+const ComingSoonList = lazy(() => import("../componnents/ADMIN/ComingSoon/ComingSoonList"));
+const ComingSoonEditor = lazy(() => import("../componnents/ADMIN/ComingSoon/ComingSoonEditor"));
+const CustomAssessmentDetails = lazy(() => import("../componnents/CustomAssessment/CustomAssessmentDetails"));
+const CustomAssessmentQuiz = lazy(() => import("../componnents/CustomAssessment/CustomAssessmentQuiz"));
+const CustomAssessmentResult = lazy(() => import("../componnents/CustomAssessment/CustomAssessmentResult"));
+const NotFound = lazy(() => import("../componnents/Pages/NotFound"));
+
+const OldAgeGroupRedirect = () => {
+  const { band = "" } = useParams();
+  return <Navigate to={`/image-quiz?age=${encodeURIComponent(band.replace(/-plus$/, "+"))}`} replace />;
+};
 
 const MainLayout = () => {
   return (
@@ -67,7 +79,11 @@ const MainLayout = () => {
         <ScrollToTop/>
         
         <main className="flex-1 w-full min-h-screen relative">
-          <Outlet />
+          <ErrorBoundary>
+            <Suspense fallback={<PageLoader />}>
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
         </main>
 
         <div className="print:hidden">
@@ -81,6 +97,8 @@ const MainLayout = () => {
 
 const AllRoutes = () => {
   return (
+    <ErrorBoundary>
+    <Suspense fallback={<PageLoader />}>
     <Routes>
       <Route element={<MainLayout />}>
         <Route
@@ -124,7 +142,9 @@ const AllRoutes = () => {
         <Route path="/selection/:slug" element={<AmBatteryDetailsPublic />} />
         <Route path="/selection/:slug/quiz" element={<AmBatteryQuiz />} />
         <Route path="/image-quiz" element={<ImageQuizListPublic />} />
-        <Route path="/image-quiz/age/:band" element={<ImageQuizBandPublic />} />
+        {/* Old age-group pages: now a filter on the list */}
+        <Route path="/image-quiz/age/:band" element={<OldAgeGroupRedirect />} />
+        <Route path="/sample-report/:type/:slug" element={<SampleReport />} />
         <Route path="/payment/complete" element={<PaymentComplete />} />
         <Route path="/image-quiz/:slug" element={<ImageQuizDetailsPublic />} />
         <Route path="/image-quiz/:slug/quiz" element={<ImageQuizTake />} />
@@ -148,6 +168,7 @@ const AllRoutes = () => {
         {/* Dedicated Standalone MHS-BD Reporting Routes */}
         <Route path="/mhs-report" element={<StandaloneMhsReport />} />
         <Route path="/mhs-report/:responseId" element={<StandaloneMhsReport />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
 
       {/* Completely Isolated Fullscreen MCRR-BD Report Routes */}
@@ -170,6 +191,7 @@ const AllRoutes = () => {
       <Route path="dashboard/admin/why-not-you" element={<AdminHome />}>
         <Route index element={<AdminDashboard />} />
         <Route path="sales" element={<Sales />} />
+        <Route path="fees" element={<TestFees />} />
         <Route path="bookings" element={<Bookings />} />
         <Route path="selection-submissions" element={<SelectionSubmissions />} />
         <Route path="intelligence-submissions" element={<IntelligenceSubmissions />} />
@@ -189,8 +211,9 @@ const AllRoutes = () => {
 
       {/* Sakib end */}
 
-      {/* <Route path="*" element={<NotFound />} /> */}
     </Routes>
+    </Suspense>
+    </ErrorBoundary>
   );
 };
 

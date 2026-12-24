@@ -1,4 +1,6 @@
+import { cldImage } from "./cloudinary";
 import { useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 
 /**
  * Shared details card for every assessment type
@@ -28,6 +30,9 @@ interface Props {
   feeText: string;
   buttonText: string;
   onStart: () => void;
+  /** Opens the demo report; no button when left out. */
+  sampleTo?: string;
+  sampleText?: string;
   backLabel: string;
   onBack: () => void;
   layout?: "stacked" | "split";
@@ -54,6 +59,8 @@ export default function AssessmentDetailsCard({
   feeText,
   buttonText,
   onStart,
+  sampleTo,
+  sampleText = "স্যাম্পল রিপোর্ট · Sample report",
   backLabel,
   onBack,
   layout = "stacked",
@@ -72,7 +79,7 @@ export default function AssessmentDetailsCard({
       {imgSrc ? (
         <img
           key={imgSrc}
-          src={imgSrc}
+          src={cldImage(imgSrc, 1200)}
           alt={title}
           onError={() => setFailed((f) => [...f, imgSrc])}
           className="absolute inset-0 w-full h-full object-cover object-center"
@@ -137,7 +144,7 @@ export default function AssessmentDetailsCard({
   );
 
   const action = (
-    <div className="pt-6 border-t border-[#EAEFF0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="pt-6 border-t border-[#EAEFF0] flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4">
       <div>
         <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7A8691]">{feeLabel}</p>
         <p className="mt-0.5 text-3xl font-serif text-[#2C3338] font-bold">{feeText}</p>
@@ -152,6 +159,14 @@ export default function AssessmentDetailsCard({
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
         </svg>
       </button>
+      {sampleTo && (
+        <Link
+          to={sampleTo}
+          className="w-full border border-[#A38771] text-[#7A5F4A] hover:bg-[#FAF7F2] hover:text-[#2C3338] text-sm font-bold py-3 px-5 rounded-md text-center transition-colors duration-300"
+        >
+          {sampleText}
+        </Link>
+      )}
     </div>
   );
 

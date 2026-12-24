@@ -1,3 +1,4 @@
+import { cldImage } from "../../cloudinary";
 import { useEffect, useState } from "react";
 import { Pagination, useClientPage } from "../ui/AdminUI";
 import { Link } from "react-router-dom";
@@ -86,7 +87,7 @@ export default function ComingSoonList() {
                 <tr key={r._id} className="hover:bg-[#F9F6F0]/50 transition-colors">
                   <td className="px-6 py-3">
                     {r.coverImage ? (
-                      <img src={r.coverImage} alt="" className="w-20 h-[60px] object-cover rounded-sm border border-[#EFECE5]" />
+                      <img src={cldImage(r.coverImage, 400)} loading="lazy" alt="" className="w-20 h-[60px] object-cover rounded-sm border border-[#EFECE5]" />
                     ) : (
                       <div className="w-20 h-[60px] rounded-sm border border-dashed border-[#D9D2C5] text-[10px] text-[#A09A90] flex items-center justify-center">
                         No cover

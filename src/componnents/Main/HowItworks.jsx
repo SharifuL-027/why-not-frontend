@@ -96,15 +96,6 @@ const HowItWorks = () => {
       {/* =========================================
           BACKGROUND IMAGE & DUAL GLOW (Light Theme)
           ========================================= */}
-      <div 
-        className="absolute inset-0 z-0 opacity-30"
-        style={{
-          backgroundImage: "url('/watermarked_img_2708617221946330444.jpg')", 
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed', 
-        }}
-      />
       {/* Light overlay to wash out the background image into Morning Ivory */}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#FAF7F2] via-[#FAF7F2]/85 to-[#FAF7F2]" />
       
@@ -196,4 +187,4 @@ const HowItWorks = () => {
   );
 };
 
-export default HowItWorks;
+export default HowItWorks;

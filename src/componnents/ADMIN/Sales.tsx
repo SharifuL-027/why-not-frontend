@@ -381,6 +381,7 @@ export default function Sales() {
                       <td className={td}>{r.cardType || "—"}</td>
                       <td className={td}>
                         <Badge tone={tone}>{label}</Badge>
+                        {r.riskLevel === "1" && <span className="ml-1.5"><Badge tone="amber">Risky: verify</Badge></span>}
                       </td>
                       <td className={td}>
                         {r.status !== "paid" ? "—" : r.usedAt ? <Badge tone="blue">Taken</Badge> : <Badge tone="amber">Not yet</Badge>}

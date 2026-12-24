@@ -75,12 +75,12 @@ const Sidebar = () => {
     {
       label: "Manage",
       items: [
+        { title: "Test fees", path: `${BASE}/fees`, icon: "sales" },
         { title: "Selection batteries", path: `${BASE}/am-battery`, icon: "battery", end: true },
         { title: "New battery", path: `${BASE}/am-battery/create`, icon: "plus" },
         { title: "Intelligence tests", path: `${BASE}/image-quiz`, icon: "image" },
         { title: "Custom assessments", path: `${BASE}/coming-soon`, icon: "clock", end: true },
         { title: "Add assessment", path: `${BASE}/coming-soon/create`, icon: "plus" },
-        { title: "All users", path: `${BASE}/all-users`, icon: "users" },
       ],
     },
   ];

@@ -1,0 +1,232 @@
+{
+  "fadss": {
+    "scoringType": "sum_and_band",
+    "constructResults": {
+      "F": {
+        "name_bn": "হতাশা",
+        "name_en": "Frustration",
+        "score": 7,
+        "maxScore": 18,
+        "band": {
+          "rank": 1,
+          "label_bn": "হালকা",
+          "label_en": "Mild",
+          "scoreMin": 5,
+          "scoreMax": 8
+        },
+        "interpretation": {
+          "bn": "হালকা হতাশা — মাঝে মধ্যে মনে হচ্ছে চেষ্টার ফল মিলছে না বা কাজ আটকে যাচ্ছে।",
+          "actions_bn": [
+            "বড় কাজকে ছোট ধাপে ভাগ করে একেকটি সম্পন্ন করুন।",
+            "যা নিয়ন্ত্রণে নেই তা থেকে মনোযোগ সরিয়ে নিয়ন্ত্রণযোগ্য অংশে দিন।",
+            "বিরক্তি জমতে থাকলে কারো সাথে খোলাখুলি কথা বলুন।"
+          ],
+          "en": "Mild frustration — occasional feelings that efforts are unrewarded or tasks are delayed.",
+          "actions_en": [
+            "Break large goals down into manageable steps.",
+            "Focus effort on factors within your direct control.",
+            "Discuss bottlenecks openly with peers or mentors."
+          ]
+        }
+      },
+      "A": {
+        "name_bn": "উদ্বেগ",
+        "name_en": "Anxiety",
+        "score": 9,
+        "maxScore": 18,
+        "band": {
+          "rank": 2,
+          "label_bn": "মাঝারি",
+          "label_en": "Moderate",
+          "scoreMin": 9,
+          "scoreMax": 12
+        },
+        "interpretation": {
+          "bn": "মাঝারি উদ্বেগ — দুশ্চিন্তা ও শারীরিক উপসর্গ দৈনন্দিন কাজে প্রভাব ফেলছে।",
+          "actions_bn": [
+            "CBT-ভিত্তিক উদ্বেগ ব্যবস্থাপনা কৌশল শিখতে একজন মনোবিজ্ঞানীর সাথে পরামর্শ করুন।",
+            "ঘুম ও রুটিন নিয়মিত রাখুন।"
+          ],
+          "en": "Moderate anxiety — persistent worry and physical signs are interfering with work or peace of mind.",
+          "actions_en": [
+            "Consider CBT-based anxiety coping techniques with a psychologist.",
+            "Maintain structured sleep and eating routines."
+          ]
+        }
+      },
+      "D": {
+        "name_bn": "বিষণ্ণতা",
+        "name_en": "Depression",
+        "score": 3,
+        "maxScore": 18,
+        "band": {
+          "rank": 0,
+          "label_bn": "স্বাভাবিক",
+          "label_en": "Normal",
+          "scoreMin": 0,
+          "scoreMax": 4
+        },
+        "interpretation": {
+          "bn": "বিষণ্ণতার মাত্রা স্বাভাবিক।",
+          "actions_bn": [
+            "নিয়মিত রুটিন, ঘুম ও শারীরিক কার্যকলাপ বজায় রাখুন।",
+            "পছন্দের কাজ ও সম্পর্কের জন্য সময় দিন।"
+          ],
+          "en": "Depression score is within normal boundaries.",
+          "actions_en": [
+            "Keep consistent routines, physical activity, and social connections.",
+            "Make time for recreational hobbies and restorative rest."
+          ]
+        }
+      },
+      "S": {
+        "name_bn": "মানসিক চাপ",
+        "name_en": "Stress",
+        "score": 8,
+        "maxScore": 18,
+        "band": {
+          "rank": 1,
+          "label_bn": "হালকা",
+          "label_en": "Mild",
+          "scoreMin": 5,
+          "scoreMax": 8
+        },
+        "interpretation": {
+          "bn": "হালকা মানসিক চাপ — সহজে খিটখিটে বা অধৈর্য হয়ে পড়া লক্ষ করা যাচ্ছে।",
+          "actions_bn": [
+            "সময় ব্যবস্থাপনার কৌশল উন্নত করুন।",
+            "প্রতিদিন অবসর ও বিশ্রামের নির্দিষ্ট সময় রাখুন।"
+          ],
+          "en": "Mild stress — occasional irritability, impatience, or feeling hurried.",
+          "actions_en": [
+            "Improve daily time and task scheduling.",
+            "Set aside dedicated relaxation moments away from screens."
+          ]
+        }
+      }
+    },
+    "overallIndex": 27,
+    "overallState": {
+      "rank": 2,
+      "label_bn": "মাঝারিভাবে প্রভাবিত",
+      "label_en": "Moderately Affected",
+      "message_bn": "মাঝারি মাত্রার লক্ষণ প্রকাশ পেয়েছে। উপসর্গ কয়েক সপ্তাহ ধরে চলতে থাকলে একজন কাউন্সেলর/মনোবিজ্ঞানীর সাথে পরামর্শ করা উত্তম।",
+      "message_en": "Moderate levels of distress were indicated. If these symptoms have persisted for several weeks, consulting a counsellor or psychologist is recommended."
+    },
+    "dominant": [
+      "Anxiety"
+    ],
+    "alarming": false,
+    "referral": null,
+    "crisisNote": null,
+    "helplines": []
+  },
+  "pcs": {
+    "scoringType": "domain_pomp_composite",
+    "domainResults": {
+      "TP": {
+        "name_bn": "সময় ও উপস্থিতি",
+        "name_en": "Time & Presence",
+        "index": 55,
+        "scored": true,
+        "band": {
+          "code": "B3",
+          "min": 55,
+          "max": 70,
+          "label_en": "Developing",
+          "label_bn": "বিকাশমান"
+        }
+      },
+      "MS": {
+        "name_bn": "আদর্শ আচরণ ও আত্মনিয়ন্ত্রণ",
+        "name_en": "Modelling & Self-Regulation",
+        "index": 70,
+        "scored": true,
+        "band": {
+          "code": "B4",
+          "min": 70,
+          "max": 85,
+          "label_en": "Effective",
+          "label_bn": "কার্যকর"
+        }
+      },
+      "MG": {
+        "name_bn": "নৈতিক ও চারিত্রিক দিকনির্দেশনা",
+        "name_en": "Moral & Character Guidance",
+        "index": 70,
+        "scored": true,
+        "band": {
+          "code": "B4",
+          "min": 70,
+          "max": 85,
+          "label_en": "Effective",
+          "label_bn": "কার্যকর"
+        }
+      },
+      "AS": {
+        "name_bn": "শিক্ষা ও বিকাশে সহায়তা",
+        "name_en": "Academic & Developmental Support",
+        "index": 80,
+        "scored": true,
+        "band": {
+          "code": "B4",
+          "min": 70,
+          "max": 85,
+          "label_en": "Effective",
+          "label_bn": "কার্যকর"
+        }
+      },
+      "KA": {
+        "name_bn": "সন্তানকে জানা",
+        "name_en": "Knowing the Child (Attunement)",
+        "index": 80,
+        "scored": true,
+        "band": {
+          "code": "B4",
+          "min": 70,
+          "max": 85,
+          "label_en": "Effective",
+          "label_bn": "কার্যকর"
+        }
+      },
+      "CO": {
+        "name_bn": "যোগাযোগ ও আবেগীয় উন্মুক্ততা",
+        "name_en": "Communication & Emotional Openness",
+        "index": 90,
+        "scored": true,
+        "band": {
+          "code": "B5",
+          "min": 85,
+          "max": 100,
+          "label_en": "Highly Effective",
+          "label_bn": "অত্যন্ত কার্যকর"
+        }
+      },
+      "MD": {
+        "name_bn": "তত্ত্বাবধান, নিরাপত্তা ও ডিজিটাল সচেতনতা",
+        "name_en": "Supervision, Safety & Digital Awareness",
+        "index": 55,
+        "scored": true,
+        "band": {
+          "code": "B3",
+          "min": 55,
+          "max": 70,
+          "label_en": "Developing",
+          "label_bn": "বিকাশমান"
+        }
+      }
+    },
+    "composite": 71.4,
+    "compositeBand": {
+      "code": "B4",
+      "min": 70,
+      "max": 85,
+      "label_en": "Effective",
+      "label_bn": "কার্যকর"
+    },
+    "imIndex": 37.5,
+    "imNote": null,
+    "flagsFired": [],
+    "itemsAnswered": 39
+  }
+}

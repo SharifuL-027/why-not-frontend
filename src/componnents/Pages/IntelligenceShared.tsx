@@ -1,6 +1,7 @@
+import { cldImage } from "../cloudinary";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { intelligenceCovers } from "../../data/intelligenceBands";
+import { ageTitle, intelligenceCovers, resolveIntelligenceBand } from "../../data/intelligenceBands";
 
 /** Shared bits for the Intelligence Assessment public pages. */
 
@@ -14,7 +15,7 @@ export interface PublicQuiz {
 }
 
 export const IQ_BG =
-  "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752896/WhatsApp_Image_2026-09-28_at_11.03.35_AM_ca5ep5.jpg";
+  "https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752896/WhatsApp_Image_2026-09-28_at_11.03.35_AM_ca5ep5.jpg";
 
 export const Leaf = ({ className = "w-5 h-5" }: { className?: string }) => (
   <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -91,7 +92,7 @@ export function CoverImage({ sources, alt, className = "" }: { sources: string[]
   return (
     <img
       key={src}
-      src={src}
+      src={cldImage(src, 1200)}
       alt={alt}
       loading="lazy"
       onError={() => setFailed((f) => [...f, src])}
@@ -100,8 +101,9 @@ export function CoverImage({ sources, alt, className = "" }: { sources: string[]
   );
 }
 
-/** One test inside an age band: its cover image, name and price. */
+/** One intelligence test: its cover image, age group, name and price. */
 export function QuizRowCard({ q, index }: { q: PublicQuiz; index: number }) {
+  const band = resolveIntelligenceBand(q);
   return (
     <Link
       to={`/image-quiz/${q.slug}`}
@@ -125,7 +127,12 @@ export function QuizRowCard({ q, index }: { q: PublicQuiz; index: number }) {
           {q.price > 0 ? `৳ ${q.price}` : "Free"}
         </span>
       </div>
-      <h3 className="mt-4 text-lg font-serif font-bold text-[#2C3338] leading-snug line-clamp-2 group-hover:text-[#A38771] transition-colors">
+      {band && (
+        <span className="mt-4 text-xs font-bold" style={{ color: band.accent }}>
+          {ageTitle(band.key)} · {band.ageLabel}
+        </span>
+      )}
+      <h3 className="mt-2 text-lg font-serif font-bold text-[#2C3338] leading-snug line-clamp-2 group-hover:text-[#A38771] transition-colors">
         {q.name?.bn || q.name?.en}
       </h3>
       {q.name?.en && q.name?.bn && <p className="mt-1 text-sm text-[#7A8691] line-clamp-1">{q.name.en}</p>}

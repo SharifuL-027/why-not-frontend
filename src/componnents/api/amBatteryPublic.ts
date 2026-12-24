@@ -24,9 +24,9 @@ export const fetchAmBatteryDetails = async (slug: string) => {
   return res.data.battery;
 };
 
-/** With a payment proof, a paid battery comes back unlocked (questions included). */
-export const fetchAmBatteryQuiz = async (slug: string, proof?: PaymentProof | null) => {
-  const res = unwrap(await amPublicAxios.get(`/am-battery/${slug}/quiz`, { headers: proofHeaders(proof || null) }));
+/** With a payment proof, a paid battery comes back unlocked (questions included). `form`: ask for the same question set again after a refresh. */
+export const fetchAmBatteryQuiz = async (slug: string, proof?: PaymentProof | null, form?: string) => {
+  const res = unwrap(await amPublicAxios.get(`/am-battery/${slug}/quiz`, { headers: proofHeaders(proof || null), params: form ? { form } : undefined }));
   return res.data;
 };
 
@@ -42,6 +42,7 @@ export const submitAmBatteryResponse = async (
   }
 ) => {
   const res = unwrap(await amPublicAxios.post(`/am-battery/${slug}/submit`, payload));
+  if (!res.data?.responseId) throw new Error(res.data?.message || "Could not submit.");
   return res.data;
 };
 

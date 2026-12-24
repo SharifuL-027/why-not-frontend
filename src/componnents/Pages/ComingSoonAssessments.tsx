@@ -1,3 +1,4 @@
+import { cldImage } from "../cloudinary";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchCustomPublicList, type CustomPublicItem } from "../api/comingSoon";
@@ -36,7 +37,7 @@ export default function ComingSoonAssessments({ startIndex = 0 }: { startIndex?:
               <div className="relative w-full aspect-video overflow-hidden bg-[#181B1F] flex items-center justify-center">
                 {it.coverImage ? (
                   <img
-                    src={it.coverImage}
+                    src={cldImage(it.coverImage, 900)}
                     alt={title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     loading="lazy"

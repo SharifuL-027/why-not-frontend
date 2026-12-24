@@ -1,3 +1,4 @@
+import { cldImage } from "../cloudinary";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { fetchCustomResult, tr, type CustomResult, type LevelColour, type ScoredBand } from "../api/comingSoon";
@@ -32,7 +33,7 @@ interface Scored {
 }
 
 const WNY_LOGO =
-  "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png";
+  "https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_400,c_limit/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png";
 
 /** The site's own logo (same image as the navbar). */
 function Monogram() {
@@ -146,20 +147,22 @@ function SubscaleChart({ rows, num, lang }: { rows: { id: string; name: string; 
   );
 }
 
-export default function CustomAssessmentResult() {
+/** `sample`: show this demo result instead of loading a real report. */
+export default function CustomAssessmentResult({ sample }: { sample?: CustomResult }) {
   const { responseId = "" } = useParams<{ responseId: string }>();
-  const [data, setData] = useState<CustomResult | null>(null);
+  const [data, setData] = useState<CustomResult | null>(sample || null);
   const [error, setError] = useState("");
   const [lang, setLang] = useState<Lang>("bn");
 
   useEffect(() => {
+    if (sample) return;
     fetchCustomResult(responseId)
       .then((d) => {
         setData(d);
         setLang(d.lang || "bn");
       })
       .catch((e) => setError(e.message || "Not found"));
-  }, [responseId]);
+  }, [responseId, sample]);
 
   if (error) return <PageShell><Notice text={error} /></PageShell>;
   if (!data) return <PageShell><Spinner text="Loading report..." /></PageShell>;
@@ -218,7 +221,7 @@ export default function CustomAssessmentResult() {
               whynotyoupsy.com
             </p>
           </div>
-          {data.coverImage && <img src={data.coverImage} alt="" className="mt-6 w-full aspect-[16/7] object-cover" />}
+          {data.coverImage && <img src={cldImage(data.coverImage, 1600)} alt="" className="mt-6 w-full aspect-[16/7] object-cover" />}
           <div className="px-6 sm:px-10 py-7">
             <p className={eyebrow}>{bn ? "মূল্যায়ন রিপোর্ট" : "Assessment report"}</p>
             <h1 className="mt-1 text-2xl sm:text-4xl font-serif font-bold text-[#2C3338] leading-tight">{tr(data.name, lang)}</h1>

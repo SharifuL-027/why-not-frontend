@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { fetchCustomForTaking, submitCustomResponse, tr, type CustomForTaking } from "../api/comingSoon";
+import { clearDraft, readDraft, saveDraft } from "../api/draft";
 import { clearIntake, clearProof, getProof, readIntake } from "../api/payments";
 import {
   LangToggle,
@@ -41,7 +42,14 @@ export default function CustomAssessmentQuiz() {
       return;
     }
     fetchCustomForTaking(slug, test ? null : proof, test)
-      .then(setDoc)
+      .then((d) => {
+        setDoc(d);
+        const draft = readDraft<any>("custom", slug);
+        if (draft) {
+          setAnswers(draft.answers || {});
+          setCursor(Math.min(draft.cursor || 0, Math.max(0, (d.questions?.length || 1) - 1)));
+        }
+      })
       .catch((err) => {
         if (err.paymentRequired) {
           if (proof) clearProof("custom", slug);
@@ -53,6 +61,10 @@ export default function CustomAssessmentQuiz() {
       .finally(() => setLoading(false));
     return () => window.clearTimeout(advanceTimer.current);
   }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (Object.keys(answers).length) saveDraft("custom", slug, { answers, cursor });
+  }, [slug, answers, cursor]);
 
   // One list sorted by question number (the server sends it sorted; sorted again to be safe).
   const flat = useMemo(() => [...(doc?.questions || [])].sort((a, b) => a.number - b.number), [doc]);
@@ -90,6 +102,7 @@ export default function CustomAssessmentQuiz() {
         lang,
         payment: test ? null : proof,
       }, test);
+      clearDraft("custom", slug);
       if (proof) clearProof("custom", slug);
       clearIntake("custom", slug);
       clearSessionIntake(slug);

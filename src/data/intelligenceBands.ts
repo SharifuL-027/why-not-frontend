@@ -7,7 +7,7 @@
  * band banner is the fallback when it has none or the file no longer loads.
  */
 
-const CDN = "https://res.cloudinary.com/wnbhqu1g/image/upload";
+const CDN = "https://res.cloudinary.com/wnbhqu1g/image/upload/f_auto,q_auto,w_1200,c_limit";
 
 export interface IntelligenceBand {
   key: string;
@@ -117,75 +117,16 @@ export const AGE_GROUP_OPTIONS = [
 
 const bnDigits = (s: string) => s.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
 
-const bnTitle = (key: string) =>
+/** Bangla age range, e.g. "১১–১২ বছর". */
+export const ageTitle = (key: string) =>
   key.endsWith("+") ? `${bnDigits(key.slice(0, -1))} বছর ও তদূর্ধ্ব` : `${bnDigits(key.replace("-", "–"))} বছর`;
 
 /** Admin label, e.g. "১১–১২ বছর (Band A: Age 11–12)". */
 export function ageGroupLabel(key: string): string {
   const band = bandByKey(key);
   if (!band) return key;
-  return `${bnTitle(key)} (${band.band ? `${band.band}: ` : ""}${band.ageLabel})`;
+  return `${ageTitle(key)} (${band.band ? `${band.band}: ` : ""}${band.ageLabel})`;
 }
 
-/**
- * The six age bands always shown as banners on the Intelligence Assessment
- * page. Other ranges get a banner as soon as a published test uses them.
- * Clicking one opens /image-quiz/age/:slug with every test in that band.
- */
-export interface BandPage {
-  key: string;
-  slug: string;
-  title_bn: string;
-  blurb_en: string;
-  blurb_bn: string;
-}
-
-export const BAND_PAGES: BandPage[] = [
-  {
-    key: "11-12", slug: "11-12", title_bn: "১১–১২ বছর",
-    blurb_en: "Picture puzzles for the last years of primary school: spotting patterns, completing sequences and simple logic.",
-    blurb_bn: "প্রাথমিকের শেষ ধাপের জন্য ছবিভিত্তিক ধাঁধা: প্যাটার্ন চেনা, ধারা পূরণ ও সহজ যুক্তি।",
-  },
-  {
-    key: "13-14", slug: "13-14", title_bn: "১৩–১৪ বছর",
-    blurb_en: "For early secondary students: harder matrices that test reasoning, attention and visual memory.",
-    blurb_bn: "মাধ্যমিকের শুরুর শিক্ষার্থীদের জন্য: যুক্তি, মনোযোগ ও দৃশ্যস্মৃতি যাচাইয়ের ধাঁধা।",
-  },
-  {
-    key: "15-16", slug: "15-16", title_bn: "১৫–১৬ বছর",
-    blurb_en: "For SSC-level students: multi-step patterns and abstract reasoning under a steady pace.",
-    blurb_bn: "এসএসসি পর্যায়ের শিক্ষার্থীদের জন্য: একাধিক ধাপের প্যাটার্ন ও বিমূর্ত যুক্তি।",
-  },
-  {
-    key: "17-18", slug: "17-18", title_bn: "১৭–১৮ বছর",
-    blurb_en: "For HSC-level students: complex visual reasoning that helps with subject and career choices.",
-    blurb_bn: "এইচএসসি পর্যায়ের জন্য: জটিল দৃশ্যযুক্তি, যা বিষয় ও ক্যারিয়ার বাছাইয়ে সহায়ক।",
-  },
-  {
-    key: "19-24", slug: "19-24", title_bn: "১৯–২৪ বছর",
-    blurb_en: "For university students and young graduates: advanced non-verbal reasoning, normed for your age.",
-    blurb_bn: "বিশ্ববিদ্যালয় শিক্ষার্থী ও নবীন স্নাতকদের জন্য: উন্নত অবাচনিক যুক্তি।",
-  },
-  {
-    key: "25+", slug: "25-plus", title_bn: "২৫ বছর ও তদূর্ধ্ব",
-    blurb_en: "For working adults: a fair, culture-free measure of reasoning ability, compared with other adults.",
-    blurb_bn: "কর্মজীবী প্রাপ্তবয়স্কদের জন্য: সংস্কৃতি-নিরপেক্ষ যুক্তিক্ষমতার পরিমাপ।",
-  },
-];
-
-export function bandPageByKey(key?: string | null): BandPage | undefined {
-  const fixed = BAND_PAGES.find((b) => b.key === key);
-  if (fixed) return fixed;
-  const band = bandByKey(key);
-  if (!band) return undefined;
-  const title_bn = bnTitle(band.key);
-  return {
-    key: band.key,
-    slug: band.key.replace("+", "-plus"),
-    title_bn,
-    blurb_en: `Reasoning and aptitude tests for ${band.ageLabel.replace("Age", "ages")}.`,
-    blurb_bn: `${title_bn} বয়সীদের জন্য যুক্তি ও দক্ষতা যাচাইয়ের পরীক্ষা।`,
-  };
-}
-
-export const bandPageBySlug = (slug?: string) => bandPageByKey(slug?.replace(/-plus$/, "+"));
+/** Age groups always offered in the public age filter, even before a test exists. */
+export const MAIN_AGE_KEYS = ["11-12", "13-14", "15-16", "17-18", "19-24", "25+"];

@@ -1,3 +1,5 @@
+import { clearDraft, readDraft, saveDraft } from "../api/draft";
+import { cldImage } from "../cloudinary";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -28,15 +30,6 @@ const SharedBackground = () => (
         </linearGradient>
       </defs>
     </svg>
-    <div
-      className="absolute inset-0 z-0 opacity-10 pointer-events-none"
-      style={{
-        backgroundImage: "url('/watermarked_img_4680048593054709329.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-      }}
-    />
     <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#FAF7F2]/95 via-[#FAF7F2]/85 to-[#FAF7F2] pointer-events-none" />
   </>
 );
@@ -91,7 +84,13 @@ export default function ImageQuizTake() {
         setQuizName(data.name || null);
         setBand(resolveIntelligenceBand(data));
         setBanners(intelligenceCovers(data));
-        setItems(data.items || []);
+        const list = data.items || [];
+        setItems(list);
+        const draft = readDraft<any>("iq", slug);
+        if (draft) {
+          setAnswers(draft.answers || {});
+          setCursor(Math.min(draft.cursor || 0, Math.max(0, list.length - 1)));
+        }
       })
       .catch((err) => {
         // Paid test without a valid payment: back to the details page to pay
@@ -104,6 +103,10 @@ export default function ImageQuizTake() {
       })
       .finally(() => setLoading(false));
   }, [slug]);
+
+  useEffect(() => {
+    if (slug && Object.keys(answers).length) saveDraft("iq", slug, { answers, cursor });
+  }, [slug, answers, cursor]);
 
   const LayoutWrapper = ({ children }: { children: React.ReactNode }) => (
     <div className="relative w-full min-h-screen flex flex-col bg-[#FAF7F2] pt-28 pb-20 px-4 sm:px-6 overflow-hidden">
@@ -178,6 +181,7 @@ export default function ImageQuizTake() {
         consentVersion: consent?.consentVersion,
         payment: paymentProof,
       });
+      clearDraft("iq", slug);
       if (paymentProof) {
         clearProof("iq", slug);
         clearIntake("iq", slug);
@@ -205,7 +209,7 @@ export default function ImageQuizTake() {
       <div className="bg-white border border-[#E8E4DC] rounded-2xl p-4 sm:p-5 mb-5 shadow-sm">
         <div className="flex items-center gap-4">
           {banners[0] && (
-            <img src={banners[0]} alt="" onError={() => setBanners((b) => b.slice(1))} className="hidden sm:block w-28 aspect-video object-cover rounded-md border border-[#E8E4DC] shrink-0" />
+            <img src={cldImage(banners[0], 400)} alt="" onError={() => setBanners((b) => b.slice(1))} className="hidden sm:block w-28 aspect-video object-cover rounded-md border border-[#E8E4DC] shrink-0" />
           )}
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#A38771]">
@@ -251,7 +255,7 @@ export default function ImageQuizTake() {
               {t(lang, "প্রশ্ন", "Question")} {cursor + 1}
             </span>
             <img
-              src={item.imageUrl}
+              src={cldImage(item.imageUrl, 1600)}
               alt={`Question ${cursor + 1}`}
               className="max-w-full max-h-[52vh] object-contain"
             />

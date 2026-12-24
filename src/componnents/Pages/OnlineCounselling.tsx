@@ -185,7 +185,7 @@ export default function OnlineCounselling() {
       <div
         className="absolute inset-0 z-5 opacity-30 pointer-events-none"
         style={{
-          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752896/WhatsApp_Image_2026-09-28_at_11.47.36_AM_nqgpjn.jpg')",
+          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752896/WhatsApp_Image_2026-09-28_at_11.47.36_AM_nqgpjn.jpg')",
           backgroundSize: 'cover', /* '100% auto' এর বদলে 'cover' করা হয়েছে */
           backgroundPosition: 'center', /* 'top center' এর বদলে 'center' করা হয়েছে */
           backgroundRepeat: 'no-repeat',

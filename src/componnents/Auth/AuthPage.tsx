@@ -152,6 +152,7 @@ export default function AuthPage() {
             <input 
               type="password" 
               name="password" 
+              minLength={isLogin ? undefined : 8}
               value={formData.password} 
               onChange={handleChange} 
               required 

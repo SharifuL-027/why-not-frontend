@@ -4,6 +4,8 @@ import RrsReportPage from "../RrsReport/RrsReportPage";
 import { fetchResult } from "../api/instruments";
 import { SAMPLE_RRS_DATA } from "../RrsReport/sampleData";
 import { RrsReportData } from "../RrsReport/types";
+import { coverDetails, rrsReportData } from "../../data/realReports";
+import ReportNotice, { TOO_FEW_ANSWERS, loadErrorText } from "./ReportNotice";
 import ReportCover from "../ReportCover";
 
 export default function StandaloneRrsReport() {
@@ -11,6 +13,9 @@ export default function StandaloneRrsReport() {
   const [data, setData] = useState<RrsReportData | null>(null);
   const [loading, setLoading] = useState<boolean>(!!responseId);
   const [submittedDate, setSubmittedDate] = useState<string | undefined>();
+
+  const [personal, setPersonal] = useState<any>();
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     if (!responseId) {
@@ -20,47 +25,19 @@ export default function StandaloneRrsReport() {
     }
 
     setLoading(true);
+    setNotice("");
     fetchResult(responseId)
       .then((res) => {
-        if (res && res.result) {
-          const r = res.result;
-          const personal = res.response?.personalInfo;
-          const dateStr = res.response?.submittedAt
-            ? new Date(res.response.submittedAt).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })
-            : undefined;
-
-          setSubmittedDate(dateStr);
-
-          const adapted: RrsReportData = {
-            ...SAMPLE_RRS_DATA,
-            metadata: {
-              ...SAMPLE_RRS_DATA.metadata,
-              reportNumber: `RRS-${responseId.slice(-8).toUpperCase()}`,
-              name: personal?.name || SAMPLE_RRS_DATA.metadata.name,
-              date: dateStr || SAMPLE_RRS_DATA.metadata.date,
-            },
-            domainResults: {
-              PR: r.domainResults?.PR || SAMPLE_RRS_DATA.domainResults.PR,
-              MR: r.domainResults?.MR || SAMPLE_RRS_DATA.domainResults.MR,
-              SR: r.domainResults?.SR || SAMPLE_RRS_DATA.domainResults.SR,
-            },
-            total: r.total || SAMPLE_RRS_DATA.total,
-            gap: r.gap || SAMPLE_RRS_DATA.gap,
-            highestDomain: r.highestDomain || SAMPLE_RRS_DATA.highestDomain,
-            lowestDomain: r.lowestDomain || SAMPLE_RRS_DATA.lowestDomain,
-          };
-          setData(adapted);
-        } else {
-          setData(SAMPLE_RRS_DATA);
-        }
+        const dateStr = res.response?.submittedAt
+          ? new Date(res.response.submittedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+          : undefined;
+        setSubmittedDate(dateStr);
+        setPersonal(res.response?.personalInfo);
+        const report = rrsReportData(res.result, responseId, res.response?.personalInfo, dateStr);
+        if (report) setData(report);
+        else setNotice(TOO_FEW_ANSWERS);
       })
-      .catch(() => {
-        setData(SAMPLE_RRS_DATA);
-      })
+      .catch((err) => setNotice(loadErrorText(err)))
       .finally(() => setLoading(false));
   }, [responseId]);
 
@@ -78,8 +55,10 @@ export default function StandaloneRrsReport() {
     );
   }
 
+  if (notice || !data) return <ReportNotice text={notice || loadErrorText(null)} />;
+
   return (
-    <ReportCover reportType="rrs" name={data?.metadata?.name} date={submittedDate || data?.metadata?.date} reportId={data?.metadata?.reportNumber} reference={data?.metadata?.reference}>
+    <ReportCover {...coverDetails(personal)} isSample={!responseId} reportType="rrs" name={data?.metadata?.name} date={submittedDate || data?.metadata?.date} reportId={data?.metadata?.reportNumber} reference={data?.metadata?.reference}>
       <div className="w-full min-h-screen bg-[#F7F6F2]">
       {/* Top breadcrumb for standalone navigation */}
       <div className="max-w-4xl mx-auto pt-4 px-4 sm:px-6 flex justify-between items-center text-xs print:hidden">
@@ -95,7 +74,7 @@ export default function StandaloneRrsReport() {
       </div>
 
       <RrsReportPage
-        initialData={data || SAMPLE_RRS_DATA}
+        initialData={data}
         responseId={responseId}
         submittedDate={submittedDate}
         defaultLang="en"

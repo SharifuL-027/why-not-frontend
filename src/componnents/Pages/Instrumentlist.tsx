@@ -1,3 +1,4 @@
+import { cldImage } from "../cloudinary";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchInstrumentList } from "../api/instruments";
@@ -70,7 +71,7 @@ export default function InstrumentList() {
       <div 
         className="absolute inset-0 z-0 opacity-40"
         style={{
-          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752895/fsdgsgdfg_dwppim.jpg')",
+          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752895/fsdgsgdfg_dwppim.jpg')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed',
@@ -134,7 +135,7 @@ export default function InstrumentList() {
                   <div className="relative w-full aspect-video overflow-hidden bg-[#181B1F] flex items-center justify-center">
                     {inst.coverImage ? (
                       <img
-                        src={inst.coverImage}
+                        src={cldImage(inst.coverImage, 900)}
                         alt={inst.instrumentName.en || inst.instrumentName.bn}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                         loading="lazy"

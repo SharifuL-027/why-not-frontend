@@ -1,6 +1,50 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { BUSINESS } from '../../config/legal';
+import adminAxios from '../api/adminAxios';
+import { ASSESSMENT_EDITOR, ASSESSMENTS_HOME, useAuthRole } from '../api/adminRole';
+
+const linkClass = "text-[#4A4A4A] hover:text-[#222222] transition-colors text-sm flex items-center gap-2 group cursor-pointer";
+const LinkBar = () => <span className="w-0 h-[1px] bg-[#A38771] group-hover:w-3 transition-all duration-300" />;
+
+/** Sign in, or the admin dashboard and logout once signed in. */
+const AccountLinks = () => {
+  const role = useAuthRole();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  const handleLogout = async () => {
+    try {
+      await adminAxios.post('/auth/logout');
+      queryClient.setQueryData(['authUser'], null);
+      navigate('/authpage');
+    } catch (error) {
+      console.error('Logout failed', error);
+    }
+  };
+
+  if (role === undefined) return null;
+  const dashboard = role === 'ADMIN' ? '/dashboard/admin/why-not-you' : role === ASSESSMENT_EDITOR ? ASSESSMENTS_HOME : null;
+
+  return (
+    <div className="mt-8">
+      <h4 className="text-[#222222] font-bold mb-6 tracking-[0.2em] uppercase text-xs border-l-2 border-[#A38771] pl-3">
+        Account
+      </h4>
+      <ul className="space-y-3.5">
+        {role === null ? (
+          <li><Link to="/authpage" className={linkClass}><LinkBar />Login</Link></li>
+        ) : (
+          <>
+            {dashboard && <li><Link to={dashboard} className={linkClass}><LinkBar />Dashboard</Link></li>}
+            <li><button type="button" onClick={handleLogout} className={linkClass}><LinkBar />Logout</button></li>
+          </>
+        )}
+      </ul>
+    </div>
+  );
+};
 
 const Footer = () => {
   return (
@@ -22,7 +66,7 @@ const Footer = () => {
             {/* Logo matching the refined header */}
             <Link to="/" className="flex items-center gap-4 mb-6 w-max group">
               <img 
-                src="https://res.cloudinary.com/dsrs8hryx/image/upload/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png" 
+                src="https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_400,c_limit/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png" 
                 alt="Why Not You Logo" 
                 className="h-14 sm:h-16 w-auto object-contain group-hover:scale-105 transition-transform duration-500 shrink-0" 
               />
@@ -152,6 +196,7 @@ const Footer = () => {
                   </Link>
                 </li>
               </ul>
+              <AccountLinks />
             </div>
 
             {/* Column 3: Legal */}
@@ -255,4 +300,4 @@ const Footer = () => {
   );
 };
 
-export default Footer;
+export default Footer;

@@ -5,6 +5,7 @@ import { CoverThumb } from "./ImageQuizList";
 import {
   fetchAdminStats,
   fetchAdminResponses,
+  fetchAdminResponse,
   updateResponsePayment,
   fetchAdminInstruments,
   updateInstrumentAdmin,
@@ -67,6 +68,17 @@ export default function AdminDashboard() {
     e.preventDefault();
     setPage(1);
     loadAllData();
+  };
+
+  // The list holds a short summary; the full result is loaded when a row is opened
+  const openResponse = async (row: any) => {
+    setSelectedResponse(row);
+    try {
+      const { response } = await fetchAdminResponse(row._id);
+      setSelectedResponse((open: any) => (open?._id === row._id ? response : open));
+    } catch (err: any) {
+      alert(err.message || "Could not load the full submission");
+    }
   };
 
   // Toggle payment status
@@ -410,7 +422,7 @@ export default function AdminDashboard() {
 
                           {/* Inspect Modal */}
                           <button
-                            onClick={() => setSelectedResponse(r)}
+                            onClick={() => openResponse(r)}
                             className="px-2.5 py-1 text-[11px] font-bold bg-[#FAF7F2] border border-[#EAEFF0] rounded-sm text-[#2C3338] hover:bg-[#EAEFF0] transition-colors"
                           >
                             Inspect

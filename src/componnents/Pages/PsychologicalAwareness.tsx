@@ -24,7 +24,7 @@ const awarenessPostsData: Post[] = [
     readTime: "5 MIN READ",
     title: "He Was Only Thirteen. Are We Sure We Know Our Children?",
     excerpt: "A tragic incident involving a 13-year-old boy prompts a deeper look into authoritative parenting, teenage gangs, and how well we truly know our children.",
-    imageUrl: "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752895/child_f16s4x.jpg",
+    imageUrl: "https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752895/child_f16s4x.jpg",
     fullText: (
       <>
         <p className="mb-6">A few days ago, a 13-year old boy lost his life over a mobile phone. The news shook us. Then came a second layer of the story: reports that he had been involved with a local teenage gang. And almost immediately, the conversation shifted. How did a boy that young own an expensive iPhone? How was he riding a motorbike without a licence? Where were his parents?</p>
@@ -68,7 +68,7 @@ const awarenessPostsData: Post[] = [
     readTime: "6 MIN READ",
     title: "Choosing a Career, or Borrowing One? What 440 Bangladeshi Teenagers Revealed About Their Futures",
     excerpt: "A survey of 440 adolescents reveals a generation choosing careers more out of safety and fear than genuine self-knowledge.",
-    imageUrl: "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752894/WhatsApp_Image_2026-09-29_at_12.54.19_AM_sio0ua.jpg", // এখানে আপনার ২ নম্বর পোস্টের ছবির লিংক দিন
+    imageUrl: "https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752894/WhatsApp_Image_2026-09-29_at_12.54.19_AM_sio0ua.jpg", // এখানে আপনার ২ নম্বর পোস্টের ছবির লিংক দিন
     fullText: (
       <>
         <p className="mb-8">Ask a teenager in Bangladesh what they want to become, and you will usually get an answer. Ask them <em>why</em>, and the answer often gets thinner. Our survey of 440 adolescents (220 boys and 220 girls) set out to understand how young people are making one of the most important decisions of their lives. The findings are hopeful in some places and worrying in others. Above all, they show a generation choosing careers more out of fear than out of self knowledge.</p>
@@ -105,7 +105,7 @@ const awarenessPostsData: Post[] = [
     readTime: "7 MIN READ",
     title: "Seven Years of Crisis: How Is Bangladesh's Mind Holding Up?",
     excerpt: "From the pandemic to the 2024 uprisings and floods, exploring the cumulative psychological toll of back-to-back crises on the people of Bangladesh.",
-    imageUrl: "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752896/WhatsApp_Image_2026-09-29_at_12.54.18_AM_fht6zf.jpg", // এখানে আপনার ৩ নম্বর পোস্টের ছবির লিংক দিন
+    imageUrl: "https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752896/WhatsApp_Image_2026-09-29_at_12.54.18_AM_fht6zf.jpg", // এখানে আপনার ৩ নম্বর পোস্টের ছবির লিংক দিন
     fullText: (
       <>
         <p className="mb-8">Think back to early 2020. First came the pandemic, with lockdowns, lost incomes, and the fear of losing loved ones. Before we could fully recover, prices began to climb. Then came load shedding, gas shortages, fuel price hikes, political turmoil, floods, and the constant background noise of wars on the other side of the world, reaching us through our screens every hour. Each crisis on its own was hard. The real story, psychologically, is that they came one after another, with almost no time to recover in between. So how is the mind of Bangladesh doing now?</p>
@@ -144,7 +144,7 @@ const awarenessPostsData: Post[] = [
     readTime: "6 MIN READ",
     title: "Married, But Are We Still Together? The Changing Face of Marriage in Bangladesh",
     excerpt: "Analyzing the rising divorce rates in Bangladesh and the quiet psychological erosion that precedes infidelity and marital breakdown.",
-    imageUrl: "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752894/lol_niux6h.jpg", // এখানে আপনার ৪ নম্বর পোস্টের ছবির লিংক দিন
+    imageUrl: "https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752894/lol_niux6h.jpg", // এখানে আপনার ৪ নম্বর পোস্টের ছবির লিংক দিন
     fullText: (
       <>
         <p className="mb-8">A few years into marriage, many couples in Bangladesh describe the same quiet change. They still share a home, a bed, and responsibilities, but the conversations have become shorter, the silences longer, and each partner spends the evening glowing blue behind a phone screen. For some, this distance slowly turns into conflict. For a growing number, it ends in separation. What is happening to marriage in our country, and why?</p>
@@ -179,7 +179,7 @@ const awarenessPostsData: Post[] = [
     readTime: "6 MIN READ",
     title: "The Woman Who Cares for Everyone... Who Cares for Her?",
     excerpt: "Behind a familiar smile, many housewives carry unpaid work, financial dependence, and emotional loneliness. A psychological awareness feature on the silent struggles at home.",
-    imageUrl: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792906423/awareness_housewife_pycs7c.jpg", // এখানে ৫ নম্বর পোস্টের ছবির লিংক দিন (awareness_housewife.jpeg)
+    imageUrl: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792906423/awareness_housewife_pycs7c.jpg", // এখানে ৫ নম্বর পোস্টের ছবির লিংক দিন (awareness_housewife.jpeg)
     fullText: (
       <>
         <p className="mb-4">She wakes up early. She prepares breakfast, manages the household, looks after children or elderly family members, remembers everyone's needs, and tries to keep the family running smoothly. She may be a wife, a mother, a daughter in law, a caregiver, and a thousand other things to the people around her.</p>
@@ -242,7 +242,7 @@ const awarenessPostsData: Post[] = [
     readTime: "5 MIN READ",
     title: "When Lying Becomes Business as Usual: What Happens to Our Values?",
     excerpt: "\"Everyone does it.\" \"Business is business.\" What the psychology of rationalisation and ethical fading says about dishonesty, and why it matters in Bangladesh.",
-    imageUrl: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792906422/awareness_dishonesty_okaxkm.jpg", // এখানে ৬ নম্বর পোস্টের ছবির লিংক দিন (awareness_dishonesty.jpeg)
+    imageUrl: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792906422/awareness_dishonesty_okaxkm.jpg", // এখানে ৬ নম্বর পোস্টের ছবির লিংক দিন (awareness_dishonesty.jpeg)
     fullText: (
       <>
         <p className="mb-4">"Everyone does it." "Business is business." "If I tell the truth, I will lose the deal." "A little cheating is necessary to survive." Have you ever heard these excuses?</p>
@@ -301,7 +301,7 @@ const awarenessPostsData: Post[] = [
     readTime: "7 MIN READ",
     title: "The Environment Is Not Someone Else's Responsibility. It Starts With Us.",
     excerpt: "You complain about dirty roads. But where did that packet go after you finished eating? Why we keep habits that harm our surroundings, and how to change them.",
-    imageUrl: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792906421/awareness_environment_nghumj.jpg", // এখানে ৭ নম্বর পোস্টের ছবির লিংক দিন (awareness_environment.jpeg)
+    imageUrl: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792906421/awareness_environment_nghumj.jpg", // এখানে ৭ নম্বর পোস্টের ছবির লিংক দিন (awareness_environment.jpeg)
     fullText: (
       <>
         <p className="mb-4">You complain about dirty roads. But where did that packet go after you finished eating? You dislike the smell of polluted air. But do you burn rubbish or ignore smoke when it comes from your own surroundings? You worry about the future of your children. But do you think twice before taking another plastic bag, throwing waste into a drain, or leaving a public place dirty?</p>
@@ -363,7 +363,7 @@ const awarenessPostsData: Post[] = [
     readTime: "6 MIN READ",
     title: "A Nation Cannot Be Organised If Its People Ignore the Rules",
     excerpt: "Public discipline begins in the mind and shows up in everyday behaviour. The psychology of queues, traffic, and shared spaces, plus a 7-day civic responsibility challenge.",
-    imageUrl: "https://res.cloudinary.com/kpuio2i4/image/upload/v1792906421/awareness_discipline_nz6iwu.jpg", 
+    imageUrl: "https://res.cloudinary.com/kpuio2i4/image/upload/f_auto,q_auto,w_1600,c_limit/v1792906421/awareness_discipline_nz6iwu.jpg", 
     fullText: (
       <>
         <p className="mb-4">Have you ever seen someone push ahead in a queue while others wait patiently? A driver who ignores traffic rules because they are in a hurry? Someone who throws rubbish into the street, blocks a footpath, makes unnecessary noise, or treats a public place as if it belongs to nobody?</p>

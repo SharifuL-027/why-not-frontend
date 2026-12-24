@@ -36,6 +36,8 @@ export const REPORT_RETENTION_DAYS = 365;
  */
 const ANALYTICS_BLOCKED_PREFIXES = [
   "/tests",
+  "/assessment",
+  "/sample-report",
   "/selection",
   "/image-quiz",
   "/report",

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { CheckoutTerms, PolicyCheckbox, PolicyLink, TestDataNotice } from "../Legal/PolicyNotices";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { clearDraft, readDraft, saveDraft } from "../api/draft";
 import { fetchAmBatteryQuiz, submitAmBatteryResponse } from "../api/amBatteryPublic";
 import { clearIntake, clearProof, getProof, readIntake, saveIntake, startCheckout, type PaymentProof } from "../api/payments";
 import FieldError, { scrollToFirstError } from "../FieldError";
@@ -37,9 +38,16 @@ export default function AmBatteryQuiz() {
   useEffect(() => {
     if (!slug) return;
     const proof = getProof("selection", slug);
-    fetchAmBatteryQuiz(slug, proof)
+    const draft = readDraft<any>("selection", slug);
+    fetchAmBatteryQuiz(slug, proof, draft?.assignedForm)
       .then((data) => {
         setConfig(data);
+        // Page refreshed in the middle of the test: same question set, same answers
+        const resume = !data.locked && draft && draft.assignedForm === data.assignedForm;
+        if (resume) {
+          setAnswers(draft.answers || {});
+          setInstrumentIndex(Math.min(draft.instrumentIndex || 0, Math.max(0, (data.instruments?.length || 1) - 1)));
+        }
         const paidAndUnlocked = (data.price ?? 0) > 0 && !data.locked && !!proof;
         if (paidAndUnlocked) {
           // Back from the gateway: restore the form and open the questions
@@ -54,6 +62,12 @@ export default function AmBatteryQuiz() {
         } else if (proof) {
           clearProof("selection", slug);
         }
+        if (resume) {
+          setCandidateInfo((c) => ({ ...c, ...draft.candidateInfo }));
+          setConsentAck(true);
+          setStage("quiz");
+          return;
+        }
         setStage("consent");
       })
       .catch((err) => {
@@ -61,6 +75,12 @@ export default function AmBatteryQuiz() {
         setStage("error");
       });
   }, [slug]);
+
+  useEffect(() => {
+    if (slug && stage === "quiz" && config) {
+      saveDraft("selection", slug, { assignedForm: config.assignedForm, answers, instrumentIndex, candidateInfo });
+    }
+  }, [slug, stage, config, answers, instrumentIndex, candidateInfo]);
 
   useEffect(() => {
     if (stage !== "quiz" || !config) return;
@@ -128,7 +148,7 @@ export default function AmBatteryQuiz() {
       <div 
         className="absolute inset-0 z-0 opacity-30"
         style={{
-          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752895/ghhfdhfghfdh_egesha.jpg')",
+          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752895/ghhfdhfghfdh_egesha.jpg')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed',
@@ -363,6 +383,7 @@ export default function AmBatteryQuiz() {
         consentVersion: config.consent?.version,
         payment: paymentProof,
       });
+      clearDraft("selection", slug);
       if (paymentProof) {
         clearProof("selection", slug);
         clearIntake("selection", slug);

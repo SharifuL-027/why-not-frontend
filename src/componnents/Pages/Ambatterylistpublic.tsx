@@ -1,3 +1,4 @@
+import { cldImage } from "../cloudinary";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -77,7 +78,7 @@ export default function AmBatteryListPublic() {
       <div 
         className="absolute inset-0 z-0 opacity-40"
         style={{
-          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752895/WhatsApp_Image_2026_r9hj3g.jpg')",
+          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752895/WhatsApp_Image_2026_r9hj3g.jpg')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed',
@@ -376,7 +377,7 @@ function SelectionInfo() {
           className="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] bg-[#EFECE5] overflow-hidden rounded-sm border border-[#A38771]/20 shadow-sm"
         >
           <img 
-            src="https://res.cloudinary.com/dsrs8hryx/image/upload/v1794292925/WhatsApp_Image_2026-10-29_at_1.06.01_PM_zjvykw.jpg" 
+            src="https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1794292925/WhatsApp_Image_2026-10-29_at_1.06.01_PM_zjvykw.jpg" 
             alt="Look Beyond the CV - Professional Assessment" 
             className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
           />
@@ -445,7 +446,7 @@ function SelectionInfo() {
           {/* Added Image at the beginning */}
           <div className="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] bg-[#EFECE5] overflow-hidden rounded-sm border border-[#A38771]/20 shadow-sm">
             <img 
-              src="https://res.cloudinary.com/dsrs8hryx/image/upload/v1794292925/WhatsApp_Image_2026-10-29_at_1.06.25_PM_o4yrgb.jpg" 
+              src="https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1794292925/WhatsApp_Image_2026-10-29_at_1.06.25_PM_o4yrgb.jpg" 
               alt="Why Organizations Should Add Personality Assessment" 
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
             />
@@ -526,7 +527,7 @@ function SelectionInfo() {
 
       <div className="w-full aspect-[16/9] sm:aspect-[21/9] bg-[#EFECE5] overflow-hidden rounded-sm border border-[#A38771]/20 mb-8">
         <img 
-          src="https://res.cloudinary.com/dsrs8hryx/image/upload/v1794292925/WhatsApp_Image_2026-10-29_at_1.06.40_PM_si6wap.jpg" 
+          src="https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1794292925/WhatsApp_Image_2026-10-29_at_1.06.40_PM_si6wap.jpg" 
           alt="Organizational Levels Assessment Platform" 
           className="w-full h-auto object-cover"
         />
@@ -678,7 +679,7 @@ function CoverOrPlaceholder({ src, title }: { src?: string; title?: string }) {
   }
   return (
     <img
-      src={src}
+      src={cldImage(src, 1200)}
       alt={title}
       onError={() => setBroken(true)}
       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"

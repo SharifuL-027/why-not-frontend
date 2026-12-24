@@ -21,7 +21,7 @@ const SharedBackground = () => (
     <div 
       className="fixed inset-0 z-0 opacity-100 pointer-events-none"
       style={{
-        backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752894/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb_iovzvu.jpg')",
+        backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752894/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb_iovzvu.jpg')",
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
@@ -387,7 +387,7 @@ export default function YoungGeneration() {
               {/* Placeholder for featured image */}
               <div className="w-full md:w-1/3 aspect-[4/3] bg-[#F9F6F0] border border-[#EFECE5] overflow-hidden relative z-10 shrink-0 group-hover:border-[#A38771] transition-colors rounded-sm">
                  <div className="absolute inset-0 bg-white/10 mix-blend-overlay"></div>
-                 <img src="https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752894/WhatsApp_Image_2026-09-29_at_12.54.19_AM_sio0ua.jpg" alt="Featured" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                 <img src="https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752894/WhatsApp_Image_2026-09-29_at_12.54.19_AM_sio0ua.jpg" alt="Featured" className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
               </div>
             </motion.div>
           )}

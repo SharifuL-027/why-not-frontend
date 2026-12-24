@@ -55,7 +55,7 @@ const FAQ = () => {
       <div 
         className="absolute top-0 left-0 w-full h-full z-0 opacity-90 pointer-events-none" 
         style={{
-          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752895/WhatsApp_Image_2026_r9hj3g.jpg')", 
+          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752895/WhatsApp_Image_2026_r9hj3g.jpg')", 
           backgroundSize: '100% auto',
           backgroundPosition: 'top center',
           backgroundRepeat: 'no-repeat',
@@ -172,4 +172,4 @@ const FAQ = () => {
   );
 };
 
-export default FAQ;
+export default FAQ;

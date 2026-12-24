@@ -1,6 +1,6 @@
 import type { ReportConfig, ReportLanguage } from "./types";
 
-const LOGO_URL = "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png";
+const LOGO_URL = "https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_400,c_limit/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png";
 
 export default function AboutPage({ config, language }: { config: ReportConfig; language: ReportLanguage }) {
   const text = (value: { en: string; bn: string }) => value[language];

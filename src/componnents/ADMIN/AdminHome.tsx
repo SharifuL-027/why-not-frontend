@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import PageLoader from "../PageLoader";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import { ASSESSMENT_EDITOR, ASSESSMENTS_HOME, useAuthRole } from "../api/adminRole";
@@ -11,6 +13,10 @@ const AdminHome = () => {
     return <Navigate to={ASSESSMENTS_HOME} replace />;
   }
 
+  // Not signed in, or an ordinary user: the server refuses the data too.
+  if (role === undefined) return <PageLoader />;
+  if (role !== "ADMIN" && role !== ASSESSMENT_EDITOR) return <Navigate to="/authpage" replace />;
+
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-[#FBF9F5]">
 
@@ -18,7 +24,9 @@ const AdminHome = () => {
 
 
       <main className="flex-1 min-w-0 px-4 py-6 sm:px-8 sm:py-8 w-full">
-        <Outlet /> 
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   );

@@ -137,31 +137,23 @@ function iqToPercentile(iq: number): number {
 // =====================================================================
 const SharedBackground = () => (
   <>
-    <div
-      className="absolute inset-0 z-0 opacity-10 pointer-events-none"
-      style={{
-        backgroundImage: "url('/watermarked_img_4680048593054709329.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed",
-      }}
-    />
     <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#FAF7F2]/95 to-[#FAF7F2] pointer-events-none" />
     <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#EAEFF0]/50 rounded-full blur-[150px] pointer-events-none z-0"></div>
     <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#F0EBE6]/50 rounded-full blur-[150px] pointer-events-none z-0"></div>
   </>
 );
 
-export default function ImageQuizResult() {
+/** `sample`: show this demo result instead of loading a real report. */
+export default function ImageQuizResult({ sample }: { sample?: any }) {
   const { responseId } = useParams<{ responseId: string }>();
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<any>(sample || null);
+  const [loading, setLoading] = useState(!sample);
   const [error, setError] = useState("");
   const printRef = useRef<HTMLDivElement>(null);
   const [lang, setLang] = useIqLang();
 
   useEffect(() => {
-    if (!responseId) return;
+    if (sample || !responseId) return;
     fetchImageQuizResult(responseId)
       .then((d) => {
         // Opened on a new device (e.g. from the email): use the language chosen when taking the test.
@@ -171,7 +163,7 @@ export default function ImageQuizResult() {
       })
       .catch((err) => setError(err.message || "Report not found."))
       .finally(() => setLoading(false));
-  }, [responseId]);
+  }, [responseId, sample]);
 
   const handlePrint = () => {
     window.print();
@@ -232,7 +224,7 @@ export default function ImageQuizResult() {
   const iqCategory = getIQCategory(iqScore);
   const percentile = iqToPercentile(iqScore);
   const bn = lang === "bn";
-  const reportDate = new Date().toLocaleDateString(bn ? "bn-BD" : "en-GB", {
+  const reportDate = new Date(data.submittedAt || Date.now()).toLocaleDateString(bn ? "bn-BD" : "en-GB", {
     year: "numeric",
     month: "long",
     day: "numeric",

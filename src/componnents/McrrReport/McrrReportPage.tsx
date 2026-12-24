@@ -50,7 +50,9 @@ export default function McrrReportPage({
 
   const totalScore = reportData.total?.index ?? 58;
   const totalBand = reportData.total?.band;
-  const priScore = reportData.pri?.index ?? 42;
+  const priScore = reportData.pri?.index;
+
+  const hasSubIndicators = !!reportData.subIndicators?.length;
 
   const domains = reportData.domainResults;
   const domainKeys = ["D1", "D2", "D3", "D4", "D5", "D6"];
@@ -355,8 +357,8 @@ export default function McrrReportPage({
 
           <p className="text-sm text-stone-700 font-serif leading-relaxed mb-6">
             {lang === "en"
-              ? `Your overall relationship index is ${totalScore} situating your profile in the ${totalBand?.label_en.toLowerCase() || "working"} category. This is the most common cohort score. Crucially, the aggregate score matters far less than your structural balance: which pillars are holding the arch up, and where weight is causing strain.`
-              : `আপনার সামগ্রিক সম্পর্ক সূচক ${totalScore} যা আপনার প্রোফাইলকে ${totalBand?.label_bn || "কার্যকর"} পরিসরে স্থাপন করে। এটি সর্বাধিক পরিলক্ষিত একটি সাধারণ স্কোর। তবে সামগ্রিক নম্বরের চেয়ে জরুরি হলো কাঠামোগত ভারসাম্য: কোন ক্ষেত্রগুলো সম্পর্ককে সুরক্ষা দিচ্ছে এবং কোথায় অতিরিক্ত চাপ সৃষ্টি হচ্ছে।`}
+              ? `Your overall relationship index is ${totalScore} situating your profile in the ${totalBand?.label_en.toLowerCase() || "working"} category. Crucially, the aggregate score matters far less than your structural balance: which pillars are holding the arch up, and where weight is causing strain.`
+              : `আপনার সামগ্রিক সম্পর্ক সূচক ${totalScore} যা আপনার প্রোফাইলকে ${totalBand?.label_bn || "কার্যকর"} পরিসরে স্থাপন করে। তবে সামগ্রিক নম্বরের চেয়ে জরুরি হলো কাঠামোগত ভারসাম্য: কোন ক্ষেত্রগুলো সম্পর্ককে সুরক্ষা দিচ্ছে এবং কোথায় অতিরিক্ত চাপ সৃষ্টি হচ্ছে।`}
           </p>
 
           {/* Strongest vs Attention Callout Cards */}
@@ -449,6 +451,7 @@ export default function McrrReportPage({
           </div>
 
           {/* Semi-Circle Gauge: The Family-Pressure Question */}
+          {priScore !== undefined && (
           <div className="border border-stone-200/90 rounded-xl p-6 bg-white shadow-xs">
             <div className="text-center mb-2">
               <h3 className="text-base font-bold text-stone-900">
@@ -477,6 +480,7 @@ export default function McrrReportPage({
                 : "বাইরের আলোচনা ও পারিবারিক প্রত্যাশা নিয়মিতভাবে বৈবাহিক অন্দরে প্রবেশ করে আপনাদের পারস্পরিক আস্থাকে প্রভাবিত করছে।"}
             </div>
           </div>
+          )}
         </section>
 
         {/* =========================================================================
@@ -779,8 +783,10 @@ export default function McrrReportPage({
 
           <p className="text-sm text-stone-700 font-serif leading-relaxed mb-4">
             {lang === "en"
-              ? "When boundaries are porous and outside judgments penetrate the home, distress does not remain an abstract concept it translates into specific recurring behavioral frictions. The horizontal bar chart below breaks down your exact responses across all eight critical micro-indicators."
-              : "যখন পারিবারিক সীমারেখা দুর্বল থাকে এবং সামাজিক চাপ ঘরে প্রবেশ করে, তখন তা তাত্ত্বিক সমস্যা থাকে না তা বাস্তব আচরণগত সংকটে রূপ নেয়। নিচের চার্টে আটটি গুরুত্বপূর্ণ উপ-সূচকে আপনার প্রদত্ত উত্তরের সুনির্দিষ্ট বিশ্লেষণ উপস্থাপন করা হলো।"}
+              ? "When boundaries are porous and outside judgments penetrate the home, distress does not remain an abstract concept it translates into specific recurring behavioral frictions."
+                + (hasSubIndicators ? " The horizontal bar chart below breaks down your exact responses across all eight critical micro-indicators." : "")
+              : "যখন পারিবারিক সীমারেখা দুর্বল থাকে এবং সামাজিক চাপ ঘরে প্রবেশ করে, তখন তা তাত্ত্বিক সমস্যা থাকে না তা বাস্তব আচরণগত সংকটে রূপ নেয়।"
+                + (hasSubIndicators ? " নিচের চার্টে আটটি গুরুত্বপূর্ণ উপ-সূচকে আপনার প্রদত্ত উত্তরের সুনির্দিষ্ট বিশ্লেষণ উপস্থাপন করা হলো।" : "")}
           </p>
 
           {/* Sub-Indicator Horizontal Bars Component */}

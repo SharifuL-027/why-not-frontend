@@ -63,7 +63,7 @@ const Hero = () => {
           }}
           className="absolute inset-0 z-0" 
           style={{
-            backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752896/WhatsApp_Image_2026-09-28_at_11.03.36_AM_axystf.jpg')",
+            backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752896/WhatsApp_Image_2026-09-28_at_11.03.36_AM_axystf.jpg')",
             backgroundSize: 'cover',
             backgroundPosition: 'center center',
 
@@ -177,4 +177,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+export default Hero;

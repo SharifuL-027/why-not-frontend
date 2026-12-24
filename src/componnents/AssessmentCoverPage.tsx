@@ -27,7 +27,19 @@ export interface AssessmentCoverPageProps {
 }
 
 const BRAND_LOGO_URL =
-  "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png";
+  "https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_400,c_limit/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png";
+
+type SampleData = (typeof ASSESSMENT_INTRO_CONFIG)[string]["sampleData"];
+
+/** Same fields with every value replaced by a dash. The form name describes the test, not the person, so it stays. */
+function withoutPerson(sample: SampleData): SampleData {
+  return Object.fromEntries(
+    Object.entries(sample).map(([key, value]) => [
+      key,
+      key === "form_type" || !value ? value : typeof value === "string" ? "—" : { en: "—", bn: "—" },
+    ])
+  ) as unknown as SampleData;
+}
 
 export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
   scaleKey = "cfi",
@@ -50,9 +62,9 @@ export const AssessmentCoverPage: React.FC<AssessmentCoverPageProps> = ({
   const resolvedKey = resolveScaleKey(scaleKey);
   const scale = ASSESSMENT_INTRO_CONFIG[resolvedKey] || ASSESSMENT_INTRO_CONFIG.cfi;
   const content = scale[language];
-  const sample = scale.sampleData;
+  // Demo details only on a sample report; on a real one a missing detail is a dash.
+  const sample = isSample ? scale.sampleData : withoutPerson(scale.sampleData);
 
-  // Resolve dynamic values with sample fallbacks
   const pName =
     participantName ||
     (language === "bn" ? sample.participant_name.bn : sample.participant_name.en);

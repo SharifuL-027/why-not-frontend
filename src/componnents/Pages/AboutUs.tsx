@@ -18,7 +18,7 @@ const teamMembers = [
     title: "Founder & Lead Psychologist",
     expertise: "Psychologist · Art Therapist · Trainer . Artist",
     bio: "Pioneering a holistic approach to mental health, Dr. Sultana integrates rigorous clinical methodology with profound empathy, establishing a sanctuary where cognitive restructuring meets human dignity.",
-    imageUrl: "https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752895/roksana_mznmtb.jpg" // <-- এখানে রোকসানা ম্যামের বড় ছবির লিংক দিবেন
+    imageUrl: "https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752895/roksana_mznmtb.jpg" // <-- এখানে রোকসানা ম্যামের বড় ছবির লিংক দিবেন
   },
   {
     initials: "FZ",
@@ -51,7 +51,7 @@ const SharedBackground = () => (
     <div 
       className="fixed inset-0 z-0 opacity-20 pointer-events-none"
       style={{
-        backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/q_auto,f_auto/v1790243857/Brain_with_flowers_and_butterflies_20260924155650_m67qjb.jpg')",
+        backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790243857/Brain_with_flowers_and_butterflies_20260924155650_m67qjb.jpg')",
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
@@ -349,4 +349,4 @@ export default function AboutUs() {
       </div>
     </div>
   );
-}
+}

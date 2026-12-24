@@ -4,12 +4,10 @@ import { useParams, Link } from "react-router-dom";
 import { fetchResult } from "../api/instruments";
 import McrrsReportComponent from "./McrrsReport";
 import RrsReportPage from "../RrsReport/RrsReportPage";
-import { SAMPLE_RRS_DATA } from "../RrsReport/sampleData";
-import MhsReportPage from "../MhsReport/MhsReportPage";
 import CfiBdStandalone from "../CfiBdReport/CfiBdStandalone";
-import { sampleMhsReportData } from "../MhsReport/sampleData";
-import { MhsReportData } from "../MhsReport/types";
 import { useReportLanguage } from "../ReportLanguageContext";
+import { coverDetails, rrsReportData } from "../../data/realReports";
+import ReportNotice, { MHS_NOT_READY, TOO_FEW_ANSWERS } from "./ReportNotice";
 import ReportCover from "../ReportCover";
 
 import LanguageSwitch from "../LanguageSwitch";
@@ -80,14 +78,15 @@ function Section({ title, icon, children }: { title: string; icon?: React.ReactN
   );
 }
 
-export default function Result() {
+/** `sample`: show this demo result instead of loading a real report. */
+export default function Result({ sample }: { sample?: { result: any; response?: any } }) {
   const { responseId } = useParams<{ responseId: string }>();
-  const [data, setData] = useState<{ result: any; response?: any } | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<{ result: any; response?: any } | null>(sample || null);
+  const [loading, setLoading] = useState(!sample);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!responseId) return;
+    if (sample || !responseId) return;
     fetchResult(responseId)
       .then((res) => {
         setData(res);
@@ -104,7 +103,7 @@ export default function Result() {
         }
       })
       .finally(() => setLoading(false));
-  }, [responseId]);
+  }, [responseId, sample]);
 
   const handlePrint = () => {
     window.print();
@@ -142,6 +141,7 @@ export default function Result() {
   }
 
   const result = data.result;
+  const reportCode = sample ? "WNY-SAMPLE" : responseId ? `WNY-${responseId.slice(-6).toUpperCase()}` : undefined;
   const participantInfo = data.response?.personalInfo;
   const submittedDate = data.response?.submittedAt
     ? new Date(data.response.submittedAt).toLocaleDateString("en-US", {
@@ -167,24 +167,8 @@ export default function Result() {
 
   // Completely isolated rendering for RRS-24 (Responsibility & Reliability Scale)
   if (result.scoringType === "domain_mean_average") {
-    const rrsData = {
-      ...SAMPLE_RRS_DATA,
-      metadata: {
-        ...SAMPLE_RRS_DATA.metadata,
-        reportNumber: responseId ? `RRS-${responseId.slice(-8).toUpperCase()}` : "RRS-2026-004187",
-        name: participantInfo?.name || SAMPLE_RRS_DATA.metadata.name,
-        date: submittedDate || SAMPLE_RRS_DATA.metadata.date,
-      },
-      domainResults: {
-        PR: result.domainResults?.PR || SAMPLE_RRS_DATA.domainResults.PR,
-        MR: result.domainResults?.MR || SAMPLE_RRS_DATA.domainResults.MR,
-        SR: result.domainResults?.SR || SAMPLE_RRS_DATA.domainResults.SR,
-      },
-      total: result.total || SAMPLE_RRS_DATA.total,
-      gap: result.gap || SAMPLE_RRS_DATA.gap,
-      highestDomain: result.highestDomain || SAMPLE_RRS_DATA.highestDomain,
-      lowestDomain: result.lowestDomain || SAMPLE_RRS_DATA.lowestDomain,
-    };
+    const rrsData = rrsReportData(result, responseId || "", participantInfo, submittedDate);
+    if (!rrsData) return <ReportNotice text={TOO_FEW_ANSWERS} />;
 
     return (
       <div className="w-full">
@@ -199,36 +183,14 @@ export default function Result() {
     );
   }
 
-  // Completely isolated rendering for Mansik Shasthya Scannar - Bangladesh (MHS-BD)
+  // No scoring exists for MHS-BD yet, so no report either. Mansik Shasthya Scannar - Bangladesh (MHS-BD)
   if (
     result.scoringType === "mhs_clinical_scan" ||
     result.instrumentCode === "MHS-BD" ||
     result.scaleTitle?.includes("MHS-BD") ||
     result.scaleTitle?.includes("Mansik Shasthya")
   ) {
-    const mhsData: MhsReportData = {
-      ...sampleMhsReportData,
-      metadata: {
-        ...sampleMhsReportData.metadata,
-        reportNumber: responseId ? `MHS-${responseId.slice(-8).toUpperCase()}` : "MHS-260927-0001",
-        name: participantInfo?.name || sampleMhsReportData.metadata.name,
-        date: submittedDate || sampleMhsReportData.metadata.date,
-        ageGender: participantInfo?.age
-          ? `${participantInfo.age} / ${participantInfo?.gender || "Not specified"}`
-          : sampleMhsReportData.metadata.ageGender,
-      },
-      overallIndex: {
-        ...sampleMhsReportData.overallIndex,
-        score: typeof result.totalScore === "number" ? result.totalScore : sampleMhsReportData.overallIndex.score,
-      },
-    };
-
-    return (
-      <div className="w-full">
-        <MhsReportPage initialData={mhsData} initialLang="bn" />
-        <ReportRetentionNote lang="bn" className="mb-10" />
-      </div>
-    );
+    return <ReportNotice text={MHS_NOT_READY} />;
   }
 
   if (result.scoringType === "vector_matching") {
@@ -237,11 +199,13 @@ export default function Result() {
 
   return (
     <ReportCover
+      {...coverDetails(participantInfo)}
       reportType={result.scoringType === "sum_and_band" ? "fadss" : "pcs"}
       name={participantInfo?.name}
       date={submittedDate}
-      reportId={responseId ? `WNY-${responseId.slice(-6).toUpperCase()}` : undefined}
+      reportId={reportCode}
       reference={participantInfo?.email}
+      isSample={!!sample}
     >
     <div className="relative min-h-screen bg-[#FAF7F2] lg:pl-[50px] pt-24 pb-20 px-4 sm:px-6">
       {/* Top Action Header (Hidden on print) */}
@@ -287,7 +251,7 @@ export default function Result() {
             </div>
 
             <div className="text-left sm:text-right text-xs text-[#596573] border-l-2 sm:border-l-0 sm:border-r-2 border-[#A38771] pl-3 sm:pl-0 sm:pr-3 py-1">
-              <div><span className="font-semibold text-[#2C3338]">Report ID:</span> WNY-{responseId?.slice(-6).toUpperCase()}</div>
+              <div><span className="font-semibold text-[#2C3338]">Report ID:</span> {reportCode}</div>
               <div><span className="font-semibold text-[#2C3338]">Date Issued:</span> {submittedDate}</div>
               <div><span className="font-semibold text-[#2C3338]">Status:</span> Completed & Verified</div>
             </div>

@@ -1,3 +1,4 @@
+import { cldImage } from "../cloudinary";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import AssessmentDetailsCard from "../AssessmentDetailsCard";
@@ -142,6 +143,8 @@ export default function CustomAssessmentDetails() {
             feeText={paid ? `৳ ${doc.price}` : bn ? "বিনামূল্যে" : "Free"}
             buttonText={bn ? "পরীক্ষা শুরু করুন" : "Start assessment"}
             onStart={() => setShowForm(true)}
+            sampleTo={test ? undefined : `/sample-report/custom/${slug}`}
+            sampleText={bn ? "স্যাম্পল রিপোর্ট দেখুন" : "View sample report"}
             backLabel={bn ? "সব মূল্যায়ন" : "All assessments"}
             onBack={() => navigate("/tests")}
           >
@@ -177,7 +180,7 @@ export default function CustomAssessmentDetails() {
         <form onSubmit={submit} noValidate className="bg-white border border-[#E8E4DC] shadow-[0_24px_60px_rgba(40,30,20,0.08)] rounded-2xl overflow-hidden">
           <div className="flex items-center gap-5 bg-[#FAF7F2] border-b border-[#E8E4DC] px-6 sm:px-10 py-4">
             {doc.coverImage && (
-              <img src={doc.coverImage} alt="" className="hidden sm:block w-24 aspect-video object-cover rounded-md border border-[#E8E4DC]" />
+              <img src={cldImage(doc.coverImage, 400)} alt="" className="hidden sm:block w-24 aspect-video object-cover rounded-md border border-[#E8E4DC]" />
             )}
             <div className="min-w-0">
               <h2 className="text-xl font-serif font-bold text-[#2C3338]">{bn ? "অংশগ্রহণকারীর তথ্য" : "Your details"}</h2>

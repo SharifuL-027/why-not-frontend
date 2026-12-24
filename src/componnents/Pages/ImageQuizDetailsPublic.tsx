@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { fetchImageQuizDetails } from "../api/imageQuizPublic";
 import { saveIntake, startCheckout } from "../api/payments";
 import AssessmentDetailsCard from "../AssessmentDetailsCard";
-import { bandPageByKey, intelligenceCovers, resolveIntelligenceBand } from "../../data/intelligenceBands";
+import { intelligenceCovers, resolveIntelligenceBand } from "../../data/intelligenceBands";
 import FieldError, { scrollToFirstError } from "../FieldError";
 import { CoverImage } from "./IntelligenceShared";
 import LanguageSwitch from "../LanguageSwitch";
@@ -174,7 +174,7 @@ export default function ImageQuizDetailsPublic() {
       <div
         className="absolute inset-0 z-0 opacity-20 pointer-events-none"
         style={{
-          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752896/WhatsApp_Image_2026-09-28_at_11.03.37_AM_yfo1j3.jpg')",
+          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752896/WhatsApp_Image_2026-09-28_at_11.03.37_AM_yfo1j3.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundAttachment: "fixed",
@@ -218,11 +218,10 @@ export default function ImageQuizDetailsPublic() {
                 feeText={quiz.price > 0 ? `৳ ${quiz.price}` : free}
                 buttonText={quiz.price > 0 ? t(lang, "ক্রয় করে শুরু করুন", "Purchase & start") : t(lang, "পরীক্ষা শুরু করুন", "Start assessment")}
                 onStart={handleStartClick}
-                backLabel={band ? band.ageLabel : t(lang, "সব পরীক্ষা", "All assessments")}
-                onBack={() => {
-                  const bp = band ? bandPageByKey(band.key) : undefined;
-                  navigate(bp ? `/image-quiz/age/${bp.slug}` : "/image-quiz");
-                }}
+                sampleTo={`/sample-report/iq/${slug}`}
+                sampleText={t(lang, "স্যাম্পল রিপোর্ট দেখুন", "View sample report")}
+                backLabel={t(lang, "সব পরীক্ষা", "All assessments")}
+                onBack={() => navigate("/image-quiz")}
               />
             </motion.div>
           ) : (

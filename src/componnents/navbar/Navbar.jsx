@@ -1,29 +1,12 @@
 import  { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import adminAxios from '../api/adminAxios'; // আপনার API পাথ ঠিক আছে কিনা চেক করবেন
-
-// Reusable SVG Icon Components
-
-const AdminIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" /></svg>
-);
-
-const ProfileIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6"><path strokeLinecap="round" strokeLinejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
-);
-
-const LogoutIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" /></svg>
-);
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation(); 
-  const queryClient = useQueryClient();
 
   // --- Sidebar Menu Data ---
   const menuItems = [
@@ -37,31 +20,6 @@ const Navbar = () => {
     { id: '08', label: 'Psychological Awareness', link: '/awareness' },
     { id: '09', label: 'About Us & Contacts', link: '/contact' },
   ];
-
-  // Auth Query
-  const { data: user, isLoading } = useQuery({
-    queryKey: ['authUser'],
-    queryFn: async () => {
-      try {
-        const response = await adminAxios.get('/auth/me');
-        return response.data.user;
-      } catch (error) {
-        return null; 
-      }
-    },
-    retry: false,
-    refetchOnWindowFocus: false,
-  });
-
-  const handleLogout = async () => {
-    try {
-      await adminAxios.post('/auth/logout');
-      queryClient.setQueryData(['authUser'], null); 
-      navigate("/authpage");
-    } catch (error) {
-      console.error("Logout failed", error);
-    }
-  };
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -107,7 +65,7 @@ const Navbar = () => {
               >
                 {/* 1. Logo Image */}
                 <img 
-                  src="https://res.cloudinary.com/dsrs8hryx/image/upload/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png" 
+                  src="https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_400,c_limit/v1790161331/WhatsApp_Image_2026-08-17_at_12.05.48_AM-removebg-preview_o66w0p.png" 
                   alt="Why Not You Logo" 
                   className="h-10 sm:h-12 w-auto object-contain shrink-0" 
                 />
@@ -121,23 +79,8 @@ const Navbar = () => {
               </Link>
             </div>
 
-            {/* Desktop Auth & Call to Action */}
+            {/* Call to Action (sign in / admin links live in the footer) */}
             <div className="hidden md:flex items-center space-x-6">
-              {isLoading ? (
-                <div className="w-6 h-6 border-2 border-[#D4BCA6] border-t-transparent rounded-full animate-spin"></div>
-              ) : user ? (
-                <div className="flex items-center space-x-4 border-r border-[#2C3338]/20 pr-6">
-                  {(user.role === 'ADMIN' || user.role === 'ASSESSMENT_EDITOR') && (
-                    <Link to={user.role === 'ADMIN' ? "/dashboard/admin/why-not-you" : "/dashboard/admin/why-not-you/coming-soon"} className="text-[#596573] hover:text-[#D4BCA6] transition-colors" title="Admin Panel"><AdminIcon /></Link>
-                  ) }
-                  <button onClick={handleLogout} className="text-[#596573] hover:text-red-500 transition-colors" title="Logout"><LogoutIcon /></button>
-                </div>
-              ) : (
-                <div className="flex items-center space-x-4 border-r border-[#2C3338]/20 pr-6">
-                   <Link to="/authpage" className="font-medium text-[#596573] hover:text-[#2C3338] text-sm uppercase tracking-wider">Sign In</Link>
-                </div>
-              )}
-
              <motion.div
               initial={{ opacity: 0, y: -80 }}
               animate={{ opacity: 1, y: 0 }}
@@ -261,23 +204,6 @@ const Navbar = () => {
                 })}
               </div>
 
-              {/* Auth / Profile Links */}
-              <div className="flex flex-col space-y-6 pb-8">
-                {isLoading ? (
-                   <div className="w-8 h-8 border-2 border-[#D4BCA6] border-t-transparent rounded-full animate-spin"></div>
-                ) : user ? (
-                  <>
-                    {user.role === 'ADMIN' || user.role === 'ASSESSMENT_EDITOR' ? (
-                      <Link to={user.role === 'ADMIN' ? "/dashboard/admin/why-not-you" : "/dashboard/admin/why-not-you/coming-soon"} onClick={() => setIsOpen(false)} className="text-xl font-serif text-[#596573] hover:text-[#2C3338] flex items-center gap-3"><AdminIcon /> Admin Panel</Link>
-                    ) : (
-                      <Link to="/profile" onClick={() => setIsOpen(false)} className="text-xl font-serif text-[#596573] hover:text-[#2C3338] flex items-center gap-3"><ProfileIcon /> My Profile</Link>
-                    )}
-                    <button onClick={() => { handleLogout(); setIsOpen(false); }} className="text-xl font-serif text-red-500 hover:text-red-600 text-left flex items-center gap-3"><LogoutIcon /> Logout</button>
-                  </>
-                ) : (
-                  <Link to="/authpage" onClick={() => setIsOpen(false)} className="text-xl font-serif text-[#596573] hover:text-[#2C3338] uppercase tracking-wider font-medium">Sign In</Link>
-                )}
-              </div>
             </div>
           </motion.div>
         )}

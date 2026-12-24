@@ -81,7 +81,7 @@ export default function InstrumentDetailsPage() {
       <div 
         className="absolute inset-0 z-0 opacity-40"
         style={{
-          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/v1790752895/fsdgsgdfg_dwppim.jpg')",
+          backgroundImage: "url('https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790752895/fsdgsgdfg_dwppim.jpg')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed',
@@ -118,6 +118,7 @@ export default function InstrumentDetailsPage() {
             feeText={instrument.price > 0 ? `৳ ${instrument.price}` : "Free"}
             buttonText="Start Assessment"
             onStart={handleBuyNow}
+            sampleTo={`/sample-report/test/${slug}`}
             backLabel="All Assessments"
             onBack={() => navigate("/tests")}
           />

@@ -1,4 +1,5 @@
 import axios from "axios";
+import adminAxios from "./adminAxios";
 import type {
   InstrumentListItem,
   InstrumentDetails,
@@ -70,9 +71,17 @@ export async function fetchResult(responseId: string) {
 // ==========================================
 // Admin Dashboard API
 // ==========================================
-export async function fetchAdminStats() {
-  const res = await api.get("/admin/dashboard/stats");
+/** Sends the login cookie; a refused request becomes an error with `response`, like axios does by default. */
+async function admin(request: Promise<{ data: any; status: number }>) {
+  const res = await request;
+  if (res.status >= 400) {
+    throw Object.assign(new Error(res.data?.message || "Request failed"), { response: res });
+  }
   return res.data;
+}
+
+export async function fetchAdminStats() {
+  return admin(adminAxios.get("/admin/dashboard/stats"));
 }
 
 export async function fetchAdminResponses(params?: {
@@ -82,23 +91,24 @@ export async function fetchAdminResponses(params?: {
   page?: number;
   limit?: number;
 }) {
-  const res = await api.get("/admin/dashboard/responses", { params });
-  return res.data;
+  return admin(adminAxios.get("/admin/dashboard/responses", { params }));
+}
+
+/** One submission with its full report. */
+export async function fetchAdminResponse(id: string) {
+  return admin(adminAxios.get(`/admin/dashboard/responses/${id}`));
 }
 
 export async function updateResponsePayment(id: string, paymentStatus: string) {
-  const res = await api.patch(`/admin/dashboard/responses/${id}/payment`, { paymentStatus });
-  return res.data;
+  return admin(adminAxios.patch(`/admin/dashboard/responses/${id}/payment`, { paymentStatus }));
 }
 
 export async function fetchAdminInstruments() {
-  const res = await api.get("/admin/dashboard/instruments");
-  return res.data;
+  return admin(adminAxios.get("/admin/dashboard/instruments"));
 }
 
 export async function updateInstrumentAdmin(slug: string, data: { price?: number; isActive?: boolean; coverImage?: string }) {
-  const res = await api.patch(`/admin/dashboard/instruments/${slug}`, data);
-  return res.data;
+  return admin(adminAxios.patch(`/admin/dashboard/instruments/${slug}`, data));
 }
 
 export default api;

@@ -62,7 +62,7 @@ const WhatYouGet = () => {
             <div className="relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-[#C8D0C0]/50 group bg-[#EDE5DA]">
               
               <img 
-                src="https://res.cloudinary.com/dsrs8hryx/image/upload/q_auto,f_auto/v1790155267/image.png_2K_20260923152028_bhlga5.jpg" 
+                src="https://res.cloudinary.com/dsrs8hryx/image/upload/f_auto,q_auto,w_1600,c_limit/v1790155267/image.png_2K_20260923152028_bhlga5.jpg" 
                 alt="Making the right career decision" 
                 className="w-full h-[450px] sm:h-[500px] lg:h-[600px] object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90"
               />
@@ -163,4 +163,4 @@ const WhatYouGet = () => {
   );
 };
 
-export default WhatYouGet;
+export default WhatYouGet;

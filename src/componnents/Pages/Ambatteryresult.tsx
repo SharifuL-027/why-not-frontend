@@ -23,19 +23,20 @@ function bandLevel(rank: number): "low" | "mid" | "high" {
   return "high";
 }
 
-export default function AmBatteryResult() {
+/** `sample`: show this demo result instead of loading a real report. */
+export default function AmBatteryResult({ sample }: { sample?: any }) {
   const { responseId } = useParams<{ responseId: string }>();
-  const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<any>(sample || null);
+  const [loading, setLoading] = useState(!sample);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!responseId) return;
+    if (sample || !responseId) return;
     fetchAmBatteryResult(responseId)
       .then(setData)
       .catch((err) => setError(err.message || "Report not found."))
       .finally(() => setLoading(false));
-  }, [responseId]);
+  }, [responseId, sample]);
 
   // ==========================================
   // Premium Leaf Loading Spinner (Light Theme)
@@ -86,15 +87,6 @@ export default function AmBatteryResult() {
           </linearGradient>
         </defs>
       </svg>
-      <div 
-        className="absolute inset-0 z-0 opacity-20"
-        style={{
-          backgroundImage: "url('/watermarked_img_4680048593054709329.jpg')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed',
-        }}
-      />
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#FAF7F2]/90 to-[#FAF7F2]" />
     </>
   );

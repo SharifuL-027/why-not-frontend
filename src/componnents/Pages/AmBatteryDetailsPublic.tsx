@@ -87,15 +87,6 @@ export default function AmBatteryDetailsPublic() {
       {/* =========================================
           BACKGROUND SETUP
           ========================================= */}
-      <div 
-        className="absolute inset-0 z-0 opacity-40"
-        style={{
-          backgroundImage: "url('/watermarked_img_4680048593054709329.jpg')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed',
-        }}
-      />
       {/* Light Overlay to wash out image into Morning Ivory */}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#FAF7F2]/60 to-[#FAF7F2]" />
 
@@ -128,6 +119,7 @@ export default function AmBatteryDetailsPublic() {
             feeText={battery.price > 0 ? `৳ ${battery.price}` : "Free"}
             buttonText={battery.price > 0 ? "Purchase & Start" : "Start Assessment"}
             onStart={handleStart}
+            sampleTo={`/sample-report/selection/${slug}`}
             backLabel="All Batteries"
             onBack={() => navigate("/selection")}
           >
